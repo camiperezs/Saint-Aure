@@ -31,6 +31,7 @@
     flex: 1 1 0;
     min-inline-size: 0;
     overflow: hidden;
+    container-type: inline-size;
     background: var(--color-background);
     color: var(--color-text-primary);
     border: 1px solid var(--color-accent-border);
@@ -49,7 +50,7 @@
   .services__photo {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: 50%;
+    inset-inline-start: min(0px, calc((100cqw - var(--services-photo)) / 2));
     inline-size: var(--services-photo);
     padding: 0;
     overflow: hidden;
@@ -57,17 +58,12 @@
     cursor: pointer;
     background: none;
     border: 0;
-    translate: -50% 0;
     transition:
-      inset-inline-start var(--duration-accordion) var(--ease-accordion),
-      translate var(--duration-accordion) var(--ease-accordion),
       inline-size var(--duration-accordion) var(--ease-accordion),
       block-size var(--duration-accordion) var(--ease-accordion);
   }
 
   .services__item[data-open] .services__photo {
-    inset-inline-start: 0;
-    translate: 0 0;
     cursor: default;
   }
 
@@ -317,7 +313,6 @@
     .services__photo {
       inset-inline-start: 0;
       inline-size: 100%;
-      translate: none;
     }
 
     .services__list {
