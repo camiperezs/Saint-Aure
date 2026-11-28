@@ -71,7 +71,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/componente
   - `docs/architecture/overview.md`: sección About.
 - **Verificación**: lo de la etapa 1 más `npx playwright test -g "About|#about"`. Capturas de la sección a 1366×768, 1440×900, 1920×1080 y 390 px, en claro y oscuro, comparadas con el boceto. El test `viewport-fit` de About en verde.
 - **Modelo sugerido**: Opus (diseño visual y ajuste fino de alturas).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. `About.astro` único (sin variantes, `AboutProfile` y badge borrados, `about.webp` borrado; `Quote` se conserva porque lo usa `src/dev/UiPrimitives.astro`). Foto recta sin marco. Usa `--section-spacing-compact`, columnas 5,2/2,8/4,6fr y cita con `svh`: mide 680 px a 1366×768 (disp. 696), 804 a 1440×900 y 945 a 1920×1080; test `viewport-fit` en verde. En 390 px mide 1517 px sin desbordar. Titular 42,2 / 49,5 / 56 px.
 
 ### Etapa 3: Hero único
 

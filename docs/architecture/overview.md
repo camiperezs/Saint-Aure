@@ -77,22 +77,20 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 ### 4.2 Main sections
 
-| Component  | Variants                         | Optional capabilities                                    |
-| ---------- | -------------------------------- | -------------------------------------------------------- |
-| `About`    | Split, Centered, ImageBackground | Image, eyebrow, CTA                                      |
-| `Services` | Grid, List, Featured, Catalog    | Images/icons, configurable prices, item CTA, section CTA |
-| `Contact`  | Split, Centered, Form            | Contact channels, configurable form, section CTA         |
+| Component  | Variants                      | Optional capabilities                                    |
+| ---------- | ----------------------------- | -------------------------------------------------------- |
+| `About`    | None (single layout)          | Portrait, specialties, steps, quote with signature, CTA  |
+| `Services` | Grid, List, Featured, Catalog | Images/icons, configurable prices, item CTA, section CTA |
+| `Contact`  | Split, Centered, Form         | Contact channels, configurable form, section CTA         |
 
 **About**
 
-- Title and description are required.
-- Image is optional in every variant.
-- Eyebrow and CTA are optional.
-- Split supports image position and composition settings. The image is always shown on the left from 64rem, using CSS `order` only: the DOM keeps the content first, so reading and focus order do not change on mobile.
-- Standard variants accept an optional `quote`, rendered with `Quote`, with an optional `quoteAuthor` for its (visually hidden) caption, and an optional `titleAccent`: an exact substring of `title` that `SectionTitle` wraps in `<em>` by string splitting (no HTML in content). Split accepts an optional `badge` (`value` and `label`, no icon) shown as a dark experience card inside the bottom-right corner of the image, with colours fixed locally in both themes.
-- The About CTA is a flat primary button with a WhatsApp icon (`src/icons/whatsapp.svg`); the metallic gradient and glow are disabled only inside `.about`.
-- The section is labelled by its heading (`aria-labelledby`). The entrance of the quote and the card is CSS only (`animation-timeline: view()`), disabled with `prefers-reduced-motion`.
-- Centered supports a constrained content width and optional image.
+- One component, `About.astro`, with no variants. It lays out three zones that share top and bottom edges from 64rem: title with specialty tags and a CTA, a tall portrait, and vertical numbered steps. A wide centered quote with a visible signature (`quoteAuthor`, optional `quoteRole`) closes the section.
+- Required: `title`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `titleAccent`, `specialties`, `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
+- The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
+- The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
+- The section uses `--section-spacing-compact` so it fits one screen (height at most `100svh` minus the header at 1366×768); `tests/e2e/viewport-fit.spec.ts` measures it.
+- The section is labelled by its heading (`aria-labelledby`). Motion: the photo reveals with `clip-path` and has a scrubbed inner parallax (`src/scripts/motion/about.ts`).
 - ImageBackground supports overlay, opacity, content position and image focal point.
 - Uses semantic section markup and a heading hierarchy consistent with the page.
 

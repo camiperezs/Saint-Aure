@@ -1,85 +1,95 @@
 ---
 import type { About } from "@/types/about";
-import BackgroundMedia from "@/components/ui/BackgroundMedia/BackgroundMedia.astro";
 import ActionButton from "@/components/ui/ActionButton/ActionButton.astro";
 import Container from "@/components/ui/Container/Container.astro";
 import Media from "@/components/ui/Media/Media.astro";
-import Quote from "@/components/ui/Quote/Quote.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import { imageSizes } from "@/utils/image-sizes";
 import "./About.css";
 
 type Props = About & { id?: string };
 
-const about = Astro.props;
-const { id = "about", variant, eyebrow, title, description, action } = about;
+const {
+  id = "about",
+  eyebrow,
+  title,
+  titleAccent,
+  specialties,
+  image,
+  steps,
+  quote,
+  quoteAccent,
+  quoteAuthor,
+  quoteRole,
+  action,
+} = Astro.props;
 
-const isBackground = about.variant === "image-background";
-const position = isBackground ? (about.contentPosition ?? "start") : undefined;
-const centered = variant === "centered" || position === "center";
-const quote = about.variant === "image-background" ? undefined : about.quote;
-const titleAccent =
-  about.variant === "image-background" ? undefined : about.titleAccent;
-const quoteAuthor =
-  about.variant === "image-background" ? undefined : about.quoteAuthor;
 const titleId = `${id}-title`;
+
+// Parte la cita en tres tramos si el énfasis existe; si no, se ignora.
+const accentAt = quoteAccent ? quote.indexOf(quoteAccent) : -1;
+const quoteBefore = accentAt >= 0 ? quote.slice(0, accentAt) : quote;
+const quoteEmphasis = accentAt >= 0 ? quoteAccent : undefined;
+const quoteAfter =
+  accentAt >= 0 && quoteAccent
+    ? quote.slice(accentAt + quoteAccent.length)
+    : "";
 ---
 
-<section
-  id={id}
-  aria-labelledby={titleId}
-  class:list={[
-    "section",
-    "about",
-    `about--${variant}`,
-    position && `about--position-${position}`,
-    { "about--with-image": about.image, "on-overlay": isBackground },
-  ]}
->
-  {about.variant === "image-background" && (
-    <BackgroundMedia
-      image={about.image}
-      overlay={about.overlay}
-      focalPoint={about.focalPoint}
-    />
-  )}
-  <Container
-    size={variant === "centered" ? "narrow" : "standard"}
-    class="about__inner"
-  >
-    <div class="about__content">
-      <SectionTitle
-        id={titleId}
-        eyebrow={eyebrow}
-        title={title}
-        titleAccent={titleAccent}
-        align={centered ? "center" : "start"}
-        accent
-      />
-      {quote && <Quote text={quote} author={quoteAuthor ?? eyebrow} />}
-      <p class="about__description">{description}</p>
-      {action && <ActionButton action={action} />}
-    </div>
-    {about.variant !== "image-background" && about.image && (
-      <div class="about__image-wrap">
-        <div class="about__frame" data-reveal="image" data-parallax>
-          <Media
-            image={about.image}
-            class="about__image"
-            sizes={imageSizes.half}
+<section id={id} aria-labelledby={titleId} class="section about">
+  <Container size="standard">
+    <div class="about__grid">
+      <div class="about__content">
+        <div class="about__intro">
+          <SectionTitle
+            id={titleId}
+            eyebrow={eyebrow}
+            title={title}
+            titleAccent={titleAccent}
+            accent
           />
+          {specialties && specialties.length > 0 && (
+            <ul class="about__specialties">
+              {specialties.map((specialty) => (
+                <li>{specialty}</li>
+              ))}
+            </ul>
+          )}
         </div>
-        {about.variant === "split" && about.badge && (
-          <div class="about__badge" data-about-badge>
-            <span class="about__badge-value" data-count>
-              {about.badge.value}
-            </span>
-            {about.badge.label && (
-              <span class="about__badge-label">{about.badge.label}</span>
-            )}
-          </div>
-        )}
+        {action && <ActionButton action={action} />}
       </div>
-    )}
+
+      <div class="about__photo">
+        <div class="about__frame" data-reveal="image" data-parallax>
+          <Media image={image} class="about__image" sizes={imageSizes.column} />
+        </div>
+      </div>
+
+      <ol class="about__steps">
+        {steps.map((step, index) => (
+          <li class="about__step">
+            <span class="about__number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3 class="about__step-title">{step.title}</h3>
+              <p class="about__step-text">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="about__slogan">
+      <blockquote class="about__quote">
+        <p>
+          {quoteBefore}
+          {quoteEmphasis && <em>{quoteEmphasis}</em>}
+          {quoteAfter}
+        </p>
+      </blockquote>
+      <figcaption class="about__author">{quoteAuthor}</figcaption>
+      {quoteRole && <p class="about__role">{quoteRole}</p>}
+    </figure>
   </Container>
 </section>

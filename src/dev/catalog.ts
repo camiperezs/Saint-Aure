@@ -100,11 +100,7 @@ function heroes(): CatalogEntry[] {
 
 export const catalog: CatalogEntry[] = [
   ...heroes(),
-  ...sectionsOf("about").map((section) => ({
-    label: `about · ${"variant" in section ? section.variant : ""}`,
-    section,
-  })),
-  ...variants("about", ["centered"]),
+  ...sectionsOf("about").map((section) => ({ label: "about", section })),
   ...variants("logos", ["row", "grid"]),
   ...variants("services", ["grid", "list", "featured"]),
   ...catalogServices(),

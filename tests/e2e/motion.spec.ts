@@ -14,7 +14,6 @@ const REVEALED = [
   ".stats__label",
   ".service-catalog__cards > li",
   ".about__image",
-  ".about__badge",
   ".cta__panel",
   ".background-media",
   ".hero-stage__copy > *",

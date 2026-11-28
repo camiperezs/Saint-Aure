@@ -11,7 +11,7 @@ const SCREENS = [
 // Se suma una por una cuando se trabaja (docs/plans/componentes-unicos.md D10).
 const SECTIONS = [
   { name: "hero", selector: ".hero-stage", underHeader: true },
-  { name: "About", selector: "#about", pending: true },
+  { name: "About", selector: "#about" },
 ];
 
 for (const screen of SCREENS) {
@@ -21,10 +21,6 @@ for (const screen of SCREENS) {
       isMobile,
     }) => {
       test.skip(isMobile, "El contrato de pantalla es de escritorio");
-      test.fixme(
-        section.pending === true,
-        "About se rehace en la etapa 2 del plan",
-      );
       await page.setViewportSize(screen);
       await page.goto("/");
 

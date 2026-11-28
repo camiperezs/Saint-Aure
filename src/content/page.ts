@@ -1,7 +1,7 @@
 import type { Page } from "@/types/page";
 import type { Service } from "@/types/services";
 import hero from "@/assets/images/hero.webp";
-import about from "@/assets/images/about.webp";
+import aboutPortrait from "@/assets/images/about-portrait.png";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
 
@@ -125,26 +125,48 @@ export const page = {
   sections: [
     {
       type: "about",
-      variant: "split",
       eyebrow: "Sobre el profesional",
-      title: "Experiencia, dedicación y atención personalizada",
-      titleAccent: "atención personalizada",
-      quoteAuthor: "Tomas Mooney",
-      quote:
-        "Cada trabajo es único. Lo que más valoro es escuchar qué querés y acompañarte para que el resultado sea exactamente el que buscás.",
-      description:
-        "Desde la elección minuciosa de cada matiz hasta la arquitectura de peinados que deben resistir horas de emoción y movimiento, cada sesión se concibe como una obra a medida. Trabajamos bajo un estándar de hospitalidad serena, asegurando que tu momento de preparación sea tan placentero como el resultado final.",
+      title:
+        "Hola, soy Tomas. Hace 16 años que convierto lo que imaginás en cabello a medida",
+      titleAccent: "cabello a medida",
+      specialties: [
+        "Novias",
+        "Balayage",
+        "Eventos",
+        "Colorimetría",
+        "Alisados",
+      ],
       image: {
-        src: about,
-        alt: "Cabello largo con ondas balayage y reflejos dorados, visto desde atrás",
+        src: aboutPortrait,
+        alt: "Tomas de perfil, con el cabello largo, ondas y reflejos dorados",
       },
+      steps: [
+        {
+          title: "Escucho y diagnostico",
+          description:
+            "Me contás qué imaginás y reviso tu cabello antes de proponer nada.",
+        },
+        {
+          title: "Te presupuesto a medida",
+          description:
+            "Presupuesto claro y sin compromiso. Para novias, con prueba previa.",
+        },
+        {
+          title: "Lo hago y lo cuido",
+          description:
+            "En mi espacio de Rosario o en tu casa, pensado para durar todo el evento.",
+        },
+      ],
+      quote:
+        "Cada trabajo es único. Lo que más valoro es escuchar qué querés y acompañarte hasta el resultado que buscás.",
+      quoteAccent: "escuchar qué querés",
+      quoteAuthor: "Tomas Mooney",
+      quoteRole: "Peluquero · Rosario, Roldán y Baigorria",
       action: {
         label: "Escribir por WhatsApp",
         whatsapp: { message: whatsappMessage },
         variant: "primary",
-        icon: "whatsapp",
       },
-      badge: { value: "16+", label: "años de experiencia" },
     },
     {
       type: "services",
@@ -323,7 +345,6 @@ export const page = {
       ],
       primaryAction: {
         label: "Consultar por WhatsApp",
-        icon: "whatsapp",
         iconPosition: "start",
         whatsapp: { message: whatsappMessage },
       },

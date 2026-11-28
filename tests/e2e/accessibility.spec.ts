@@ -76,7 +76,7 @@ for (const theme of themes) {
             .join(" "),
         ),
       )
-      .toBe("atención personalizada");
+      .toBe("cabello a medida");
     await expect(about.locator("figure figcaption")).toHaveText("Tomas Mooney");
 
     const results = await new AxeBuilder({ page })

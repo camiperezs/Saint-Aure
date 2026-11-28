@@ -12,7 +12,7 @@ Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar
 - [ ] **Email real**: `business.email` (hoy `hola@saintaure.com.ar`), que también figura en `src/content/legal/privacy.md` y `terms.md`.
 - [ ] **Dirección**: calle, número y código postal (`business.address`, hoy solo "Rosario, Santa Fe" y `S2000`). Si atiende solo a domicilio, confirmarlo y dejar la ciudad.
 - [ ] **Dominio**: `url` en `site.ts` (hoy `https://saintaure.com.ar`, sin confirmar).
-- [ ] **Texto y foto de About**: la cita, la descripción, el nombre del profesional ("Tomas Mooney"), los "16+ años de experiencia" y la foto `about.webp` son provisorios. Confirmarlos con la clienta.
+- [ ] **Texto y foto de About**: la cita, los pasos, el nombre del profesional ("Tomas Mooney") y la foto `about-portrait.png` son provisorios. Confirmarlos con la clienta.
 - [ ] **Fotos**: la galería (hoy `/placeholders/`). Van en `src/assets/images/`, con `alt` descriptivo. El hero ya usa `hero-stage.webp` (ver abajo).
 - [ ] **Testimonios reales**: reemplazar los 3 "Clienta de ejemplo", con permiso de cada clienta.
 - [ ] **Logo**: SVG cuadrado para `public/favicon.svg`.
@@ -75,7 +75,7 @@ Para crear la landing de un cliente, seguí la guía [Crear una landing nueva](d
 | Sección      | Variantes                               |
 | ------------ | --------------------------------------- |
 | Hero         | FullScreen, Compact, Split              |
-| About        | Split, Centered, ImageBackground        |
+| About        | Única (sin variantes)                   |
 | Services     | Grid, List, Featured, Catalog           |
 | Benefits     | Grid, Horizontal                        |
 | Process      | Steps, Timeline                         |
