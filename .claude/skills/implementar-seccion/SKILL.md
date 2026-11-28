@@ -36,7 +36,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
 - Existe un solo `Hero`, un solo `About`, un solo `Header`, un solo botón flotante. Nunca dos tipos de hero ni dos de About. Si el boceto cambia, se reescribe el componente existente.
 - Al terminar una sección se borra todo lo que quedó sin uso: variantes, campos del tipo, CSS, scripts de movimiento, entradas de `src/dev/`, tests, imágenes de `src/assets/images/`, y su mención en la documentación. Se comprueba con `grep` del nombre antes de dar por borrado.
-- El alcance de la limpieza es la sección que se trabaja. Las otras secciones se limpian cuando les toque (decisión de Camila, `docs/plans/componentes-unicos.md` D5).
+- El alcance de la limpieza es la sección que se trabaja. Las otras secciones se limpian cuando les toque (decisión de Camila, decisión D5 del plan `componentes-unicos`, ya cerrado).
 
 ### 5. Nombres precisos
 
@@ -79,12 +79,12 @@ Cada sección se hace en una o más sesiones con `/etapas`. Una etapa deja la bu
 
 Orden de trabajo (cada una es una etapa propia, la siguiente solo cuando la anterior esté cerrada):
 
-| Sección                | Estado en `docs/plans/componentes-unicos.md`               |
+| Sección                | Estado                                                     |
 | ---------------------- | ---------------------------------------------------------- |
-| Escala común y test    | Etapa 1                                                    |
-| About                  | Etapa 2                                                    |
-| Hero                   | Etapa 3                                                    |
-| Header y botón flotante | Etapa 4                                                   |
+| Escala común y test    | Hecha                                                      |
+| About                  | Hecha                                                      |
+| Hero                   | Hecha                                                      |
+| Header y botón flotante | Hecha                                                     |
 | Services (catálogo)    | Sin plan. Pedir boceto, plan nuevo con `/etapas`           |
 | Gallery                | Sin plan                                                   |
 | Stats                  | Sin plan                                                   |

@@ -30,13 +30,13 @@ La home usa GSAP (`ScrollTrigger` y `SplitText`) empaquetado en un único módul
 
 ## Saint Aure: hero y header propios
 
-El hero vive en `src/components/sections/Hero/` y el estilo del header en `src/client/header-stage.css` (esa carpeta desaparece en la etapa 4 del plan `componentes-unicos`).
+El hero vive en `src/components/sections/Hero/` y el header en `src/components/layout/Header/` (`Header.astro` y `Header.css`, la única fuente de su estilo).
 
-- **Archivos de la plantilla que se tocaron**: `src/pages/index.astro` (renderiza `Hero` con `page.hero` y activa `headerOverlay`) y `src/layouts/BaseLayout.astro` (importa `src/client/header-stage.css`).
+- **Archivos de la plantilla que se tocaron**: `src/pages/index.astro` (renderiza `Hero` con `page.hero` y activa `headerOverlay`).
 - **Componentes**: `Hero` arma piezas chicas (`HeroEyebrow`, `HeroTitle`, `HeroButton`, `HeroOrbit`, `HeroPhoto`, `HeroDust`, `HeroPause`), cada una con su `.astro` y su `.css` en la misma carpeta y, si tiene comportamiento, su `.ts` (`hero-dust.ts`, `hero-pause.ts`). Cada pieza define su aspecto y su movimiento; `Hero.css` solo las ubica. La paleta de ambos temas está en `hero-tokens.css`. No llevan comentarios: el porqué de cada decisión está acá y en el historial de git.
 - **Contenido**: `page.hero` en `src/content/page.ts`, tipado por `src/types/hero.ts`. El hero no tiene variantes ni aparece en el catálogo `/dev/components`.
 - **Movimiento**: todo en CSS dentro de `prefers-reduced-motion: no-preference`, sin `data-hero` ni GSAP, así que la entrada también corre sin JS. Las motas son un canvas (`hero-dust.ts`, script bundleado, sin hash de CSP) que se detiene fuera de pantalla y con la pestaña oculta. Como la órbita, el brillo y las motas duran más de 5 s, hay un botón de pausa (WCAG 2.2.2) que pone `data-paused` en el ancestro `[data-motion-scope]` y guarda la elección en `localStorage` (`saint-aure:hero-motion`). Con movimiento reducido o sin JS el botón no aparece. Lo cubre `tests/e2e/hero.spec.ts`.
-- **Header**: solo el isotipo, navegación centrada, contacto como texto subrayado (sin ícono ni caja) y una línea inferior con rombo dorado. Se logra con CSS sobre las clases de `Header`, sin editar `Header.astro`.
+- **Header**: solo el isotipo, navegación centrada, contacto como texto subrayado (sin ícono ni caja) y una línea inferior con rombo dorado, todo en `Header.css`. Toma el color del texto de `--hero-header-ink` si el hero lo define. El botón flotante y todos los botones de WhatsApp usan el ícono `whatsapp` (es el valor por defecto de `resolveAction` y `WhatsAppButton`).
 - **Imágenes**: la foto del hero es `src/assets/images/hero-photo.webp`, hecha a partir de `public/works/hero-v2.png` con un fundido en el borde inferior. El logo es `public/brand/logo.webp` (256 px, con alfa, recortado del PNG con fondo blanco que mandó la clienta). Está en `public/` y no en `src/assets/` porque los scripts `check:contrast` y `check:launch` importan `site.ts` con node plano, y node no puede importar una imagen. Si llega un PNG con transparencia real, conviene volver a generarlo desde ahí.
 
 ## Requisitos

@@ -115,7 +115,6 @@ export const page = {
     primaryAction: {
       label: "Consultar por WhatsApp",
       whatsapp: { message: whatsappMessage },
-      icon: "whatsapp",
     },
     secondaryAction: { label: "Ver trabajos", href: "#gallery" },
   },

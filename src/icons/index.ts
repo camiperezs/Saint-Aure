@@ -8,7 +8,6 @@ import link from "./link.svg?raw";
 import mail from "./mail.svg?raw";
 import mapPin from "./map-pin.svg?raw";
 import menu from "./menu.svg?raw";
-import message from "./message.svg?raw";
 import phone from "./phone.svg?raw";
 import play from "./play.svg?raw";
 import shield from "./shield.svg?raw";
@@ -25,7 +24,6 @@ export const icons = {
   mail,
   "map-pin": mapPin,
   menu,
-  message,
   phone,
   play,
   shield,

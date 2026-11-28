@@ -24,7 +24,7 @@ export function resolveAction(action: Action): ResolvedAction {
       href: getWhatsAppUrl(action.whatsapp.message),
       variant: action.variant,
       target: "_blank",
-      icon: action.icon ?? "message",
+      icon: action.icon ?? "whatsapp",
       iconPosition: action.iconPosition,
     };
   }

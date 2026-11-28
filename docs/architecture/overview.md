@@ -69,7 +69,8 @@ Header decisions carried into the architecture:
 - Desktop navigation is horizontal.
 - Mobile navigation uses a vertical menu.
 - Standard header is sticky.
-- Overlay header is reserved for the FullScreen Hero.
+- Overlay header is reserved for the Hero. `Header.css` is the only source of header styling (rule, gold diamond, underlined contact text, round theme and menu buttons).
+- Every WhatsApp button, floating one included, uses the `whatsapp` icon, which is the default in `resolveAction` and `WhatsAppButton`.
 - Navigation uses native anchor links for sections.
 - Header CTA is optional. On mobile it remains visible when space permits; otherwise it moves into the menu.
 
