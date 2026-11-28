@@ -1,5 +1,5 @@
 @layer components {
-  .stage-eyebrow {
+  .hero-eyebrow {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -10,7 +10,7 @@
     color: var(--color-text-secondary);
   }
 
-  .stage-eyebrow::before {
+  .hero-eyebrow::before {
     content: "";
     inline-size: 2.6rem;
     block-size: 1px;

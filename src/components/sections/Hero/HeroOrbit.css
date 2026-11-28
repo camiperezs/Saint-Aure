@@ -1,22 +1,22 @@
 @layer components {
-  .stage-orbit {
+  .hero-orbit {
     position: absolute;
     z-index: 0;
     inset-inline-start: 50%;
     inset-block-start: 50%;
-    inline-size: var(--stage-orbit-size, 100%);
+    inline-size: var(--hero-orbit-size, 100%);
     aspect-ratio: 1;
     translate: -50% -50%;
     border-radius: 50%;
-    border: 1px solid var(--stage-ring);
+    border: 1px solid var(--hero-ring);
     pointer-events: none;
   }
 
-  .stage-orbit__arc {
+  .hero-orbit__arc {
     position: absolute;
     inset: -1px;
     border-radius: 50%;
-    border: 1.6px solid var(--stage-gold-hi);
+    border: 1.6px solid var(--hero-gold-hi);
     mask-image: conic-gradient(
       transparent 0 215deg,
       #000 357deg,
@@ -25,7 +25,7 @@
     rotate: -50deg;
   }
 
-  .stage-orbit__arc::after {
+  .hero-orbit__arc::after {
     content: "";
     position: absolute;
     inset-inline-start: 50%;
@@ -34,31 +34,31 @@
     block-size: 7px;
     margin-inline-start: -3.5px;
     border-radius: 50%;
-    background: var(--stage-gold-hi);
-    box-shadow: 0 0 9px 1px var(--stage-gold-hi);
+    background: var(--hero-gold-hi);
+    box-shadow: 0 0 9px 1px var(--hero-gold-hi);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .stage-orbit {
-      animation: stage-fade 2s var(--ease-standard) 0.6s both;
+    .hero-orbit {
+      animation: hero-fade 2s var(--ease-standard) 0.6s both;
     }
 
-    .stage-orbit__arc {
-      animation: stage-orbit 64s linear infinite;
+    .hero-orbit__arc {
+      animation: hero-orbit 64s linear infinite;
     }
 
-    [data-paused] .stage-orbit__arc {
+    [data-paused] .hero-orbit__arc {
       animation-play-state: paused;
     }
   }
 
-  @keyframes stage-fade {
+  @keyframes hero-fade {
     from {
       opacity: 0;
     }
   }
 
-  @keyframes stage-orbit {
+  @keyframes hero-orbit {
     to {
       rotate: 310deg;
     }

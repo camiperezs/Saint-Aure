@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container/Container.astro";
-import Hero from "@/components/sections/Hero/Hero.astro";
 import PageSections from "@/components/sections/PageSections.astro";
 import { site } from "@/config/site";
 import { catalog } from "./catalog";
@@ -36,7 +35,6 @@ const presets = ["editorial", "modern", "elegant"];
       <Container size="wide">
         <p class="catalog__label">{entry.label}</p>
       </Container>
-      {entry.hero && <Hero {...entry.hero} />}
       {entry.section && (
         <PageSections
           sections={[entry.section]}

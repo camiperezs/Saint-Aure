@@ -1,6 +1,6 @@
 import type { Page } from "@/types/page";
 import type { Service } from "@/types/services";
-import hero from "@/assets/images/hero.webp";
+import heroPhoto from "@/assets/images/hero-photo.webp";
 import aboutPortrait from "@/assets/images/about-portrait.png";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
@@ -99,27 +99,25 @@ const services: Service[] = [
 
 export const page = {
   hero: {
-    variant: "fullscreen",
     eyebrow: "Saint Aure",
-    title: "El cabello que imaginaste, en las manos que lo hacen realidad",
-    titleAccent: "imaginaste,",
+    titleLines: [
+      [{ text: "El cabello que" }],
+      [{ text: "imaginaste,", accent: true }, { text: " en" }],
+      [{ text: "las manos que lo" }],
+      [{ text: "hacen realidad" }],
+    ],
     description:
       "16 años de experiencia. Atención presencial y a domicilio en Rosario, Roldán y Baigorria.",
     image: {
-      src: hero,
-      alt: "Cabello largo con ondas y reflejos balayage, visto desde atrás",
+      src: heroPhoto,
+      alt: "Mujer de espaldas con cabello largo ondulado y reflejos caramelo",
     },
-    overlay: "medium",
-    focalPoint: "center",
-    alignment: "left",
-    editorial: "Peluquería de autor · Rosario, Roldán y Baigorria",
-    actions: [
-      {
-        label: "Consultar por WhatsApp",
-        whatsapp: { message: whatsappMessage },
-      },
-      { label: "Ver trabajos", href: "#gallery" },
-    ],
+    primaryAction: {
+      label: "Consultar por WhatsApp",
+      whatsapp: { message: whatsappMessage },
+      icon: "whatsapp",
+    },
+    secondaryAction: { label: "Ver trabajos", href: "#gallery" },
   },
 
   sections: [

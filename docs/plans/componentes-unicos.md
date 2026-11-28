@@ -84,7 +84,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/componente
   - Se renombra `hero-stage.spec.ts` y se actualiza README.
 - **Verificación**: lo de la etapa 1. Captura del hero antes y después a 1366×768 y 1440×900: tienen que verse igual. `npx playwright test hero` y `motion`.
 - **Modelo sugerido**: Sonnet (mover y renombrar sin cambiar el aspecto), con captura comparada.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Hero en `src/components/sections/Hero/` (`HeroEyebrow`, `HeroTitle`, `HeroButton`, `HeroOrbit`, `HeroPhoto`, `HeroDust`, `HeroPause`, `hero-tokens.css`); contenido en `page.hero` con tipo nuevo en `src/types/hero.ts`. Borrados el hero genérico, `motion/hero.ts`, `hero.webp` y las entradas del catálogo. `hero-stage.webp` pasó a `hero-photo.webp`, la clave de pausa a `saint-aure:hero-motion` y el spec a `hero.spec.ts`. Capturas antes/después a 1366×768 y 1440×900, claro y oscuro: idénticas salvo las motas aleatorias. `header-stage.css` y `src/client/` quedan para la etapa 4 (el header usa `--hero-header-ink`).
 
 ### Etapa 4: header, botón flotante y cierre
 

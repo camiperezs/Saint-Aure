@@ -11,7 +11,6 @@ import { initAbout } from "./about";
 import { initCta, initMagnetic } from "./cta";
 import { initGallery } from "./gallery";
 import { initHeader } from "./header";
-import { initHero } from "./hero";
 import { initServices } from "./services";
 import { initStats } from "./stats";
 import {
@@ -36,8 +35,6 @@ mm.add(MOTION_OK, () => {
   let cancelled = false;
   const fontsReady = whenFontsReady();
 
-  // La cortina de la foto (LCP) arranca ya; el titular espera a las fuentes.
-  initHero(fontsReady);
   const cleanupHeader = initHeader();
 
   void fontsReady.then(() => {

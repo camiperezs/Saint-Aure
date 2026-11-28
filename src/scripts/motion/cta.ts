@@ -45,7 +45,7 @@ export function initCta(): void {
 }
 
 /**
- * Efecto magnético en los botones primarios de hero y CTA. Solo con puntero
+ * Efecto magnético en los botones primarios del CTA. Solo con puntero
  * fino (se registra dentro de `matchMedia`). El botón se acerca un poco al
  * cursor cuando está cerca, vía `--mx` / `--my` (el CSS aplica `translate`),
  * así no pisa el `scale` de `:active`. Devuelve la limpieza.
@@ -56,9 +56,7 @@ export function initMagnetic(): () => void {
   const max = 10;
 
   const items = Array.from(
-    document.querySelectorAll<HTMLElement>(
-      ".hero .button--primary, .cta .button--primary",
-    ),
+    document.querySelectorAll<HTMLElement>(".cta .button--primary"),
   ).map((element) => {
     element.dataset.magnetic = "";
     return {

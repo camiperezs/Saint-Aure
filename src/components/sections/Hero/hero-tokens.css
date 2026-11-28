@@ -1,0 +1,41 @@
+@layer components {
+  :root {
+    --hero-bg: var(--color-background);
+    --hero-glow-1: rgba(176, 114, 50, 0.34);
+    --hero-glow-2: rgba(212, 170, 106, 0.11);
+    --hero-brown: rgba(176, 108, 44, 0.42);
+    --hero-band: rgba(255, 168, 84, 0.15);
+    --hero-amb: rgba(212, 170, 106, 0.1);
+    --hero-gold-hi: #f2d9b2;
+    --hero-ring: rgba(212, 170, 106, 0.16);
+    --hero-cta-bg: linear-gradient(180deg, #ead3a6, #cdaa72);
+    --hero-cta-fg: #1c1612;
+    --hero-cta-bd: rgba(255, 236, 200, 0.35);
+    --hero-cta-hi: rgba(255, 248, 230, 0.55);
+    --hero-cta-sh: rgba(212, 170, 106, 0.5);
+    --hero-photo-fx: none;
+    --hero-dust: 242, 217, 178;
+    --hero-dust-k: 1;
+    --hero-radius: 0.95rem;
+  }
+
+  :root[data-theme="light"] {
+    --hero-bg: var(--color-background);
+    --hero-glow-1: rgba(255, 226, 184, 0.9);
+    --hero-glow-2: rgba(222, 160, 98, 0.42);
+    --hero-brown: rgba(247, 190, 128, 0.62);
+    --hero-band: rgba(255, 196, 132, 0.5);
+    --hero-amb: rgba(204, 138, 78, 0.34);
+    --hero-gold-hi: #a8731f;
+    --hero-ring: rgba(138, 94, 36, 0.4);
+    --hero-cta-bg: linear-gradient(180deg, #efd6a8, #c9995a);
+    --hero-cta-fg: #2a1c10;
+    --hero-cta-bd: rgba(150, 104, 48, 0.55);
+    --hero-cta-hi: rgba(255, 248, 230, 0.7);
+    --hero-cta-sh: rgba(140, 84, 28, 0.55);
+    --hero-photo-fx: drop-shadow(0 28px 38px rgba(110, 56, 18, 0.34));
+    --hero-dust: 150, 100, 40;
+    --hero-dust-k: 0.85;
+    --hero-header-ink: #33241a;
+  }
+}

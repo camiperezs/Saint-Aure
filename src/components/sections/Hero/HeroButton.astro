@@ -2,8 +2,8 @@
 import Icon from "@/components/ui/Icon/Icon.astro";
 import type { Action } from "@/types/action";
 import { resolveAction } from "@/utils/action";
-import "../stage-tokens.css";
-import "./StageButton.css";
+import "./hero-tokens.css";
+import "./HeroButton.css";
 
 interface Props {
   action: Action;
@@ -22,7 +22,7 @@ const leadingIcon = variant === "satin" ? resolved.icon : undefined;
 ---
 
 <a
-  class:list={["stage-button", `stage-button--${variant}`, className]}
+  class:list={["hero-button", `hero-button--${variant}`, className]}
   href={resolved.href}
   target={resolved.target}
   rel={rel}

@@ -1,10 +1,8 @@
-import type { Hero } from "@/types/hero";
 import type { Section } from "@/types/section";
 import { page } from "@/content/page";
 
 export interface CatalogEntry {
   label: string;
-  hero?: Hero;
   section?: Section;
 }
 
@@ -81,25 +79,7 @@ function catalogServices(): CatalogEntry[] {
   ];
 }
 
-function heroes(): CatalogEntry[] {
-  const hero = page.hero;
-
-  if (!hero) {
-    return [];
-  }
-
-  const { eyebrow, title, description, actions, image } = hero;
-  const content = { eyebrow, title, description, actions, image };
-
-  return [
-    { label: "hero · fullscreen", hero },
-    { label: "hero · compact", hero: { ...content, variant: "compact" } },
-    { label: "hero · split", hero: { ...content, variant: "split" } },
-  ];
-}
-
 export const catalog: CatalogEntry[] = [
-  ...heroes(),
   ...sectionsOf("about").map((section) => ({ label: "about", section })),
   ...variants("logos", ["row", "grid"]),
   ...variants("services", ["grid", "list", "featured"]),

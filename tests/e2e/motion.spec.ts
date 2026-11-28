@@ -16,8 +16,8 @@ const REVEALED = [
   ".about__image",
   ".cta__panel",
   ".background-media",
-  ".hero-stage__copy > *",
-  ".hero-stage__photo",
+  ".hero__copy > *",
+  ".hero__photo",
 ];
 
 const PLACES = "Rosario, Roldán y Baigorria";

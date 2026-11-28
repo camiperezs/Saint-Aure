@@ -1,6 +1,6 @@
 ---
-import "../stage-tokens.css";
-import "./StageDust.css";
+import "./hero-tokens.css";
+import "./HeroDust.css";
 
 interface Props {
   class?: string;
@@ -10,11 +10,11 @@ const { class: className } = Astro.props;
 ---
 
 <canvas
-  class:list={["stage-dust", className]}
+  class:list={["hero-dust", className]}
   aria-hidden="true"
-  data-stage-dust
+  data-hero-dust
 ></canvas>
 
 <script>
-  import "./stage-dust";
+  import "./hero-dust";
 </script>

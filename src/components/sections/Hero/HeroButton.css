@@ -1,41 +1,41 @@
 @layer components {
-  .stage-button {
+  .hero-button {
     display: inline-flex;
     align-items: center;
     font: 500 0.93rem / 1 var(--font-body);
     text-decoration: none;
   }
 
-  .stage-button .icon {
+  .hero-button .icon {
     inline-size: 1.05rem;
     block-size: 1.05rem;
     flex: none;
   }
 
-  .stage-button:focus-visible {
+  .hero-button:focus-visible {
     outline: 2px solid var(--color-accent-text);
     outline-offset: 3px;
   }
 
-  .stage-button--satin {
+  .hero-button--satin {
     position: relative;
     overflow: hidden;
     gap: 0.8rem;
     padding: 1.02rem 1.45rem 1.02rem 1.3rem;
-    border-radius: var(--stage-radius);
+    border-radius: var(--hero-radius);
     letter-spacing: 0.01em;
-    color: var(--stage-cta-fg);
-    background: var(--stage-cta-bg);
-    border: 1px solid var(--stage-cta-bd);
+    color: var(--hero-cta-fg);
+    background: var(--hero-cta-bg);
+    border: 1px solid var(--hero-cta-bd);
     box-shadow:
-      inset 0 1px 0 var(--stage-cta-hi),
-      0 14px 26px -18px var(--stage-cta-sh);
+      inset 0 1px 0 var(--hero-cta-hi),
+      0 14px 26px -18px var(--hero-cta-sh);
     transition:
       transform var(--duration-slow) var(--ease-out-strong),
       box-shadow var(--duration-slow) var(--ease-out-strong);
   }
 
-  .stage-button--satin::after {
+  .hero-button--satin::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -49,15 +49,15 @@
     transition: transform 900ms var(--ease-out-strong);
   }
 
-  .stage-button--satin:hover {
+  .hero-button--satin:hover {
     transform: translateY(-2px);
   }
 
-  .stage-button--satin:hover::after {
+  .hero-button--satin:hover::after {
     transform: translateX(120%);
   }
 
-  .stage-button--underline {
+  .hero-button--underline {
     gap: 0.7rem;
     padding-block: 0.5rem;
     color: var(--color-text-primary);
@@ -69,15 +69,15 @@
     transition: color var(--duration-normal) var(--ease-standard);
   }
 
-  .stage-button--underline:hover {
+  .hero-button--underline:hover {
     color: var(--color-accent-text);
   }
 
-  .stage-button--underline .icon {
+  .hero-button--underline .icon {
     transition: transform var(--duration-slow) var(--ease-out-strong);
   }
 
-  .stage-button--underline:hover .icon {
+  .hero-button--underline:hover .icon {
     transform: translateX(4px);
   }
 }

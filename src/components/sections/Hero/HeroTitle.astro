@@ -1,7 +1,7 @@
 ---
-import type { TitleLine } from "./types";
-import "../stage-tokens.css";
-import "./StageTitle.css";
+import type { TitleLine } from "@/types/hero";
+import "./hero-tokens.css";
+import "./HeroTitle.css";
 
 interface Props {
   lines: TitleLine[];
@@ -13,9 +13,9 @@ interface Props {
 const { lines, as: Tag = "h1", id, class: className } = Astro.props;
 ---
 
-<Tag class:list={["stage-title", className]} id={id}>
+<Tag class:list={["hero-title", className]} id={id}>
   {lines.map((line) => (
-    <span class="stage-title__line">
+    <span class="hero-title__line">
       <span>
         {line.map((part) => (part.accent ? <em>{part.text}</em> : part.text))}
       </span>

@@ -1,18 +1,18 @@
 import { expect, setStorage, test } from "./fixtures";
 
-const STORAGE_KEY = "saint-aure:stage-motion";
+const STORAGE_KEY = "saint-aure:hero-motion";
 
 test("el hero tiene un único h1 con el acento y sus dos acciones", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const hero = page.locator(".hero-stage");
+  const hero = page.locator(".hero");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(hero.locator("h1")).toHaveId("hero-stage-title");
-  await expect(hero).toHaveAttribute("aria-labelledby", "hero-stage-title");
+  await expect(hero.locator("h1")).toHaveId("hero-title");
+  await expect(hero).toHaveAttribute("aria-labelledby", "hero-title");
   await expect(hero.locator("h1 em")).toHaveText("imaginaste,");
-  await expect(hero.locator(".hero-stage__lead")).toContainText(
+  await expect(hero.locator(".hero__lead")).toContainText(
     "Rosario, Roldán y Baigorria",
   );
 
@@ -31,8 +31,8 @@ test.describe("movimiento normal", () => {
   }) => {
     await page.goto("/");
 
-    const hero = page.locator(".hero-stage");
-    const button = page.locator("[data-motion-pause]");
+    const hero = page.locator(".hero");
+    const button = page.locator("[data-hero-pause]");
 
     await expect(button).toBeVisible();
     await expect(button).toHaveAttribute("aria-pressed", "false");
@@ -53,7 +53,7 @@ test.describe("movimiento normal", () => {
           .filter(
             (animation) =>
               animation.effect instanceof KeyframeEffect &&
-              animation.effect.target?.closest(".hero-stage") &&
+              animation.effect.target?.closest(".hero") &&
               animation.effect.getComputedTiming().iterations === Infinity &&
               animation.playState === "running",
           ).length,
@@ -75,10 +75,7 @@ test.describe("movimiento normal", () => {
     await setStorage(page, STORAGE_KEY, "paused");
     await page.goto("/");
 
-    await expect(page.locator(".hero-stage")).toHaveAttribute(
-      "data-paused",
-      "",
-    );
+    await expect(page.locator(".hero")).toHaveAttribute("data-paused", "");
   });
 });
 
@@ -87,7 +84,7 @@ test.describe("movimiento reducido", () => {
 
   test("no muestra el botón de pausa", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("[data-motion-pause]")).toBeHidden();
+    await expect(page.locator("[data-hero-pause]")).toBeHidden();
   });
 });
 
@@ -96,6 +93,6 @@ test.describe("sin JavaScript", () => {
 
   test("no muestra el botón de pausa", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("[data-motion-pause]")).toBeHidden();
+    await expect(page.locator("[data-hero-pause]")).toBeHidden();
   });
 });

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroStage from "@/client/HeroStage/HeroStage.astro";
-import { heroStage } from "@/client/hero-stage";
+import Hero from "@/components/sections/Hero/Hero.astro";
 import PageSections from "@/components/sections/PageSections.astro";
 import { site } from "@/config/site";
 import { page } from "@/content/page";
@@ -15,7 +14,7 @@ import { getBusinessStructuredData } from "@/utils/structured-data";
     is:inline
     set:html={getBusinessStructuredData(site)}
   />
-  <HeroStage content={heroStage} />
+  <Hero content={page.hero} />
   <PageSections
     sections={page.sections}
     labels={site.labels}

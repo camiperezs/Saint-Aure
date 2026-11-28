@@ -1,6 +1,6 @@
 ---
-import "../stage-tokens.css";
-import "./MotionPause.css";
+import "./hero-tokens.css";
+import "./HeroPause.css";
 
 interface Props {
   pauseLabel?: string;
@@ -16,11 +16,11 @@ const {
 ---
 
 <button
-  class:list={["motion-pause", className]}
+  class:list={["hero-pause", className]}
   type="button"
   aria-pressed="false"
   hidden
-  data-motion-pause
+  data-hero-pause
   data-label-pause={pauseLabel}
   data-label-resume={resumeLabel}
 >
@@ -28,5 +28,5 @@ const {
 </button>
 
 <script>
-  import "./motion-pause";
+  import "./hero-pause";
 </script>

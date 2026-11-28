@@ -59,7 +59,7 @@ Do not add redundant suffixes such as `Section` to section component names. The 
 
 | Component    | Variants / behavior                |
 | ------------ | ---------------------------------- |
-| `Hero`       | FullScreen, Compact, Split         |
+| `Hero`       | Single component (Saint Aure)      |
 | `Header`     | Minimal, Standard, Overlay         |
 | `Navigation` | Desktop navigation and mobile menu |
 | `Footer`     | Compact, Expanded                  |

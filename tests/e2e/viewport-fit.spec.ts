@@ -10,7 +10,7 @@ const SCREENS = [
 // Secciones corregidas: cada una entra en `100svh` menos el alto del header.
 // Se suma una por una cuando se trabaja (docs/plans/componentes-unicos.md D10).
 const SECTIONS = [
-  { name: "hero", selector: ".hero-stage", underHeader: true },
+  { name: "hero", selector: ".hero", underHeader: true },
   { name: "About", selector: "#about" },
 ];
 

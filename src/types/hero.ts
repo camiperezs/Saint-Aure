@@ -1,37 +1,18 @@
+import type { ImageMetadata } from "astro";
 import type { Action } from "./action";
-import type { FocalPoint, Image, OverlayLevel } from "./image";
 
-export interface HeroBase {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  actions?: Action[];
+export interface TitleSegment {
+  text: string;
+  accent?: boolean;
 }
 
-export interface HeroFullScreen extends HeroBase {
-  variant: "fullscreen";
-  image: Image;
-  overlay?: OverlayLevel;
-  focalPoint?: FocalPoint;
-  alignment?: "left" | "center" | "right";
-  editorial?: string;
-  /** Fragmento del título que se destaca en serif cursiva y color de acento. */
-  titleAccent?: string;
-}
+export type TitleLine = TitleSegment[];
 
-export interface HeroCompact extends HeroBase {
-  variant: "compact";
-  image?: Image;
-  contentWidth?: "narrow" | "standard";
+export interface Hero {
+  eyebrow: string;
+  titleLines: TitleLine[];
+  description: string;
+  image: { src: ImageMetadata; alt: string };
+  primaryAction: Action;
+  secondaryAction: Action;
 }
-
-export interface HeroSplit extends HeroBase {
-  variant: "split";
-  image: Image;
-  imagePosition?: "left" | "right";
-  ratio?: "balanced" | "content" | "image";
-  /** Fragmento del título que se destaca en serif cursiva y color de acento. */
-  titleAccent?: string;
-}
-
-export type Hero = HeroFullScreen | HeroCompact | HeroSplit;

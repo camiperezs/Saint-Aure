@@ -24,7 +24,7 @@ function createMote(y = Math.random()): Mote {
   };
 }
 
-function initStageDust(canvas: HTMLCanvasElement): void {
+function initHeroDust(canvas: HTMLCanvasElement): void {
   const area = canvas.parentElement;
   const ctx = canvas.getContext("2d");
 
@@ -46,9 +46,8 @@ function initStageDust(canvas: HTMLCanvasElement): void {
 
   const readColor = () => {
     const styles = getComputedStyle(canvas);
-    rgb = styles.getPropertyValue("--stage-dust").trim() || rgb;
-    strength =
-      Number.parseFloat(styles.getPropertyValue("--stage-dust-k")) || 1;
+    rgb = styles.getPropertyValue("--hero-dust").trim() || rgb;
+    strength = Number.parseFloat(styles.getPropertyValue("--hero-dust-k")) || 1;
   };
 
   const fitCount = () => {
@@ -165,7 +164,7 @@ function initStageDust(canvas: HTMLCanvasElement): void {
 }
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
-  "canvas[data-stage-dust]",
+  "canvas[data-hero-dust]",
 )) {
-  initStageDust(canvas);
+  initHeroDust(canvas);
 }

@@ -1,135 +1,54 @@
 ---
 import type { Hero } from "@/types/hero";
-import Actions from "@/components/ui/Actions/Actions.astro";
-import BackgroundMedia from "@/components/ui/BackgroundMedia/BackgroundMedia.astro";
-import Container from "@/components/ui/Container/Container.astro";
-import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import HeroButton from "./HeroButton.astro";
+import HeroDust from "./HeroDust.astro";
+import HeroEyebrow from "./HeroEyebrow.astro";
+import HeroOrbit from "./HeroOrbit.astro";
+import HeroPause from "./HeroPause.astro";
+import HeroPhoto from "./HeroPhoto.astro";
+import HeroTitle from "./HeroTitle.astro";
+import "./hero-tokens.css";
 import "./Hero.css";
 
-type Props = Hero;
+interface Props {
+  content: Hero;
+}
 
-const hero = Astro.props;
-const { eyebrow, title, description, actions = [] } = hero;
-// El fragmento destacado conserva su <em> (serif cursiva y color de acento).
-const accent =
-  (hero.variant === "split" || hero.variant === "fullscreen") &&
-  hero.titleAccent &&
-  title.includes(hero.titleAccent)
-    ? hero.titleAccent
-    : null;
-const titleParts = accent ? title.split(accent) : null;
+const { content } = Astro.props;
+const titleId = "hero-title";
 ---
 
-{hero.variant === "fullscreen" && (
-  <section
-    class:list={[
-      "hero",
-      "hero--fullscreen",
-      "on-overlay",
-      `hero--align-${hero.alignment ?? "left"}`,
-    ]}
-    data-hero
-  >
-    <div class="hero__frame" data-hero-frame>
-      <BackgroundMedia
-        image={hero.image}
-        overlay={hero.overlay}
-        focalPoint={hero.focalPoint}
+<section class="hero" aria-labelledby={titleId} data-motion-scope>
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__amb"></div>
+    <div class="hero__glow"></div>
+    <div class="hero__band"></div>
+  </div>
+
+  <div class="hero__comp">
+    <div class="hero__media">
+      <HeroOrbit />
+      <HeroPhoto
+        class="hero__photo"
+        src={content.image.src}
+        alt={content.image.alt}
+        widths={[480, 800, 1132]}
+        sizes="(min-width: 64rem) 45vw, 80vw"
         priority
       />
     </div>
-    <Container size="wide" class="hero__inner">
-      <div class="hero__content" data-hero-content>
-        {eyebrow && (
-          <p class="hero__eyebrow" data-hero-in>
-            {eyebrow}
-          </p>
-        )}
-        <h1 class="hero__title text-reflow" data-hero-title>
-          {titleParts ? (
-            <>
-              {titleParts[0]}
-              <em class="hero__title-accent">{accent}</em>
-              {titleParts[1]}
-            </>
-          ) : (
-            title
-          )}
-        </h1>
-        {description && (
-          <p class="hero__description" data-hero-in>
-            {description}
-          </p>
-        )}
-        <div class="hero__actions" data-hero-in>
-          <Actions actions={actions} />
-        </div>
-      </div>
-      {hero.editorial && (
-        <p class="hero__editorial" data-hero-in data-hero-editorial>
-          {hero.editorial}
-        </p>
-      )}
-    </Container>
-  </section>
-)}
 
-{hero.variant === "compact" && (
-  <section class="hero hero--compact">
-    <Container size={hero.contentWidth ?? "standard"} class="hero__inner">
-      <div class="hero__content">
-        {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
-        <h1 class="hero__title text-reflow">{title}</h1>
-        {description && <p class="hero__description">{description}</p>}
-        <Actions actions={actions} class="hero__actions" />
+    <div class="hero__copy">
+      <HeroEyebrow class="hero__eyebrow">{content.eyebrow}</HeroEyebrow>
+      <HeroTitle class="hero__title" id={titleId} lines={content.titleLines} />
+      <p class="hero__lead">{content.description}</p>
+      <div class="hero__actions">
+        <HeroButton action={content.primaryAction} variant="satin" />
+        <HeroButton action={content.secondaryAction} variant="underline" />
       </div>
-      {hero.image && (
-        <Media
-          image={hero.image}
-          priority
-          class="hero__image"
-          sizes={imageSizes.content}
-        />
-      )}
-    </Container>
-  </section>
-)}
+    </div>
+  </div>
 
-{hero.variant === "split" && (
-  <section
-    class:list={[
-      "hero",
-      "hero--split",
-      `hero--image-${hero.imagePosition ?? "right"}`,
-      `hero--ratio-${hero.ratio ?? "balanced"}`,
-    ]}
-  >
-    <Container size="wide" class="hero__inner">
-      <div class="hero__content">
-        {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
-        <h1 class="hero__title text-reflow">
-          {titleParts ? (
-            <>
-              {titleParts[0]}
-              <em class="hero__title-accent">{accent}</em>
-              {titleParts[1]}
-            </>
-          ) : (
-            title
-          )}
-        </h1>
-        {description && <p class="hero__description">{description}</p>}
-        <Actions actions={actions} class="hero__actions" />
-      </div>
-      <div class="hero__media">
-        <Media
-          image={hero.image}
-          priority
-          class="hero__image"
-          sizes={imageSizes.half}
-        />
-      </div>
-    </Container>
-  </section>
-)}
+  <HeroDust class="hero__dust" />
+  <HeroPause class="hero__pause" />
+</section>

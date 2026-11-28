@@ -1,18 +1,18 @@
 @layer components {
-  .stage-photo {
+  .hero-photo {
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    filter: var(--stage-photo-fx);
+    filter: var(--hero-photo-fx);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .stage-photo {
-      animation: stage-reveal 1.8s var(--ease-out-expo) 0.1s both;
+    .hero-photo {
+      animation: hero-reveal 1.8s var(--ease-out-expo) 0.1s both;
     }
   }
 
-  @keyframes stage-reveal {
+  @keyframes hero-reveal {
     from {
       opacity: 0;
       transform: translateY(20px);

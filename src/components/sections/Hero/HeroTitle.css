@@ -1,5 +1,5 @@
 @layer components {
-  .stage-title {
+  .hero-title {
     font-family: var(--font-heading);
     font-weight: 400;
     line-height: 1.05;
@@ -8,7 +8,7 @@
     text-wrap: balance;
   }
 
-  .stage-title__line {
+  .hero-title__line {
     display: block;
     overflow: hidden;
     padding-block-end: 0.14em;
@@ -16,65 +16,65 @@
     padding-inline-end: 0.08em;
   }
 
-  .stage-title__line > span {
+  .hero-title__line > span {
     display: block;
   }
 
-  .stage-title em {
+  .hero-title em {
     font-style: italic;
     color: var(--color-accent-text);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .stage-title__line > span {
-      animation: stage-rise 1.2s var(--ease-out-expo) both;
+    .hero-title__line > span {
+      animation: hero-rise 1.2s var(--ease-out-expo) both;
     }
 
-    .stage-title__line:nth-child(1) > span {
+    .hero-title__line:nth-child(1) > span {
       animation-delay: 0.12s;
     }
 
-    .stage-title__line:nth-child(2) > span {
+    .hero-title__line:nth-child(2) > span {
       animation-delay: 0.24s;
     }
 
-    .stage-title__line:nth-child(3) > span {
+    .hero-title__line:nth-child(3) > span {
       animation-delay: 0.36s;
     }
 
-    .stage-title__line:nth-child(4) > span {
+    .hero-title__line:nth-child(4) > span {
       animation-delay: 0.48s;
     }
 
-    .stage-title__line:nth-child(5) > span {
+    .hero-title__line:nth-child(5) > span {
       animation-delay: 0.6s;
     }
 
-    .stage-title em {
+    .hero-title em {
       color: transparent;
       background: linear-gradient(
           100deg,
           var(--color-accent-text) 25%,
-          var(--stage-gold-hi) 46%,
+          var(--hero-gold-hi) 46%,
           var(--color-accent-text) 68%
         )
         100% 0 / 260% 100%;
       background-clip: text;
-      animation: stage-shine 7s ease-in-out 2s infinite;
+      animation: hero-shine 7s ease-in-out 2s infinite;
     }
 
-    [data-paused] .stage-title em {
+    [data-paused] .hero-title em {
       animation-play-state: paused;
     }
   }
 
-  @keyframes stage-rise {
+  @keyframes hero-rise {
     from {
       transform: translateY(108%);
     }
   }
 
-  @keyframes stage-shine {
+  @keyframes hero-shine {
     0%,
     100% {
       background-position: 100% 0;

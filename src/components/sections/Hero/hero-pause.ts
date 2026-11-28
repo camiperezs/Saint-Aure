@@ -1,4 +1,4 @@
-const STORAGE_KEY = "saint-aure:stage-motion";
+const STORAGE_KEY = "saint-aure:hero-motion";
 
 function readPaused(): boolean {
   try {
@@ -49,7 +49,7 @@ function initMotionPause(button: HTMLButtonElement): void {
 }
 
 for (const button of document.querySelectorAll<HTMLButtonElement>(
-  "[data-motion-pause]",
+  "[data-hero-pause]",
 )) {
   initMotionPause(button);
 }

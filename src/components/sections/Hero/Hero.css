@@ -1,417 +1,251 @@
 @layer components {
   .hero {
-    padding-block: var(--space-fluid-lg);
+    --hh: clamp(40rem, 100svh, 62rem);
+    --u: min(0.06944vw, calc(var(--hh) / 900));
+    --hero-hdr: 4.5rem;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    block-size: var(--hh);
+    color: var(--color-text-primary);
+    background-color: var(--hero-bg);
   }
 
-  .hero__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(46% 64% at 74% 46%, var(--hero-glow-1), transparent 72%),
+      radial-gradient(36% 46% at 6% 0%, var(--hero-glow-2), transparent 70%);
   }
 
-  .hero__eyebrow {
-    font-size: var(--text-ui);
-    font-weight: var(--font-semibold);
-    letter-spacing: var(--eyebrow-tracking);
-    text-transform: var(--eyebrow-transform);
-    color: var(--color-text-secondary);
+  .hero__glow {
+    position: absolute;
+    inset-inline-end: -8%;
+    inset-block-start: -14%;
+    inline-size: 86%;
+    block-size: 120%;
+    background: radial-gradient(closest-side, var(--hero-brown), transparent);
+  }
+
+  .hero__amb {
+    position: absolute;
+    inset-inline-start: -12%;
+    inset-block-start: -20%;
+    inline-size: 60%;
+    block-size: 70%;
+    background: radial-gradient(closest-side, var(--hero-amb), transparent);
+  }
+
+  .hero__band {
+    position: absolute;
+    inset-inline-end: -10%;
+    inset-block-start: 30%;
+    inline-size: 92%;
+    block-size: 34%;
+    background: radial-gradient(closest-side, var(--hero-band), transparent);
+    filter: blur(24px);
+  }
+
+  .hero__dust {
+    z-index: 2;
+  }
+
+  .hero__comp {
+    position: absolute;
+    inset-inline-start: calc(50% - 720 * var(--u));
+    inset-block-end: 0;
+    inline-size: calc(1440 * var(--u));
+    block-size: calc(900 * var(--u));
+  }
+
+  .hero__media {
+    --hero-orbit-size: calc(790 * var(--u));
+
+    position: absolute;
+    z-index: 3;
+    inset-inline-start: calc(645 * var(--u));
+    inset-block-start: calc(76 * var(--u));
+    block-size: calc(840 * var(--u));
+    aspect-ratio: 1132 / 1389;
+  }
+
+  .hero__photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__pause {
+    position: absolute;
+    z-index: 4;
+    inset-inline-start: var(--layout-gutter);
+    inset-block-end: 1.25rem;
+  }
+
+  .hero__copy {
+    position: absolute;
+    z-index: 3;
+    inset-inline-start: calc(80 * var(--u));
+    inset-block-start: calc(196 * var(--u));
+    inline-size: calc(660 * var(--u));
   }
 
   .hero__title {
-    font-family: var(--font-heading);
-    font-size: var(--text-display);
-    font-weight: var(--text-display-weight);
-    line-height: var(--text-display-line-height);
-    letter-spacing: var(--text-heading-tracking);
-    text-wrap: balance;
+    margin: 1.25rem 0 1.5rem;
+    font-size: max(2.5rem, calc(80 * var(--u)));
   }
 
-  .hero__description {
-    max-inline-size: 60ch;
+  .hero__lead {
+    max-inline-size: 34ch;
+    margin: 0 0 2.1rem;
+    font-size: max(1rem, calc(19 * var(--u)));
+    line-height: 1.7;
     color: var(--color-text-secondary);
     text-wrap: pretty;
   }
 
   .hero__actions {
-    margin-block-start: var(--space-3);
-  }
-
-  .hero__image {
-    inline-size: 100%;
-    block-size: auto;
-    object-fit: cover;
-  }
-
-  .hero__editorial {
-    font-size: var(--text-ui);
-    font-weight: var(--font-medium);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--color-text-secondary) 85%, transparent);
-    padding-block: var(--space-4);
-    border-block-start: 1px solid currentColor;
-    margin-block-start: var(--space-4);
-  }
-
-  /* Full screen. Composición a pantalla completa: la foto es el fondo
-     (marco con cortina y compresión por scroll, ver src/scripts/motion/hero.ts),
-     titular grande en serif y una línea editorial al pie. */
-  .hero--fullscreen {
-    --hero-accent: var(--color-text-on-overlay);
-
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: end;
-    min-block-size: 100svh;
-    overflow: clip;
-    padding-block: calc(4rem + var(--space-fluid-lg)) var(--space-fluid-md);
-  }
-
-  .hero__frame {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .hero--fullscreen .hero__inner {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-fluid-md);
-  }
-
-  .hero--fullscreen .hero__content {
-    max-inline-size: 64rem;
-    gap: var(--space-6);
-  }
-
-  .hero--fullscreen .hero__eyebrow {
-    display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
-    font-size: 0.6875rem;
+    gap: 1.1rem 1.6rem;
   }
 
-  .hero--fullscreen .hero__eyebrow::before {
-    content: "";
-    flex: none;
-    inline-size: 2.5rem;
-    block-size: 1px;
-    background: currentColor;
-    transform: scaleX(var(--rule, 1));
-    transform-origin: left center;
-  }
+  @media (width < 64rem) {
+    .hero {
+      block-size: auto;
+      padding-block-start: calc(var(--hero-hdr) - 0.5rem);
+    }
 
-  .hero--fullscreen .hero__title {
-    font-size: clamp(2.75rem, 8.5vw, 8rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    text-wrap: wrap;
-  }
+    .hero__comp {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      display: flex;
+      flex-direction: column;
+    }
 
-  .hero--fullscreen .hero__title-accent {
-    font-style: italic;
-    font-weight: var(--font-regular);
-    color: var(--hero-accent);
-  }
+    .hero__media {
+      --hero-orbit-size: 112%;
 
-  .hero--fullscreen .hero__description {
-    font-size: var(--text-lg, 1.125rem);
-    font-weight: 300;
-  }
+      position: relative;
+      inset: auto;
+      block-size: auto;
+      inline-size: min(80vw, 31rem);
+      margin-inline: auto;
+    }
 
-  .hero--fullscreen .hero__editorial {
-    margin-block-start: 0;
-    transform-origin: left center;
-  }
+    .hero__copy {
+      position: relative;
+      inset: auto;
+      inline-size: auto;
+      margin: -1.5rem 0 0;
+      padding: 0 var(--layout-gutter) 4.75rem;
+    }
 
-  /* Estado inicial del movimiento: solo con `has-motion` (el failsafe de
-     motion-init.js lo quita si el módulo no arranca). El H1 espera a SplitText
-     igual que los títulos de sección; la foto se descubre con clip-path. */
-  .has-motion .hero--fullscreen .hero__title:not([data-reveal-state="ready"]) {
-    visibility: hidden;
-  }
+    .hero__bg {
+      background:
+        radial-gradient(
+          70% 38% at 55% 30%,
+          var(--hero-glow-1),
+          transparent 72%
+        ),
+        radial-gradient(60% 30% at 0 0, var(--hero-glow-2), transparent 70%);
+    }
 
-  .has-motion .hero--fullscreen [data-hero-in] {
-    opacity: 0;
-  }
+    .hero__glow {
+      inset-inline-end: -30%;
+      inset-block-start: -4%;
+      inline-size: 130%;
+      block-size: 60%;
+    }
 
-  .has-motion .hero--fullscreen .background-media {
-    clip-path: inset(0 0 100% 0);
-  }
+    .hero__band {
+      inset-block-start: 14%;
+      block-size: 20%;
+    }
 
-  .has-motion .hero--fullscreen {
-    --rule: 0;
-  }
+    .hero__title {
+      font-size: clamp(2.35rem, 9.6vw, 3.7rem);
+    }
 
-  .hero--align-center .hero__content {
-    align-items: center;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  .hero--align-center .hero__actions {
-    justify-content: center;
-  }
-
-  .hero--align-right .hero__content {
-    margin-inline-start: auto;
-  }
-
-  /* Compact */
-  .hero--compact .hero__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-fluid-md);
-  }
-
-  /* Split. Todo sale de los tokens del tema (claro/oscuro) y de la paleta del
-     cliente: nada de colores fijos. */
-  .hero--split {
-    position: relative;
-    --hero-bg: var(--color-background);
-    --hero-accent: var(--color-link);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero--split .hero__inner {
-    flex: 1;
-    display: grid;
-    align-items: center;
-    gap: var(--space-fluid-md);
-  }
-
-  /* La foto llena su columna y se recorta con intención (object-position
-     apunta al cabello y al reflejo del sol). Los bordes se funden con el
-     fondo del tema. */
-  .hero--split .hero__media {
-    position: relative;
-    overflow: hidden;
-    min-block-size: 460px;
-  }
-
-  /* Resplandor del sol (solo tema oscuro): luz cálida de la paleta detrás de
-     la foto, arriba a la derecha. En claro se omite: ensucia el fondo. */
-  [data-theme="dark"] .hero--split .hero__media::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 70% 55% at 85% 28%,
-      color-mix(in srgb, var(--color-brand-400) 45%, transparent),
-      transparent 70%
-    );
-  }
-
-  /* Overlay vertical en mobile; en desktop pasa a lateral (ver más abajo). */
-  .hero--split .hero__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(to bottom, var(--hero-bg) 0%, transparent 35%);
-  }
-
-  .hero--split .hero__image {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    object-position: 55% 30%;
-    transform: scale(1);
-    transition: transform var(--duration-reveal)
-      var(--ease-out-strong, ease-out);
-  }
-
-  /* Hover real solamente: zoom discreto, sin tocar el contenedor ni los
-     degradados (el recorte lo hace .hero__media con overflow: hidden). */
-  @media (hover: hover) and (pointer: fine) {
-    .hero--split .hero__media:hover .hero__image {
-      transform: scale(1.025);
+    .hero__lead {
+      font-size: 1.02rem;
     }
   }
 
-  .hero--split .hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: 0.6875rem;
-    color: var(--hero-accent);
-  }
-
-  .hero--split .hero__eyebrow::before {
-    content: "";
-    flex: none;
-    inline-size: 2rem;
-    block-size: 1px;
-    background: currentColor;
-  }
-
-  .hero--split .hero__title {
-    font-size: clamp(2.5rem, 5vw, 4.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    font-family: var(--font-body);
-    font-weight: var(--font-regular);
-    max-inline-size: 8.5em;
-  }
-
-  .hero--split .hero__title-accent {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-weight: var(--font-regular);
-    color: var(--hero-accent);
-  }
-
-  .hero--split .hero__description {
-    font-weight: 300;
-  }
-
-  /* CTA apilados: WhatsApp arriba, "Ver trabajos" abajo, mismo ancho. */
-  .hero--split .hero__actions {
-    flex-direction: column;
-    align-items: stretch;
-    inline-size: fit-content;
-    max-inline-size: 100%;
-    gap: var(--space-3);
-  }
-
-  /* Botones del hero split: pill y tipografía propia; los colores los dan
-     los tokens del botón (primary / outline), así respetan el tema. */
-  .hero--split .button {
-    border-radius: 9999px;
-    font-size: var(--text-caption);
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .hero--split .button.button--primary {
-    transition:
-      var(--transition-colors),
-      filter var(--duration-normal) var(--ease-standard),
-      box-shadow var(--duration-normal) var(--ease-standard),
-      transform var(--duration-fast) var(--ease-out-strong);
-    box-shadow: 0 0 1.5625rem
-      color-mix(in srgb, var(--button-background) 35%, transparent);
-  }
-
-  .hero--split .button.button--primary[aria-disabled="true"] {
-    box-shadow: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hero--split
-      .button.button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-      filter: brightness(1.08);
-      box-shadow: 0 0 2.25rem
-        color-mix(in srgb, var(--button-background) 55%, transparent);
+  @media (40rem <= width < 64rem) {
+    .hero__media {
+      inline-size: min(56vw, 31rem);
     }
 
-    .hero--split .button.button--primary:hover .icon {
-      transform: translateX(3px);
-    }
-
-    .hero--split .button.button--outline:hover {
-      border-color: var(--hero-accent);
+    .hero__copy {
+      max-inline-size: 36rem;
     }
   }
 
-  .hero--split .button .icon {
-    transition: transform var(--duration-normal) var(--ease-out-strong);
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__eyebrow,
+    .hero__lead,
+    .hero__actions,
+    .hero__pause {
+      animation: hero-up 1s var(--ease-out-expo) both;
+    }
 
-  @media (min-width: 64rem) {
-    .hero--split .hero__description {
-      font-size: 1.125rem;
+    .hero__eyebrow {
+      animation-delay: 0.05s;
+    }
+
+    .hero__lead {
+      animation-delay: 0.85s;
+    }
+
+    .hero__actions {
+      animation-delay: 1s;
+    }
+
+    .hero__pause {
+      animation-delay: 1.3s;
+    }
+
+    .hero__glow {
+      animation: hero-breathe 16s ease-in-out infinite alternate;
+    }
+
+    .hero__band {
+      animation: hero-drift 24s ease-in-out infinite alternate;
+    }
+
+    .hero[data-paused] :is(.hero__glow, .hero__band) {
+      animation-play-state: paused;
     }
   }
 
-  @media (min-width: 64rem) {
-    .hero--ratio-balanced .hero__inner {
-      grid-template-columns: 1fr 1fr;
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes hero-breathe {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
     }
 
-    .hero--ratio-content .hero__inner {
-      grid-template-columns: 3fr 2fr;
+    to {
+      opacity: 1;
+      transform: scale(1.06);
     }
+  }
 
-    .hero--ratio-image .hero__inner {
-      grid-template-columns: 1fr clamp(30rem, 66svh, 46vw);
-    }
-
-    .hero--image-left.hero--ratio-content .hero__inner {
-      grid-template-columns: 2fr 3fr;
-    }
-
-    .hero--image-left.hero--ratio-image .hero__inner {
-      grid-template-columns: clamp(30rem, 66svh, 46vw) 1fr;
-    }
-
-    /* El header (sticky y transparente) no ocupa espacio: el hero sube por
-       detrás y la foto llega hasta el borde superior de la pantalla. */
-    .hero--split {
-      --hero-header-offset: 3.5rem;
-      margin-block-start: calc(-1 * var(--hero-header-offset));
-      min-block-size: 100svh;
-      padding-block: 0;
-    }
-
-    /* La foto va de borde a borde (arriba, derecha y abajo); el texto se
-       alinea con el contenedor de 96rem. */
-    .hero--split .hero__inner {
-      max-width: none;
-      padding-inline: 0;
-      align-items: stretch;
-      grid-template-rows: 1fr;
-      gap: 0;
-    }
-
-    /* Columna de texto con su padding; la imagen va de borde a borde. */
-    .hero--split .hero__content {
-      grid-column: 1;
-      grid-row: 1;
-      align-self: center;
-      padding: 6rem 4rem;
-      padding-inline-start: max(4rem, calc((100vw - 96rem) / 2 + 4rem));
-    }
-
-    .hero--split .hero__media {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    /* Degradado que funde la foto con el fondo; --hero-fade-dir marca hacia
-       qué lado queda el texto. */
-    .hero--split .hero__media::after {
-      --hero-fade-dir: to right;
-
-      background: linear-gradient(
-        var(--hero-fade-dir),
-        color-mix(in srgb, var(--hero-bg) 100%, transparent) 0%,
-        color-mix(in srgb, var(--hero-bg) 85%, transparent) 8%,
-        color-mix(in srgb, var(--hero-bg) 55%, transparent) 18%,
-        color-mix(in srgb, var(--hero-bg) 25%, transparent) 30%,
-        color-mix(in srgb, var(--hero-bg) 8%, transparent) 42%,
-        color-mix(in srgb, var(--hero-bg) 0%, transparent) 55%
-      );
-    }
-
-    .hero--split.hero--image-left .hero__media {
-      grid-column: 1;
-    }
-
-    .hero--split.hero--image-left .hero__content {
-      grid-column: 2;
-    }
-
-    .hero--split.hero--image-left .hero__media::after {
-      --hero-fade-dir: to left;
+  @keyframes hero-drift {
+    to {
+      transform: translateX(-5%);
     }
   }
 }
