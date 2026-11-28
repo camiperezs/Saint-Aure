@@ -85,7 +85,7 @@ Orden de trabajo (cada una es una etapa propia, la siguiente solo cuando la ante
 | About                  | Hecha                                                      |
 | Hero                   | Hecha                                                      |
 | Header y botón flotante | Hecha                                                     |
-| Services (catálogo)    | Sin plan. Pedir boceto, plan nuevo con `/etapas`           |
+| Services (acordeón)    | Hecha                                                      |
 | Gallery                | Sin plan                                                   |
 | Stats                  | Sin plan                                                   |
 | CTA                    | Sin plan                                                   |

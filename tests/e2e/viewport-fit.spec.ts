@@ -12,6 +12,7 @@ const SCREENS = [
 const SECTIONS = [
   { name: "hero", selector: ".hero", underHeader: true },
   { name: "About", selector: "#about" },
+  { name: "Services", selector: "#services" },
 ];
 
 for (const screen of SCREENS) {

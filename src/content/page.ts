@@ -160,8 +160,6 @@ export const page = {
       type: "services",
       eyebrow: "Colección de servicios",
       title: "Especialidades",
-      description:
-        "Pasá el cursor o tocá una especialidad para ver el detalle.",
       services,
     },
     {

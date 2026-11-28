@@ -12,7 +12,6 @@ const REVEALED = [
   ".section-title__heading",
   ".stats__value",
   ".stats__label",
-  ".services__item",
   ".about__image",
   ".cta__panel",
   ".background-media",
@@ -108,29 +107,24 @@ test.describe("movimiento reducido", () => {
     await expect(page.locator(".gallery.is-horizontal")).toHaveCount(0);
   });
 
-  test("el panel del catálogo cambia sin animaciones de desplazamiento", async ({
-    page,
-  }) => {
+  test("el acordeón de servicios cambia sin transiciones", async ({ page }) => {
     await page.goto("/");
 
-    const tabs = page.getByRole("tab");
-    await tabs.nth(1).scrollIntoViewIfNeeded();
-    await tabs.nth(1).click();
+    const photos = page.locator("[data-services-item]");
+    await photos.nth(1).scrollIntoViewIfNeeded();
+    await photos.nth(1).click();
 
-    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(photos.nth(1)).toHaveAttribute("aria-expanded", "true");
     const running = await page.evaluate(
       () =>
-        document.getAnimations().filter(
-          (animation) =>
-            // `visibility` es una transición discreta, no se desplaza nada.
-            !(
-              animation instanceof CSSTransition &&
-              animation.transitionProperty === "visibility"
-            ) &&
-            animation.effect instanceof KeyframeEffect &&
-            animation.effect.target?.closest("[role=tabpanel]") &&
-            animation.playState === "running",
-        ).length,
+        document
+          .getAnimations()
+          .filter(
+            (animation) =>
+              animation.effect instanceof KeyframeEffect &&
+              animation.effect.target?.closest("#services") &&
+              animation.playState === "running",
+          ).length,
     );
     expect(running).toBe(0);
   });

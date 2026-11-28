@@ -13,14 +13,6 @@
     margin-block-end: clamp(1rem, 3svh, 2.75rem);
   }
 
-  .services__hint {
-    max-inline-size: 34rem;
-    margin: 0;
-    font-size: var(--text-small);
-    line-height: 1.65;
-    color: var(--color-text-secondary);
-  }
-
   .services__list {
     --services-height: clamp(20rem, min(34vw, 52svh), 42rem);
     --services-photo: calc(var(--services-height) * 0.8);
@@ -372,10 +364,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .services__image,
-    .services__label,
-    .services__detail,
-    .services__item[data-open] .services__detail {
+    .services *,
+    .services *::before,
+    .services *::after,
+    .services .services__item[data-open] .services__detail {
       transition: none;
     }
   }

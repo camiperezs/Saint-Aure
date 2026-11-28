@@ -54,6 +54,5 @@ export interface Services {
   type: "services";
   title: string;
   eyebrow?: string;
-  description?: string;
   services: Service[];
 }

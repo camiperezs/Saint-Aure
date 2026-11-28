@@ -97,11 +97,9 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 **Services**
 
-- Receives a collection of services.
-- Variants: Grid, List, Featured and Catalog.
-- Catalog (`ServiceCatalog.astro`, `src/scripts/service-catalog.ts`) is an interactive tab-style selector: cards (image + title only) and a detail panel. It uses `title`, `description`, `visual` (image), `specs`, `footnote`, `price` and the WhatsApp message `Hola, quiero consultar por {title}.`; `label` and `featured` are not shown and the section receives no `description` or `action`. `ServiceLabels` requires `previous` and `next`.
-- Catalog semantics: cards are `button role="tab"` inside a `tablist` (`aria-selected`, `aria-controls`, roving `tabindex`); every panel is server-rendered as `role="tabpanel"` and the selection toggles visibility, so the first service shows without JS. The arrows and ← → move the selection in an endless loop; Home/End jump to the first/last. The script is bundled by Astro (no inline CSP hash) and respects `prefers-reduced-motion`.
-- Each service has an ID, title and description; image, icon, price, label and CTA are optional.
+- Receives a collection of services. Single accordion component (`Services.astro`, `src/scripts/services.ts`), no variants.
+- Each service has `title`, `description`, `image`, `category`, optional `duration` (shown as the `toConfirm` label when missing), `modality`, `includes` and `price`; the CTA is WhatsApp with `Hola, quiero consultar por {title}.`. `ServiceLabels` supplies `previous`, `next`, `toConfirm`, `view`, `duration`, `modality` and `includes`.
+- Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fits one screen (`viewport-fit` test).
 - Price formats: fixed, starting-at and on-request.
 - Both individual service CTAs and a general section CTA are optional.
 - Featured item is selected explicitly with a `featured` property, not implicitly by array order.
@@ -272,7 +270,6 @@ Within a client repository:
 - `public/` is reserved for files that need stable public paths or cannot use the asset pipeline: favicon, social preview image and fonts.
 - External image URLs may be used when the source is trusted; they should declare `width` and `height`.
 - The brand logo is optional (`SiteConfig.logo`, an `Image`). Header, Footer and the JSON-LD use it when present and fall back to the brand text otherwise; `width` and `height` are required to avoid layout shift.
-- Known exception: `ServiceCatalog` (Services `catalog` variant) lives in the template but is used by a single client (Saint Aure). It is not generalized.
 
 The step-by-step workflow is documented in [Create a new landing](../guides/new-landing.md).
 
