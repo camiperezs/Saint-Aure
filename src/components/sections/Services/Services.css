@@ -49,21 +49,25 @@
   .services__photo {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: 100%;
+    inset-inline-start: 50%;
+    inline-size: var(--services-photo);
     padding: 0;
     overflow: hidden;
     color: var(--color-text-on-overlay);
     cursor: pointer;
     background: none;
     border: 0;
+    translate: -50% 0;
     transition:
+      inset-inline-start var(--duration-accordion) var(--ease-accordion),
+      translate var(--duration-accordion) var(--ease-accordion),
       inline-size var(--duration-accordion) var(--ease-accordion),
       block-size var(--duration-accordion) var(--ease-accordion);
   }
 
   .services__item[data-open] .services__photo {
-    inline-size: var(--services-photo);
+    inset-inline-start: 0;
+    translate: 0 0;
     cursor: default;
   }
 
@@ -87,8 +91,8 @@
 
   .services__label {
     position: absolute;
-    inset-inline-start: 50%;
-    inset-block-end: var(--space-5);
+    left: 50%;
+    bottom: var(--space-5);
     font-family: var(--font-heading);
     font-size: 1.15rem;
     white-space: nowrap;
@@ -117,6 +121,22 @@
   .services__item[data-open] .services__panel {
     inline-size: calc(100% - var(--services-photo));
     pointer-events: auto;
+  }
+
+  @media (min-width: 70.0625rem) {
+    .services__panel {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .services__detail {
+      flex: none;
+    }
+
+    [data-direction="prev"] .services__panel {
+      inset-inline: var(--services-photo) auto;
+      justify-content: flex-start;
+    }
   }
 
   .services__detail {
@@ -294,6 +314,12 @@
   }
 
   @media (max-width: 70rem) {
+    .services__photo {
+      inset-inline-start: 0;
+      inline-size: 100%;
+      translate: none;
+    }
+
     .services__list {
       flex-direction: column;
       block-size: auto;

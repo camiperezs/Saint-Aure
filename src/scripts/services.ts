@@ -34,6 +34,7 @@ export function initServices(root: HTMLElement): void {
   let timer: number | undefined;
 
   function open(index: number): void {
+    root.dataset.direction = index < current ? "prev" : "next";
     current = index;
     items.forEach((item, i) => {
       const isOpen = i === index;

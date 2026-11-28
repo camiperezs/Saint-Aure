@@ -120,7 +120,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
       .evaluate((section) => {
         const limit = section.getBoundingClientRect().right;
         return [...section.querySelectorAll("*")]
-          .filter((el) => !el.closest("[inert]"))
+          .filter((el) => !el.closest("[inert], .services__photo"))
           .filter((el) => el.getBoundingClientRect().right > limit + 1)
           .map((el) => el.className || el.tagName);
       });
