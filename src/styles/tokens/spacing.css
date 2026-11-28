@@ -22,9 +22,9 @@
   --space-fluid-lg: clamp(var(--space-8), 6vw, var(--space-24));
 
   /* Density: section spacing and grid gaps */
-  --section-spacing-compact: clamp(3rem, 6vw, 5rem);
-  --section-spacing-normal: clamp(4rem, 7vw, 7rem);
-  --section-spacing-airy: clamp(5rem, 10vw, 9rem);
+  --section-spacing-compact: clamp(2.5rem, min(6vw, 6svh), 5rem);
+  --section-spacing-normal: clamp(3rem, min(7vw, 8svh), 7rem);
+  --section-spacing-airy: clamp(3.5rem, min(10vw, 11svh), 9rem);
 
   --grid-gap-compact: clamp(0.75rem, 1.5vw, 1.5rem);
   --grid-gap-normal: clamp(1rem, 2vw, 2rem);

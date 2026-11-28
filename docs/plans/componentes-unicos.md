@@ -56,7 +56,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/componente
 - **Archivos**: los tokens de tipografía y espaciado, `SectionTitle.css`, `tests/e2e/viewport-fit.spec.ts` (nuevo). Los tokens son globales: al terminar se revisa con capturas que Services, Gallery, Stats y CTA siguen legibles. Sus ajustes finos quedan para cuando se trabajen.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, y el nuevo `viewport-fit.spec.ts` (el caso de About puede quedar marcado como pendiente hasta la etapa 2). Capturas de Hero, Services, Gallery, Stats y CTA a 1366×768 y 1440×900. `npm run check:contrast` si se toca algún color.
 - **Modelo sugerido**: Opus (tokens globales y criterio visual).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Titular 42,2 px a 1366×768 y 49,5 px a 1440×900 (56 px desde 1920×1080); relleno `airy` 84 / 99 px. `SectionTitle` ya no multiplica. El hero va bajo el header (overlay), así que su test compara contra `innerHeight` completo. About mide 960 px a 1366×768 y 1004 px a 1440×900 (antes 1231 y 1261): sigue fuera, lo resuelve la etapa 2 (su test está en `fixme`).
 
 ### Etapa 2: About único
 

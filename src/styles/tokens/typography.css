@@ -11,12 +11,12 @@
   --font-bold: 700;
 
   /* Display */
-  --text-display: clamp(2.75rem, 6vw, 5rem);
+  --text-display: clamp(2.75rem, min(6vw, 9svh), 5rem);
   --text-display-line-height: 1.05;
   --text-display-weight: var(--font-bold);
 
   /* Heading */
-  --text-heading: clamp(2rem, 4vw, 3.5rem);
+  --text-heading: clamp(2rem, min(4vw, 5.5svh), 3.5rem);
   --text-heading-line-height: 1.15;
   --text-heading-weight: var(--font-semibold);
   --text-heading-tracking: normal;

@@ -67,9 +67,9 @@
     color: var(--color-accent-text);
   }
 
-  /* Título protagonista: liviano y algo mayor que el heading base. */
+  /* Título protagonista: liviano, mismo tamaño que el heading base. */
   .section-title--accent .section-title__heading {
-    font-size: calc(var(--text-heading) * 1.15);
+    font-size: var(--text-heading);
     font-weight: 300;
     line-height: 1.1;
     text-wrap: balance;
