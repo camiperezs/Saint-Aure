@@ -85,6 +85,20 @@
     filter: none;
   }
 
+  @media (min-width: 70.0625rem) {
+    .services__image {
+      transform: scale(1.7);
+      transform-origin: 50% 35%;
+      transition:
+        filter var(--duration-reveal) var(--ease-standard),
+        transform var(--duration-accordion) var(--ease-accordion);
+    }
+
+    .services__item[data-open] .services__image {
+      transform: none;
+    }
+  }
+
   .services__label {
     position: absolute;
     left: 50%;
