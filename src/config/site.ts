@@ -140,6 +140,11 @@ export const site: SiteConfig = {
       priceOnRequest: "Precio a consultar",
       previous: "Especialidad anterior",
       next: "Especialidad siguiente",
+      toConfirm: "A confirmar",
+      view: "Ver {title}",
+      duration: "Duración",
+      modality: "Modalidad",
+      includes: "Incluye",
     },
     testimonials: {
       previous: "Testimonio anterior",

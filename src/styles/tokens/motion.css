@@ -5,6 +5,8 @@
   --duration-slow: 300ms;
   --duration-reveal: 600ms;
   --duration-spin: 800ms;
+  --duration-accordion: 900ms;
+  --duration-intent: 220ms;
 
   /* Easing */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -13,6 +15,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-linear: linear;
+  --ease-accordion: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Transitions */
   --transition-colors:
@@ -32,5 +35,6 @@
     --duration-normal: 0ms;
     --duration-slow: 0ms;
     --duration-reveal: 0ms;
+    --duration-accordion: 0ms;
   }
 }

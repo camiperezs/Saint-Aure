@@ -5,16 +5,6 @@ import aboutPortrait from "@/assets/images/about-portrait.png";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
 
-const serviceImage = (
-  src: string,
-  alt: string,
-  width: number,
-  height: number,
-) => ({
-  type: "image" as const,
-  image: { src, alt, width, height },
-});
-
 const price = { type: "quote" as const, label: "Presupuesto a medida" };
 
 const services: Service[] = [
@@ -22,78 +12,79 @@ const services: Service[] = [
     title: "Peinados para novias",
     description:
       "Prueba previa, peinado el día del casamiento y acompañamiento para que el look dure toda la noche.",
-    visual: serviceImage(
-      "/works/catalog/novia.webp",
-      "Novia con peinado recogido y detalles de flores",
-      800,
-      1000,
-    ),
-    action: { label: "Consultar", href: "#cta", variant: "outline" },
-    specs: [
-      { icon: "clock", label: "Duración", value: "2–3 hs" },
-      {
-        icon: "map-pin",
-        label: "Modalidad",
-        value: "Presencial o a domicilio",
-      },
-    ],
+    image: {
+      src: "/works/catalog/novia.webp",
+      alt: "Novia con peinado recogido y detalles de flores",
+      width: 800,
+      height: 1000,
+    },
+    category: "Bridal",
+    duration: "2–3 hs",
+    modality: "Presencial o a domicilio",
+    includes: "Prueba previa",
     price,
   },
   {
     title: "Balayage",
     description:
       "Iluminación a mano alzada que se funde con tu color natural y crece sin marcas.",
-    visual: serviceImage(
-      "/works/catalog/balayage.webp",
-      "Melena con balayage rubio miel",
-      800,
-      1000,
-    ),
-    action: { label: "Consultar", href: "#cta", variant: "outline" },
+    image: {
+      src: "/works/catalog/balayage.webp",
+      alt: "Melena con balayage rubio miel",
+      width: 800,
+      height: 1000,
+    },
+    category: "Color",
+    modality: "Presencial",
+    includes: "Diagnóstico previo",
     price,
-    footnote: "Diagnóstico previo incluido",
   },
   {
     title: "Peinados para eventos",
     description:
       "Recogidos, semirrecogidos y ondas para fiestas, egresos y celebraciones.",
-    visual: serviceImage(
-      "/works/catalog/eventos.webp",
-      "Peinado semirrecogido de fiesta",
-      800,
-      1000,
-    ),
-    action: { label: "Consultar", href: "#cta", variant: "outline" },
+    image: {
+      src: "/works/catalog/eventos.webp",
+      alt: "Peinado semirrecogido de fiesta",
+      width: 800,
+      height: 1000,
+    },
+    category: "Gala",
+    duration: "60–90 min",
+    modality: "Presencial o a domicilio",
+    includes: "Recogidos y ondas",
     price,
-    specs: [{ icon: "clock", label: "Duración", value: "60–90 min" }],
   },
   {
     title: "Colorimetría",
     description:
       "Diagnóstico del tono ideal para tu piel y coloración pareja de raíz a puntas.",
-    visual: serviceImage(
-      "/works/catalog/colorimetria.webp",
-      "Coloración castaño profundo y brillante",
-      800,
-      1000,
-    ),
-    action: { label: "Consultar", href: "#cta", variant: "outline" },
+    image: {
+      src: "/works/catalog/colorimetria.webp",
+      alt: "Coloración castaño profundo y brillante",
+      width: 800,
+      height: 1000,
+    },
+    category: "Tono & brillo",
+    modality: "Presencial",
+    includes: "Diagnóstico de tono",
     price,
-    footnote: "Incluye diagnóstico de tono",
   },
   {
     title: "Alisados",
     description:
       "Tratamientos de alisado que reducen el frizz y dejan el cabello dócil por meses.",
-    visual: serviceImage(
-      "/works/catalog/alisados.webp",
-      "Cabello largo, lacio y con brillo",
-      800,
-      1000,
-    ),
-    action: { label: "Consultar", href: "#cta", variant: "outline" },
+    image: {
+      src: "/works/catalog/alisados.webp",
+      alt: "Cabello largo, lacio y con brillo",
+      width: 800,
+      height: 1000,
+    },
+    category: "Textura",
+    duration: "2–4 hs según largo",
+    modality: "Presencial",
+    includes: "Control de frizz",
     price,
-    specs: [{ icon: "clock", label: "Duración", value: "2–4 hs según largo" }],
   },
 ];
 
@@ -167,9 +158,10 @@ export const page = {
     },
     {
       type: "services",
-      variant: "catalog",
       eyebrow: "Colección de servicios",
       title: "Especialidades",
+      description:
+        "Pasá el cursor o tocá una especialidad para ver el detalle.",
       services,
     },
     {

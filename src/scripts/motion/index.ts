@@ -11,7 +11,6 @@ import { initAbout } from "./about";
 import { initCta, initMagnetic } from "./cta";
 import { initGallery } from "./gallery";
 import { initHeader } from "./header";
-import { initServices } from "./services";
 import { initStats } from "./stats";
 import {
   countNumbers,
@@ -48,7 +47,6 @@ mm.add(MOTION_OK, () => {
     countNumbers();
     initAbout();
     initStats();
-    initServices();
     initCta();
     ScrollTrigger.refresh();
   });

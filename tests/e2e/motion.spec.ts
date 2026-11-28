@@ -12,7 +12,7 @@ const REVEALED = [
   ".section-title__heading",
   ".stats__value",
   ".stats__label",
-  ".service-catalog__cards > li",
+  ".services__item",
   ".about__image",
   ".cta__panel",
   ".background-media",

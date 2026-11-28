@@ -41,7 +41,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/servicios-
   - Comparar el movimiento a ojo con el mockup: hover con intención, apertura sin que el texto pise la foto, flechas y segmentos
   - `npm run check:contrast`
 - **Modelo sugerido**: Opus (diseño visual fiel a un boceto, movimiento, accesibilidad, contrato).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Desvíos del plan: `Service` usa campos planos `duration`, `modality`, `includes` en lugar de `specs`; `Services` conserva `description` (es el texto de ayuda del boceto) y `ServiceLabels` conserva `featured` (lo lee Pricing). Etiquetas nuevas: `toConfirm`, `view`, `duration`, `modality`, `includes`. Tokens nuevos: `--duration-accordion`, `--duration-intent`, `--ease-accordion`. Quedan para la etapa 2 el spec viejo `service-catalog.spec.ts` (roto) y la documentación.
 
 ### Etapa 2: Tests, documentación y cierre
 

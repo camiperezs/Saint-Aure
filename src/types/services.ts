@@ -1,5 +1,3 @@
-import type { IconName } from "@/icons";
-import type { Action } from "./action";
 import type { Image } from "./image";
 
 export type Price =
@@ -28,27 +26,15 @@ export type Price =
       label: string;
     };
 
-export type ServiceVisual =
-  | {
-      type: "image";
-      image: Image;
-    }
-  | {
-      type: "icon";
-      name: IconName;
-    };
-
 export interface Service {
   title: string;
   description: string;
-  visual?: ServiceVisual;
-  price?: Price;
-  featured?: boolean;
-  label?: string;
-  action?: Action;
-  specs?: { icon: IconName; label: string; value: string }[];
-  availabilityBadges?: string[];
-  footnote?: string;
+  image: Extract<Image, { width: number }>;
+  category: string;
+  duration?: string;
+  modality: string;
+  includes: string;
+  price: Price;
 }
 
 export interface ServiceLabels {
@@ -57,14 +43,17 @@ export interface ServiceLabels {
   priceOnRequest: string;
   previous: string;
   next: string;
+  toConfirm: string;
+  view: string;
+  duration: string;
+  modality: string;
+  includes: string;
 }
 
 export interface Services {
   type: "services";
-  variant: "grid" | "list" | "featured" | "catalog";
   title: string;
   eyebrow?: string;
   description?: string;
   services: Service[];
-  action?: Action;
 }

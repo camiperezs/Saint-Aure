@@ -1,8 +1,11 @@
 ---
 import type { ServiceLabels, Services } from "@/types/services";
-import SectionShell from "../SectionShell.astro";
-import ServiceCard from "./ServiceCard.astro";
-import ServiceCatalog from "./ServiceCatalog.astro";
+import ActionButton from "@/components/ui/ActionButton/ActionButton.astro";
+import Container from "@/components/ui/Container/Container.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
+import Media from "@/components/ui/Media/Media.astro";
+import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
+import { formatPrice } from "@/utils/price";
 import "./Services.css";
 
 type Props = Services & {
@@ -13,55 +16,126 @@ type Props = Services & {
 
 const {
   id = "services",
-  variant,
   eyebrow,
   title,
   description,
   services,
-  action,
   labels,
   locale,
 } = Astro.props;
 
-const items =
-  variant === "featured"
-    ? [...services].sort(
-        (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
-      )
-    : services;
+const titleId = `${id}-title`;
 ---
 
-{variant === "catalog" ? (
-  <SectionShell
-    id={id}
-    class={`services services--${variant}`}
-    eyebrow={eyebrow}
-    title={title}
-    size="wide"
-  >
-    <ServiceCatalog
-      id={id}
-      title={title}
-      services={services}
-      labels={labels}
-      locale={locale}
-    />
-  </SectionShell>
-) : (
-  <SectionShell
-    id={id}
-    class={`services services--${variant}`}
-    eyebrow={eyebrow}
-    title={title}
-    description={description}
-    action={action}
-  >
-    <ul
-      class:list={["services__items", { "grid grid--3": variant !== "list" }]}
-    >
-      {items.map((service) => (
-        <ServiceCard service={service} labels={labels} locale={locale} />
-      ))}
-    </ul>
-  </SectionShell>
-)}
+<section id={id} aria-labelledby={titleId} class="section services">
+  <Container size="wide">
+    <div class="services__head">
+      <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
+      {description && <p class="services__hint">{description}</p>}
+    </div>
+    <div data-services>
+      <ul class="services__list">
+        {services.map((service, index) => (
+          <li class="services__item" data-open={index === 0 ? "" : undefined}>
+            <button
+              class="services__photo"
+              type="button"
+              aria-expanded={index === 0 ? "true" : "false"}
+              aria-controls={`${id}-panel-${index}`}
+              data-services-item
+            >
+              <Media
+                image={service.image}
+                class="services__image"
+                placeholder={false}
+                sizes="(min-width: 70rem) 40vw, 90vw"
+              />
+              <span class="services__label">{service.title}</span>
+            </button>
+            <div
+              class="services__panel"
+              id={`${id}-panel-${index}`}
+              inert={index !== 0}
+            >
+              <div class="services__detail">
+                <p class="services__category">{service.category}</p>
+                <h3 class="services__name">{service.title}</h3>
+                <p class="services__description">{service.description}</p>
+                <dl class="services__specs">
+                  <div>
+                    <Icon name="clock" />
+                    <dt>{labels.duration}</dt>
+                    <dd>
+                      {service.duration ?? (
+                        <span class="services__tbd">{labels.toConfirm}</span>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <Icon name="map-pin" />
+                    <dt>{labels.modality}</dt>
+                    <dd>{service.modality}</dd>
+                  </div>
+                </dl>
+                <p class="services__includes">
+                  <b>{labels.includes}</b> · {service.includes}
+                </p>
+                <p class="services__price">
+                  {formatPrice(service.price, locale, labels)}
+                </p>
+                <ActionButton
+                  variant="primary"
+                  action={{
+                    label: "Consultar por WhatsApp",
+                    whatsapp: {
+                      message: `Hola, quiero consultar por ${service.title}.`,
+                    },
+                  }}
+                />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="services__nav">
+        <div class="services__segments">
+          {services.map((service, index) => (
+            <button
+              class="services__segment"
+              type="button"
+              aria-pressed={index === 0 ? "true" : "false"}
+              aria-label={labels.view.replace("{title}", service.title)}
+              data-services-segment
+            />
+          ))}
+        </div>
+        <div class="services__arrows">
+          <button
+            class="services__arrow"
+            type="button"
+            aria-label={labels.previous}
+            data-services-prev
+          >
+            <Icon name="arrow-left" />
+          </button>
+          <button
+            class="services__arrow"
+            type="button"
+            aria-label={labels.next}
+            data-services-next
+          >
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { initServices } from "@/scripts/services";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-services]")
+    .forEach((root) => initServices(root));
+</script>
