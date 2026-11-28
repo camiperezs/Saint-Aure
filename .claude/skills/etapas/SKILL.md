@@ -82,7 +82,7 @@ La sesión arranca después de `/clear`, sin memoria de lo anterior.
 
 1. Leer la etapa pedida y solo lo que figura en **Leer antes**. Mirar `git log --oneline -5` para ver dónde quedó la etapa anterior. No recorrer el plan entero ni el repo: el plan ya dice qué hace falta.
 2. Si algo del plan quedó desactualizado o falta una decisión, preguntar antes de inventarla, y anotar la respuesta en el plan.
-3. Implementar y verificar como dice la etapa, siguiendo las reglas del repo y la skill indicada.
+3. Implementar y verificar como dice la etapa, siguiendo las reglas del repo y la skill indicada. Si la etapa crea, corrige o limpia una sección de la landing, cargar también `implementar-seccion`: obliga a seguir el boceto, medir que entre en una pantalla y mirar las capturas antes de cerrar.
 4. Lo que Camila pida que no sea parte de la etapa (un retoque visual, una idea nueva) no se resuelve en el momento: se anota en **Retoques** y se sigue.
 5. Al terminar: marcar la etapa como `Implementada`, ajustar el plan si la implementación se apartó de él, y commitear código y plan juntos con un mensaje convencional (`feat: …`, `fix: …`). No preguntar antes de commitear ni hacer push.
 6. Cerrar con el mensaje de cierre.

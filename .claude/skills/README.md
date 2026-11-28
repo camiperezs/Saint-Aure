@@ -9,6 +9,7 @@ Skills de Claude Code para diseñar, animar, escribir y auditar landings con est
 | [landing-conversion](landing-conversion/SKILL.md) | CRO, estructura de página, titulares, CTAs, formularios, precios y copy sin muletillas                               |
 | [landing-audit](landing-audit/SKILL.md)           | Auditoría integral priorizada que combina las tres anteriores                                                        |
 | [etapas](etapas/SKILL.md)                         | Parte una tarea en etapas dentro de `docs/plans/` para implementar cada una en una sesión limpia y gastar menos      |
+| [implementar-seccion](implementar-seccion/SKILL.md) | Reglas para llevar un boceto aprobado de Saint Aure a una sección real: fiel al boceto, entra en una pantalla, escala común, un componente por sección sin residuos y verificación con capturas |
 | [design-prompt](design-prompt/SKILL.md)           | Genera un prompt listo para copiar/pegar en Figma AI u otras IAs de diseño, adaptado a un cliente o profesión específica con los componentes reales de esta plantilla |
 
 ## Cómo se construyeron
