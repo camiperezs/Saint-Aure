@@ -159,7 +159,7 @@ export const page = {
     {
       type: "services",
       eyebrow: "Colección de servicios",
-      title: "Especialidades",
+      title: "Servicios",
       services,
     },
     {
@@ -294,7 +294,7 @@ export const page = {
         },
         {
           value: "5",
-          label: "especialidades",
+          label: "servicios",
           description: "Peinado, color, tratamientos y más",
         },
         {

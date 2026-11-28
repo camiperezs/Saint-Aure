@@ -13,7 +13,7 @@ Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar
 - [ ] **Dirección**: calle, número y código postal (`business.address`, hoy solo "Rosario, Santa Fe" y `S2000`). Si atiende solo a domicilio, confirmarlo y dejar la ciudad.
 - [ ] **Dominio**: `url` en `site.ts` (hoy `https://saintaure.com.ar`, sin confirmar).
 - [ ] **Texto y foto de About**: la cita, los pasos, el nombre del profesional ("Tomas Mooney") y la foto `about-portrait.png` son provisorios. Confirmarlos con la clienta.
-- [ ] **Servicios**: la categoría, el «incluye» y la modalidad de cada especialidad salen del mockup y no están confirmados; faltan las duraciones de Balayage y Colorimetría (hoy muestran «A confirmar»). Se editan en `src/content/page.ts`.
+- [ ] **Servicios**: la categoría, el «incluye» y la modalidad de cada servicio salen del mockup y no están confirmados; faltan las duraciones de Balayage y Colorimetría (hoy muestran «A confirmar»). Se editan en `src/content/page.ts`.
 - [ ] **Fotos**: la galería (hoy `/placeholders/`). Van en `src/assets/images/`, con `alt` descriptivo. El hero ya usa `hero-photo.webp` (ver abajo).
 - [ ] **Testimonios reales**: reemplazar los 3 "Clienta de ejemplo", con permiso de cada clienta.
 - [ ] **Logo**: SVG cuadrado para `public/favicon.svg`.

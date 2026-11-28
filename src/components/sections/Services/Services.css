@@ -14,7 +14,7 @@
   }
 
   .services__list {
-    --services-height: clamp(20rem, min(34vw, 52svh), 42rem);
+    --services-height: clamp(20rem, min(42vw, 79svh - 11rem), 60rem);
     --services-photo: calc(var(--services-height) * 0.8);
     --services-text: 21rem;
 
