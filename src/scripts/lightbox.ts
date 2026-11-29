@@ -43,7 +43,6 @@ export function initLightbox(root: HTMLElement): void {
   let opener: HTMLElement | null = null;
   let touchStart = 0;
 
-  const SWITCH_MS = 180;
   let pending = 0;
   let front = 0;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -118,13 +117,13 @@ export function initLightbox(root: HTMLElement): void {
     }
 
     fill(index);
-    stage.classList.remove("is-switching", "is-changing", "is-entering");
+    stage.classList.remove("is-changing", "is-entering");
     void stage.offsetWidth;
     stage.classList.add("is-entering");
   };
 
   // Cambio: la foto actual no se toca hasta que la nueva está lista; después
-  // las dos capas se funden. Solo los textos se desvanecen y reaparecen.
+  // las dos capas se funden y los textos reaparecen a la vez.
   const show = async (index: number) => {
     if (!dialog.open || calm.matches) {
       await open(index);
@@ -135,13 +134,7 @@ export function initLightbox(root: HTMLElement): void {
     const incoming = layers[1 - front] as HTMLImageElement;
     const outgoing = layers[front] as HTMLImageElement;
 
-    stage.classList.remove("is-entering", "is-changing");
-    stage.classList.add("is-switching");
-
-    await Promise.all([
-      load(incoming, (index + triggers.length) % triggers.length),
-      new Promise((resolve) => window.setTimeout(resolve, SWITCH_MS)),
-    ]);
+    await load(incoming, (index + triggers.length) % triggers.length);
 
     if (token !== pending) {
       return;
@@ -151,7 +144,9 @@ export function initLightbox(root: HTMLElement): void {
     incoming.classList.add("is-active");
     outgoing.classList.remove("is-active");
     front = 1 - front;
-    stage.classList.remove("is-switching");
+    // Textos y foto cambian en el mismo instante y con la misma duración.
+    stage.classList.remove("is-entering", "is-changing");
+    void stage.offsetWidth;
     stage.classList.add("is-changing");
   };
 

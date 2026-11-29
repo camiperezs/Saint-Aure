@@ -568,19 +568,9 @@
     }
   }
 
-  .lightbox__info > * {
-    transition: opacity 0.18s ease;
-  }
-
-  .lightbox__stage.is-switching
-    .lightbox__info
-    > :not(.lightbox__segments, .lightbox__arrows) {
-    opacity: 0;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .lightbox__stage.is-changing .lightbox__info > * {
-      animation: lightbox-fade 0.45s ease both;
+      animation: lightbox-fade 0.5s ease both;
     }
   }
 
