@@ -32,6 +32,7 @@
 
   .about__frame {
     overflow: hidden;
+    border-radius: var(--preset-media-radius);
   }
 
   .has-motion .about__frame .about__image {
@@ -88,7 +89,7 @@
     color: var(--color-text-secondary);
     text-decoration: none;
     border: 1px solid var(--color-accent-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--preset-badge-radius);
     transition:
       color var(--duration-fast, 150ms),
       border-color var(--duration-fast, 150ms);

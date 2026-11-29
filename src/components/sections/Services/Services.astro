@@ -94,7 +94,7 @@ const titleId = `${id}-title`;
                     label: service.actionLabel,
                     icon: "arrow-right",
                     iconPosition: "end",
-                    ariaLabel: labels.consult.replace("{title}", service.title),
+                    ariaLabel: `${service.actionLabel}. ${labels.consult.replace("{title}", service.title)}`,
                     whatsapp: {
                       message: `Hola, quiero consultar por ${service.title}.`,
                     },

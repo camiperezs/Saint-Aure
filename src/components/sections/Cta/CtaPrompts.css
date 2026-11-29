@@ -15,7 +15,7 @@
     cursor: pointer;
     background: transparent;
     border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-pill);
+    border-radius: var(--preset-button-radius);
     transition:
       color var(--duration-fast, 150ms),
       border-color var(--duration-fast, 150ms),

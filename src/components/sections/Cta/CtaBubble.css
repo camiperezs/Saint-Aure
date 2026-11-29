@@ -5,7 +5,7 @@
     padding: var(--space-3) var(--space-4);
     font-size: var(--text-small);
     line-height: 1.45;
-    border-radius: var(--radius-xl);
+    border-radius: var(--preset-card-radius);
     text-wrap: pretty;
   }
 
@@ -13,14 +13,14 @@
     justify-self: start;
     color: var(--color-text-primary);
     background-color: var(--color-surface-raised);
-    border-end-start-radius: var(--radius-sm);
+    border-end-start-radius: var(--radius-xs);
   }
 
   .cta-bubble--out {
     justify-self: end;
     color: var(--color-text-on-primary);
     background-color: var(--color-action-primary);
-    border-end-end-radius: var(--radius-sm);
+    border-end-end-radius: var(--radius-xs);
     transform-origin: bottom right;
   }
 

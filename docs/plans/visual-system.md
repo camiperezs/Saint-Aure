@@ -65,7 +65,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/visual-sys
 - **Archivos**: los CSS anteriores. Servicios, Gallery (tile, caption, lightbox con radio de imagen), chat de Cta (4 px, sombra `--shadow-default`), burbujas con esquina de 2 px, foto de About a 2 px, anillo de foco unificado. Sin tocar disposición ni alturas.
 - **Verificación**: lo común. Medir con `viewport-fit.spec` que no cambió ninguna altura. `npm run build` y `npm run test:e2e -- tests/e2e/viewport-fit.spec.ts tests/e2e/layout.spec.ts tests/e2e/accessibility.spec.ts`.
 - **Modelo sugerido**: Sonnet (sigue el patrón de tokens de las etapas 1 y 2).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: los radios de Servicios, Gallery (tile, caption, marco y foto del lightbox), chat, burbujas, preguntas, etiquetas y foto de About y menú del header leen `--preset-*`. El velo de Servicios y el reflejo de Stats quedan para la etapa 5. Se corrigió el nombre accesible de Servicios (`{actionLabel}. Consultar {título} por WhatsApp`) porque el test de accesibilidad (label-content-name-mismatch) fallaba desde la etapa 2. No se miró en el navegador: revisar radios a 375 y 1280 px.
 
 ### Etapa 4: Fondos alternados, header y footer
 

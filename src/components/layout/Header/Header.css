@@ -280,7 +280,7 @@
     padding: var(--space-2) var(--space-5);
     background-color: var(--color-background);
     border: 1px solid var(--header-rule);
-    border-radius: var(--preset-card-radius, 0.95rem);
+    border-radius: var(--preset-card-radius);
   }
 
   .header .header__action {

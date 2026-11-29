@@ -43,7 +43,7 @@
     position: relative;
     min-block-size: 0;
     overflow: hidden;
-    border-radius: var(--radius-md);
+    border-radius: var(--preset-media-radius);
   }
 
   @media (min-width: 43.8125rem) {
@@ -97,7 +97,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .gallery--mosaic .gallery__trigger:hover .gallery__image {
-      transform: scale(1.045);
+      transform: scale(1.04);
     }
   }
 
@@ -111,7 +111,7 @@
     background: color-mix(in srgb, var(--color-background) 52%, transparent);
     backdrop-filter: blur(6px) saturate(1.2);
     border: 1px solid var(--color-accent-border);
-    border-radius: 3px;
+    border-radius: var(--preset-media-radius);
     box-shadow: 0 0.4rem 1rem
       color-mix(in srgb, var(--color-neutral-950) 18%, transparent);
     pointer-events: none;
@@ -375,6 +375,7 @@
     align-self: center;
     inline-size: min(48vw, calc((100svh - 7.4rem) * 0.8));
     aspect-ratio: 4 / 5;
+    border-radius: var(--preset-media-radius);
     box-shadow: 0 1.5rem 4rem
       color-mix(in srgb, var(--lightbox-night) 50%, transparent);
   }
@@ -395,6 +396,7 @@
     object-fit: cover;
     z-index: 1;
     opacity: 0;
+    border-radius: var(--preset-media-radius);
   }
 
   .lightbox__image.is-leaving {
@@ -556,8 +558,8 @@
   .lightbox__close:focus-visible,
   .lightbox__segment:focus-visible,
   .lightbox__button:focus-visible {
-    outline: 2px solid var(--lightbox-gold);
-    outline-offset: 2px;
+    outline: var(--focus-width) solid var(--lightbox-gold);
+    outline-offset: var(--focus-offset);
   }
 
   @media (prefers-reduced-motion: no-preference) {
