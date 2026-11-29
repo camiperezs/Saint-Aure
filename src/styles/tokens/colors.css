@@ -1,5 +1,3 @@
-/* Brand palettes are generated from site.appearance.colors (src/config/site.ts). */
-/* Status scales are global and not configurable per client. */
 :root {
   --color-success-50: #f0fdf4;
   --color-success-400: #4ade80;

@@ -1,6 +1,4 @@
 @layer components {
-  /* Alto fijo y ancho automático: el width/height del HTML reserva el
-     espacio (sin CLS) y el CSS mantiene la proporción. */
   .brand-logo {
     display: block;
     inline-size: auto;

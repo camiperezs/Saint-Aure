@@ -1,4 +1,3 @@
-// A client that adds an SVG to this folder registers it here.
 import arrowLeft from "./arrow-left.svg?raw";
 import arrowRight from "./arrow-right.svg?raw";
 import check from "./check.svg?raw";

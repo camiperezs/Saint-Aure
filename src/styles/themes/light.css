@@ -1,4 +1,3 @@
-/* `:root` makes Light the fallback when no data-theme is set. */
 :root,
 [data-theme="light"] {
   color-scheme: light;

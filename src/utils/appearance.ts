@@ -60,7 +60,6 @@ export function getAppearanceStyles(appearance: SiteAppearance): string {
   addScale("secondary", colors.secondary);
   addScale("neutral", colors.neutral);
 
-  // Typography: only what the client set, so the preset keeps the rest
   variables["--font-body"] = typography.body;
 
   const { heading, eyebrow } = typography;

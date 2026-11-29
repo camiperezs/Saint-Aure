@@ -1,4 +1,3 @@
-/* Re-scopes semantic tokens so any component reads well over an image overlay. */
 .on-overlay {
   --color-text-primary: var(--color-text-on-overlay);
   --color-text-secondary: var(--color-text-on-overlay);

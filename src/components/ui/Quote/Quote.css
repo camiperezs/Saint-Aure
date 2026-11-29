@@ -16,8 +16,6 @@
     text-wrap: pretty;
   }
 
-  /* Entrada ligada al scroll: mejora progresiva. Sin soporte o con
-     movimiento reducido la cita queda visible en su estado final. */
   @keyframes quote-rise {
     from {
       opacity: 0;

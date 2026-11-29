@@ -90,9 +90,6 @@
     margin-inline: auto;
   }
 
-  /* Movimiento (src/scripts/motion): solo con `has-motion`. El título espera a
-     SplitText para no mostrarse entero y luego subir; los filetes se dibujan
-     con --rule. Sin `has-motion` nada de esto aplica. */
   .has-motion .section-title__heading[data-reveal="lines"] {
     text-wrap: wrap;
   }

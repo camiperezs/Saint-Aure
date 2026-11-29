@@ -26,8 +26,6 @@ export function loadGoogleAnalytics(measurementId: string): void {
   const dataLayer = (window.dataLayer ??= []);
 
   window.gtag = function gtag() {
-    // gtag.js only processes the native arguments object, not an array.
-    // eslint-disable-next-line prefer-rest-params
     dataLayer.push(arguments);
   };
 

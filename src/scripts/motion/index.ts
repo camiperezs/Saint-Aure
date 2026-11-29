@@ -1,8 +1,3 @@
-/**
- * Entrada del movimiento de Saint Aure (GSAP). Solo se carga en la home.
- * Todo vive dentro de `gsap.matchMedia()`: con movimiento reducido no se
- * registra nada y la página queda en su estado final.
- */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -22,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const root = document.documentElement;
 
-// Avisa al failsafe del script inline de que el módulo arrancó.
 root.dataset.motionReady = "";
 
 const mm = gsap.matchMedia();

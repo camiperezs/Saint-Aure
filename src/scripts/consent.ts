@@ -22,9 +22,7 @@ function readConsent(): Consent | null {
 function writeConsent(consent: Consent): void {
   try {
     localStorage.setItem(CONSENT_KEY, consent);
-  } catch {
-    // The choice still applies to the current page view.
-  }
+  } catch {}
 }
 
 export function initConsent(banner: HTMLElement): void {

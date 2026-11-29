@@ -109,7 +109,6 @@
     }
   }
 
-  /* Metallic gradient sheen — dark mode only (action-primary is light gold there) */
   [data-theme="dark"] .button--primary {
     background-image: linear-gradient(
       180deg,

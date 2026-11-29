@@ -11,8 +11,6 @@ for (const theme of themes) {
     }) => {
       await setStorage(page, "site-theme", theme);
       await page.goto(path);
-      // Axe mide contraste con el color pintado: esperar a que terminen las
-      // animaciones de entrada (p. ej. las del hero) para no leer opacidades a medias.
       await page.evaluate(() =>
         Promise.all(
           document
@@ -47,7 +45,6 @@ for (const theme of themes) {
 
     const about = page.locator("#about");
     await about.scrollIntoViewIfNeeded();
-    // Las animaciones por scroll (cita y card) no terminan solas: se espera a las de tiempo.
     await page.evaluate(() =>
       Promise.all(
         document
@@ -66,7 +63,6 @@ for (const theme of themes) {
     const headingId = await heading.getAttribute("id");
     await expect(about).toHaveAttribute("aria-labelledby", headingId ?? "");
     await expect(about.locator("figure blockquote")).toHaveCount(1);
-    // SplitText parte el titular en líneas: se compara el texto normalizado.
     await expect
       .poll(async () =>
         ((await heading.textContent()) ?? "").replace(/\s+/g, " ").trim(),

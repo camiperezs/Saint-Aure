@@ -1,12 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-/**
- * Contrato de accesibilidad del movimiento (README, Saint Aure: movimiento):
- * `has-motion` solo existe con `prefers-reduced-motion: no-preference` y con JS;
- * en cualquier otro caso la home se ve completa y estática.
- */
-
 const REVEALED = [
   "h1",
   ".section-title__heading",
@@ -18,9 +12,7 @@ const REVEALED = [
   ".hero__photo",
 ];
 
-/** Elementos del contenido que quedan invisibles (opacidad, visibilidad o clip-path). */
 async function hiddenContent(page: Page) {
-  // La entrada del hero es CSS y corre también sin JS: se mide al terminar.
   await page.evaluate(() =>
     Promise.all(
       document
@@ -99,10 +91,8 @@ test.describe("movimiento reducido", () => {
       expect.arrayContaining(["16+", "5", "3"]),
     );
 
-    // Sin pin ni scrub: ningún ScrollTrigger deja un espaciador en el DOM.
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
 
-    // Sin destello en las placas.
     await page.locator(".stats__items").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1000);
     await expect(page.locator(".stats__item--sheen")).toHaveCount(0);
@@ -143,7 +133,6 @@ test.describe("movimiento normal", () => {
     await expect(root).toHaveClass(/has-motion/);
     await expect(root).toHaveAttribute("data-motion-ready", "");
 
-    // Recorre la página para disparar todos los reveals.
     await page.evaluate(async () => {
       const step = Math.max(300, window.innerHeight / 2);
       const total = document.documentElement.scrollHeight;
@@ -155,7 +144,6 @@ test.describe("movimiento normal", () => {
     });
     await page.waitForTimeout(1500);
 
-    // Al volver arriba, todo el contenido (también el hero) tiene que quedar visible.
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
 
@@ -183,7 +171,6 @@ test.describe("movimiento normal", () => {
 
     const plates = page.locator(".stats__item");
     await expect(page.locator(".stats__item--sheen").first()).toBeAttached();
-    // Al terminar la animación la clase se quita: queda el marco estático.
     await expect(page.locator(".stats__item--sheen")).toHaveCount(0, {
       timeout: 5000,
     });

@@ -23,8 +23,6 @@ function initPrompts(group: HTMLElement): void {
       send.href = href;
       bubble.textContent = message;
 
-      // Como un mensaje que se acaba de enviar: sube desde la esquina
-      // inferior derecha y se asienta, sin pasar por un vacío.
       if (!reduceMotion.matches) {
         bubble.getAnimations().forEach((animation) => animation.cancel());
         bubble.animate(

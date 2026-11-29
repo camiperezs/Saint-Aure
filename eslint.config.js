@@ -8,6 +8,7 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,
+  { rules: { "no-empty": ["error", { allowEmptyCatch: true }] } },
   {
     files: ["*.config.{js,mjs}"],
     languageOptions: {
@@ -15,6 +16,10 @@ export default defineConfig(
         URL: "readonly",
       },
     },
+  },
+  {
+    files: ["src/integrations/analytics/google-analytics.ts"],
+    rules: { "prefer-rest-params": "off" },
   },
   {
     files: ["src/scripts/inline/*.js"],

@@ -67,9 +67,6 @@
     padding-block: var(--space-2);
   }
 
-  /* Transparente arriba de todo para fundirse con la sección; al hacer scroll
-     el fondo aparece (sticky) para que el contenido no se mezcle con los
-     links. Solo con scroll-driven animations; sin soporte queda translúcido siempre. */
   @supports (animation-timeline: scroll()) {
     .header--standard {
       animation-name: header-bg;
@@ -95,8 +92,6 @@
     }
   }
 
-  /* Se oculta al bajar y vuelve al subir (src/scripts/motion/header.ts). El
-     atributo solo lo pone el script, así que sin movimiento no pasa nada. */
   @media (prefers-reduced-motion: no-preference) {
     .has-motion .header--standard {
       transition: translate var(--duration-slow) var(--ease-out-strong);

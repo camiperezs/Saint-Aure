@@ -97,7 +97,6 @@ export function initServices(root: HTMLElement): void {
     section?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   }
 
-  // Repetir el mismo hash no dispara `hashchange`, por eso el click se atiende aparte.
   document
     .querySelectorAll<HTMLAnchorElement>("a[data-services-link]")
     .forEach((link) => {

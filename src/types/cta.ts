@@ -8,12 +8,9 @@ export interface CtaPrompt {
 export interface CTA {
   type: "cta";
   eyebrow: string;
-  /** El segmento con `accent` va en itálica dorada. */
   title: TitleSegment[];
   description: string;
-  /** El primero es el mensaje por defecto (sin JS, el botón lo usa). */
   prompts: CtaPrompt[];
-  /** `aria-label` del grupo de atajos. */
   promptsLabel: string;
   chat: {
     name: string;

@@ -4,11 +4,6 @@ import { duration, ease, stagger } from "./config";
 
 const SCOPE_DEFAULT: ParentNode = document;
 
-/**
- * Títulos: líneas enmascaradas que suben. Marcado: `data-reveal="lines"`.
- * El CSS oculta el título (`visibility`) hasta que `data-reveal-state="ready"`.
- * SplitText agrega `aria-label` y esconde los tramos a los lectores.
- */
 export function revealLines(scope: ParentNode = SCOPE_DEFAULT): void {
   scope
     .querySelectorAll<HTMLElement>('[data-reveal="lines"]')
@@ -33,11 +28,6 @@ export function revealLines(scope: ParentNode = SCOPE_DEFAULT): void {
     });
 }
 
-/**
- * Filetes y líneas doradas: se dibujan. Marcado: `data-reveal-rule` en el
- * contenedor; el CSS escala los filetes con `--rule` (0 a 1), así que sirve
- * también para pseudo-elementos.
- */
 export function drawRules(scope: ParentNode = SCOPE_DEFAULT): void {
   scope
     .querySelectorAll<HTMLElement>("[data-reveal-rule]")
@@ -56,11 +46,6 @@ export function drawRules(scope: ParentNode = SCOPE_DEFAULT): void {
     });
 }
 
-/**
- * Imágenes: revelado con `clip-path` y asentamiento de escala. Marcado:
- * `data-reveal="image"` en el marco; la primera `img` o `picture` hija escala.
- * Nunca toca `opacity`, para no retrasar el LCP.
- */
 export function revealImages(scope: ParentNode = SCOPE_DEFAULT): void {
   scope
     .querySelectorAll<HTMLElement>('[data-reveal="image"]')
@@ -86,7 +71,6 @@ export function revealImages(scope: ParentNode = SCOPE_DEFAULT): void {
     });
 }
 
-/** Espera las fuentes (SplitText mide líneas), sin colgarse si tardan. */
 export function whenFontsReady(timeoutMs = 1500): Promise<void> {
   return Promise.race([
     document.fonts.ready.then(() => undefined),
@@ -94,12 +78,6 @@ export function whenFontsReady(timeoutMs = 1500): Promise<void> {
   ]);
 }
 
-/**
- * Cifras: cuentan hasta el valor. Marcado: `data-count` en el elemento cuyo
- * texto es el valor final (`16+`, `5`). Solo cuenta si el texto es prefijo +
- * entero + sufijo; cualquier otro texto se deja intacto. Al terminar se
- * restaura el texto original exacto.
- */
 export function countNumbers(scope: ParentNode = SCOPE_DEFAULT): void {
   scope.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
     const final = element.textContent ?? "";

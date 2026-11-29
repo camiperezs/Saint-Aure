@@ -90,7 +90,11 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: todos los de `src/`, `tests/`, `scripts/`, `.github/workflows/ci.yml`, `netlify.toml`, `astro.config.mjs`, `eslint.config.js`, `playwright.config.ts`. Excepciones: `src/config/site.ts` conserva la paleta (es la fuente de los tokens) y los archivos de `.claude/skills/` (son documentación). Los `<!-- -->` y `//` dentro de textos de `src/content/legal/` no son comentarios.
 - **Verificación**: lo de siempre, `npm run build` y `npx playwright test` completo (los scripts inline cambian de hash: confirmar que la CSP y `consent`/`theme` siguen pasando), `npm run check:contrast`, `npm run check:launch`. `grep` final sin resultados.
 - **Modelo sugerido**: Sonnet.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así, para las etapas siguientes:
+  - Sin comentarios en `src/` (salvo `config/site.ts`, que no se tocó) ni en `tests/`. El `eslint-disable` de `google-analytics.ts` pasó a una regla en `eslint.config.js`, y `no-empty` admite `catch {}` vacíos (almacenamiento que puede fallar).
+  - Colores: `HeroOrbit.css`, `HeroButton.css`, `dark.css` y `borders.css` usan `--color-neutral-*` con `color-mix()`. Se dejó `tokens/colors.css` con las escalas de estado (success, warning, danger, info): son tokens globales de definición, no colores sueltos.
+  - Estilos en línea: ninguno en `.astro`. `lightbox.ts` ya no asigna propiedades de diseño: solo `style.setProperty` de variables CSS (`--lightbox-photo`, `--lens-x`, `--lens-y`, `--lens-size`, `--lens-position`) que `Gallery.css` consume. El CSSOM no choca con la CSP y la lupa necesita seguir al puntero.
+  - Build, `playwright test` completo (137 ok) y `check:contrast` pasan. `check:launch` falla solo por datos del cliente (robots noindex y favicon de plantilla), no por esta etapa.
 
 ### Etapa 6: Verificación global y cierre
 

@@ -77,8 +77,8 @@ export function initLightbox(root: HTMLElement): void {
       return;
     }
 
-    backdrop.style.backgroundImage = `url("${trigger.href}")`;
-    lens.style.backgroundImage = `url("${trigger.href}")`;
+    backdrop.style.setProperty("--lightbox-photo", `url("${trigger.href}")`);
+    lens.style.setProperty("--lightbox-photo", `url("${trigger.href}")`);
     category.textContent = trigger.dataset.category ?? "";
     title.textContent = trigger.dataset.title ?? "";
     count.textContent = String(position + 1).padStart(2, "0");
@@ -125,12 +125,6 @@ export function initLightbox(root: HTMLElement): void {
     stage.classList.add("is-entering");
   };
 
-  // Cambio: la foto actual no se toca hasta que la nueva está lista; después
-  // la nueva se funde por encima y la anterior queda opaca debajo hasta que
-  // termina, así nunca se transparenta el fondo. Los textos viejos salen rápido
-  // y los nuevos entran suave a la vez, sin superponerse.
-  // Si llegan clics mientras dura el cambio, se junta el último pedido y se
-  // hace cuando termina: nada se corta a la mitad.
   const show = async (index: number) => {
     const target = (index + triggers.length) % triggers.length;
 
@@ -234,8 +228,6 @@ export function initLightbox(root: HTMLElement): void {
     { passive: true },
   );
 
-  // Lupa: solo con puntero fino; el CSS la muestra únicamente con hover y la
-  // lupa reemplaza al cursor. La foto llena el marco con `object-fit: cover`.
   frame.addEventListener("pointermove", (event) => {
     const image = layers[front];
 
@@ -256,10 +248,16 @@ export function initLightbox(root: HTMLElement): void {
     const offsetY = (box.height - shownHeight) / 2;
     const size = lens.offsetWidth;
 
-    lens.style.left = `${x}px`;
-    lens.style.top = `${y}px`;
-    lens.style.backgroundSize = `${shownWidth * LENS_ZOOM}px ${shownHeight * LENS_ZOOM}px`;
-    lens.style.backgroundPosition = `${size / 2 - (x - offsetX) * LENS_ZOOM}px ${size / 2 - (y - offsetY) * LENS_ZOOM}px`;
+    lens.style.setProperty("--lens-x", `${x}px`);
+    lens.style.setProperty("--lens-y", `${y}px`);
+    lens.style.setProperty(
+      "--lens-size",
+      `${shownWidth * LENS_ZOOM}px ${shownHeight * LENS_ZOOM}px`,
+    );
+    lens.style.setProperty(
+      "--lens-position",
+      `${size / 2 - (x - offsetX) * LENS_ZOOM}px ${size / 2 - (y - offsetY) * LENS_ZOOM}px`,
+    );
   });
 
   dialog.addEventListener("close", () => {

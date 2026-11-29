@@ -314,6 +314,7 @@
   .lightbox__backdrop {
     position: absolute;
     inset: -12%;
+    background-image: var(--lightbox-photo);
     background-position: center;
     background-size: cover;
     filter: blur(48px) brightness(0.38) saturate(1.15);
@@ -400,7 +401,12 @@
     z-index: 3;
     inline-size: 9rem;
     aspect-ratio: 1;
+    left: var(--lens-x, 0);
+    top: var(--lens-y, 0);
     pointer-events: none;
+    background-image: var(--lightbox-photo);
+    background-position: var(--lens-position, 0 0);
+    background-size: var(--lens-size, auto);
     background-repeat: no-repeat;
     border: 2px solid var(--lightbox-gold);
     border-radius: 50%;

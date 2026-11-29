@@ -23,7 +23,6 @@
     flex: none;
   }
 
-  /* Punto de «en línea» con un pulso lento. */
   .cta-chat__avatar-wrap::after {
     content: "";
     position: absolute;
@@ -76,7 +75,6 @@
     border-radius: var(--radius-xl);
   }
 
-  /* El botón de enviar queda quieto: sin el escalado al presionar. */
   .cta-chat__send {
     inline-size: 100%;
   }

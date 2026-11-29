@@ -75,7 +75,6 @@ export interface SiteConfig {
   name: string;
   url: string;
   locale: string;
-  /** Logo opcional. Sin él, Header y Footer muestran el nombre como texto. */
   logo?: Image;
   seo: SiteSEO;
   business: BusinessInfo;

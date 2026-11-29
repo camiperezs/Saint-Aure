@@ -36,9 +36,7 @@ export function toggleTheme(): Theme {
 
   try {
     localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-  } catch {
-    // The theme still works for the current page session.
-  }
+  } catch {}
 
   return nextTheme;
 }

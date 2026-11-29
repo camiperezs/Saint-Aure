@@ -19,7 +19,7 @@
     border: 1.6px solid var(--hero-gold-hi);
     mask-image: conic-gradient(
       transparent 0 215deg,
-      #000 357deg,
+      var(--color-neutral-950) 357deg,
       transparent 360deg
     );
     rotate: -50deg;

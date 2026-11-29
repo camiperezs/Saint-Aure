@@ -1,4 +1,3 @@
-/* Cascade layers: import this file before any component to keep this order. */
 @layer reset, tokens, themes, base, utilities, presets, components;
 
 @import "./base/reset.css" layer(reset);
