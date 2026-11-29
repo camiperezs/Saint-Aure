@@ -31,7 +31,11 @@ export function initLightbox(root: HTMLElement): void {
   let opener: HTMLElement | null = null;
   let touchStart = 0;
 
-  const show = (index: number) => {
+  const SWITCH_MS = 240;
+  let pending = 0;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const render = (index: number, switching: boolean) => {
     current = (index + triggers.length) % triggers.length;
 
     const trigger = triggers[current];
@@ -52,10 +56,34 @@ export function initLightbox(root: HTMLElement): void {
       segment.setAttribute("aria-current", String(position === current)),
     );
 
-    // Reinicia la entrada escalonada en cada foto.
+    // Espera a que la foto esté lista para que no aparezca de golpe.
+    const enter = () => {
+      stage.classList.remove("is-switching", "is-entering");
+      void stage.offsetWidth;
+      stage.classList.toggle("is-changing", switching);
+      stage.classList.add("is-entering");
+    };
+
+    image.decode().then(enter, enter);
+  };
+
+  // Primera foto: entrada escalonada. Cambios: la actual se desvanece y la
+  // nueva aparece con un fundido suave.
+  const show = (index: number) => {
+    const token = ++pending;
+
+    if (!dialog.open || calm.matches) {
+      render(index, false);
+      return;
+    }
+
     stage.classList.remove("is-entering");
-    void stage.offsetWidth;
-    stage.classList.add("is-entering");
+    stage.classList.add("is-switching");
+    window.setTimeout(() => {
+      if (token === pending) {
+        render(index, true);
+      }
+    }, SWITCH_MS);
   };
 
   triggers.forEach((trigger, index) => {
@@ -124,8 +152,8 @@ export function initLightbox(root: HTMLElement): void {
       return;
     }
 
-    lens.style.left = `${rect.left - frame.left + x + 18}px`;
-    lens.style.top = `${rect.top - frame.top + y + 18}px`;
+    lens.style.left = `${rect.left - frame.left + x}px`;
+    lens.style.top = `${rect.top - frame.top + y}px`;
     lens.style.backgroundSize = `${rect.width * LENS_ZOOM}px ${rect.height * LENS_ZOOM}px`;
     lens.style.backgroundPosition = `${size / 2 - x * LENS_ZOOM}px ${size / 2 - y * LENS_ZOOM}px`;
   });

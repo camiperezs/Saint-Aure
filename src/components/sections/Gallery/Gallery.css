@@ -110,10 +110,11 @@
     gap: 0.15rem;
     max-inline-size: calc(100% - 1.4rem);
     padding: 0.55rem 0.8rem;
-    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    background: color-mix(in srgb, var(--color-background) 52%, transparent);
+    backdrop-filter: blur(6px) saturate(1.2);
     border: 1px solid var(--color-accent-border);
     border-radius: 3px;
-    box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.25);
+    box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.18);
     pointer-events: none;
   }
 
@@ -396,10 +397,16 @@
     border-radius: 50%;
     box-shadow: 0 0.6rem 1.6rem rgb(0 0 0 / 0.5);
     opacity: 0;
+    transform: translate(-50%, -50%);
     transition: opacity 0.2s;
   }
 
+  /* Con mouse la lupa reemplaza al cursor: queda centrada en el puntero. */
   @media (hover: hover) and (pointer: fine) {
+    .lightbox__image {
+      cursor: none;
+    }
+
     .lightbox__image:hover + .lightbox__lens {
       opacity: 1;
     }
@@ -552,6 +559,38 @@
 
     .lightbox__stage.is-entering .lightbox__info > :nth-child(5) {
       animation-delay: 0.28s;
+    }
+  }
+
+  .lightbox__image,
+  .lightbox__info > * {
+    transition: opacity 0.24s ease;
+  }
+
+  .lightbox__stage.is-switching .lightbox__image,
+  .lightbox__stage.is-switching
+    .lightbox__info
+    > :not(.lightbox__segments, .lightbox__arrows) {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox__stage.is-changing .lightbox__image {
+      animation: lightbox-fade 0.7s ease both;
+    }
+
+    .lightbox__stage.is-changing .lightbox__frame::before {
+      animation: none;
+    }
+
+    .lightbox__stage.is-changing .lightbox__info > * {
+      animation: lightbox-fade 0.7s ease both;
+    }
+  }
+
+  @keyframes lightbox-fade {
+    from {
+      opacity: 0;
     }
   }
 
