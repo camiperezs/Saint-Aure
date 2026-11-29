@@ -75,7 +75,10 @@
   .hero__photo {
     position: absolute;
     inset: 0;
-    mask-image: linear-gradient(black 86%, transparent 98%);
+    mask-image:
+      linear-gradient(black 86%, transparent 98%),
+      linear-gradient(to left, transparent, black 7%);
+    mask-composite: intersect;
   }
 
   .hero__pause {

@@ -3,6 +3,25 @@
   isolation: isolate;
 }
 
+.backdrop::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    30rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--glow-core),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-reveal) var(--ease-out-strong);
+}
+
+:root[data-spotlight] .backdrop::after {
+  opacity: 1;
+}
+
 .backdrop::before {
   content: "";
   position: absolute;
