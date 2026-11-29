@@ -1,29 +1,66 @@
 ---
 title: Términos y condiciones
-description: Condiciones de uso del sitio de Saint Aure.
-updated: 2026-11-21
+description: Condiciones de reserva y contratación de los servicios de Saint Aure - Tomás A. Mooney.
+updated: 2026-11-29
 ---
 
-## Titular del sitio
+Las siguientes condiciones regulan la reserva y contratación de los servicios profesionales de Saint Aure, con el objetivo de garantizar una atención de calidad y respetar el tiempo de cada cliente.
 
-Saint Aure, con atención en Rosario, Santa Fe, Argentina, y contacto en hola@saintaure.com.ar.
+## 1. Reservas y señas
 
-## Uso del sitio
+Los turnos están sujetos a disponibilidad y deberán ser confirmados a través de nuestros canales oficiales de contacto.
 
-El contenido de este sitio es informativo. Al usarlo, aceptás estas condiciones.
+Según el servicio solicitado, podrá requerirse una seña equivalente al 50 % del valor presupuestado, que será descontada del importe final.
 
-## Servicios y turnos
+Las señas son personales, intransferibles y no reembolsables ante cancelaciones atribuibles al cliente, salvo en los casos previstos por la legislación vigente.
 
-Los servicios publicados pueden cambiar sin aviso previo. El sitio no publica precios: cada presupuesto se informa por WhatsApp según el servicio, el largo del cabello y, en la atención a domicilio, la zona. Un turno queda confirmado cuando lo acordamos por WhatsApp.
+## 2. Cancelaciones y reprogramaciones
 
-## Propiedad intelectual
+- Las reprogramaciones deberán solicitarse con un mínimo de 24 horas de anticipación.
+- Se permiten hasta tres reprogramaciones por reserva, sujetas a disponibilidad de agenda.
+- Las cancelaciones o reprogramaciones fuera del plazo establecido implicarán la pérdida del turno y de la seña, cuando corresponda.
+- Si se modifica el servicio contratado, se realizará una nueva cotización al momento de solicitar el cambio.
 
-Los textos, imágenes y marcas de este sitio pertenecen a Saint Aure o a sus respectivos dueños, y no pueden usarse sin autorización.
+Si Saint Aure debe cancelar una cita por motivos propios, el cliente podrá optar por reprogramarla o solicitar la devolución de la seña.
 
-## Responsabilidad
+## 3. Puntualidad e inasistencias
 
-Las fotos de trabajos muestran resultados reales, pero cada cabello es distinto: el resultado de un servicio depende del estado y el tipo de cabello, y se conversa antes de empezar. Saint Aure no se responsabiliza por el uso que terceros hagan de la información de este sitio ni por interrupciones o errores técnicos ajenos a su control.
+Se establece una tolerancia máxima de 15 minutos respecto del horario acordado. Superado este plazo, el turno podrá cancelarse y el cliente perderá la seña cuando la demora impida realizar el servicio.
 
-## Contacto
+Las inasistencias sin aviso implicarán la pérdida total de la seña, cuando corresponda.
 
-Por cualquier consulta sobre estas condiciones, escribinos a hola@saintaure.com.ar.
+Ante tres inasistencias consecutivas, Saint Aure podrá dejar de otorgar nuevos turnos por razones de organización de agenda, dentro del marco de la normativa aplicable.
+
+## 4. Presupuestos
+
+Los servicios se cotizan de manera personalizada y los presupuestos tienen una vigencia de siete días corridos desde su emisión.
+
+Cualquier modificación del precio acordado deberá ser informada y aceptada por el cliente antes de realizar el servicio.
+
+## 5. Servicios a domicilio
+
+Los servicios a domicilio están sujetos a disponibilidad y coordinación previa.
+
+Al valor del servicio se adicionarán los viáticos correspondientes y un cargo asociado a la cobertura por robo o daños de productos y herramientas de trabajo.
+
+Estos costos serán informados previamente e incluidos en el presupuesto.
+
+## 6. Resultados y contenido del sitio web
+
+Los servicios se realizan de manera personalizada. Los resultados pueden variar según las características del cabello, su estado y los tratamientos previos.
+
+Las fotografías publicadas son referencias de trabajos realizados y no garantizan resultados idénticos.
+
+Los contenidos del sitio web no podrán reproducirse ni utilizarse comercialmente sin la autorización correspondiente, salvo en los casos permitidos por ley.
+
+## 7. Aceptación y derechos del consumidor
+
+Las condiciones serán comunicadas antes de confirmar la reserva o solicitar el pago de una seña.
+
+La navegación por el sitio web no implica la contratación de servicios ni la aceptación automática de condiciones comerciales.
+
+Estas condiciones se rigen por la legislación argentina, incluyendo la Ley N.º 24.240 de Defensa del Consumidor. Cuando corresponda, se respetará el derecho de revocación de las contrataciones a distancia dentro del plazo legal de diez días corridos.
+
+Ninguna disposición limita los derechos reconocidos legalmente al consumidor.
+
+Las actualizaciones de estas condiciones se aplicarán a futuras contrataciones, sin afectar las reservas previamente acordadas.

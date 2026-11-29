@@ -9,7 +9,6 @@ Cada proyecto nuevo se crea configurando la identidad visual y el contenido. Los
 Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar hasta completar lo siguiente con la clienta:
 
 - [ ] **WhatsApp y teléfono reales**: `business.whatsapp` y `business.telephone` en `src/config/site.ts` (hoy `+54 9 341 000-0000`) y el número escrito en la `description` de Contacto en `src/content/page.ts`.
-- [ ] **Email real**: `business.email` (hoy `hola@saintaure.com.ar`), que también figura en `src/content/legal/privacy.md` y `terms.md`.
 - [ ] **Dirección**: calle, número y código postal (`business.address`, hoy solo "Rosario, Santa Fe" y `S2000`). Si atiende solo a domicilio, confirmarlo y dejar la ciudad.
 - [ ] **Dominio**: `url` en `site.ts` (hoy `https://saintaure.com.ar`, sin confirmar).
 - [ ] **Texto y foto de About**: la cita, los pasos, el nombre del profesional ("Tomas Mooney") son provisorios. Confirmarlos con la clienta. La foto `about-portrait.webp` es la elegida (original en `design/originals/about/`).

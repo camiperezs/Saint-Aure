@@ -1,40 +1,51 @@
 ---
 title: Política de privacidad
-description: Cómo trata Saint Aure los datos personales de quienes visitan este sitio o hacen una consulta.
-updated: 2026-11-21
+description: Cómo trata Saint Aure los datos personales de quienes consultan o contratan sus servicios.
+updated: 2026-11-29
 ---
 
-## Responsable del tratamiento
+En Saint Aure respetamos tu privacidad y protegemos la información personal que nos proporcionás al consultar o contratar nuestros servicios.
 
-Saint Aure, con atención en Rosario, Santa Fe, Argentina, y contacto en hola@saintaure.com.ar.
+## 1. Responsable del tratamiento
 
-## Datos que recopilamos
+El responsable del tratamiento de datos personales es Tomás Augusto Mooney, titular de Saint Aure, Santa Fe, Argentina.
 
-- **Formulario de contacto:** tu nombre, el servicio que te interesa y el contenido de tu mensaje.
-- **WhatsApp:** si nos escribís por WhatsApp, recibimos tu número y los mensajes que envíes. Esa conversación también está sujeta a la política de privacidad de WhatsApp.
+## 2. Datos personales y su utilización
 
-No recopilamos datos de navegación ni usamos herramientas de analítica.
+Podemos recopilar tu nombre, teléfono, historial de turnos, fotografías e información necesaria para prestar nuestros servicios.
 
-## Finalidad
+Estos datos se utilizan para responder consultas, elaborar presupuestos, gestionar reservas, brindar atención personalizada y coordinar servicios.
 
-Usamos tus datos únicamente para responder tu consulta, coordinar un turno y brindarte el servicio que solicites. No los usamos para enviarte publicidad ni los cedemos a terceros.
+La información necesaria para contratar un servicio deberá ser proporcionada correctamente. Los datos adicionales y las autorizaciones promocionales son voluntarios.
 
-## Cookies
+## 3. Promociones y uso de imágenes
 
-Este sitio no usa cookies de análisis ni de publicidad. Solo guarda en tu navegador la preferencia de tema claro u oscuro, que no te identifica.
+El envío de promociones y novedades, así como la publicación de fotografías en las que puedas ser identificado, requieren tu consentimiento previo, expreso y por escrito mediante WhatsApp.
 
-## Proveedores
+Ambas autorizaciones son independientes, voluntarias y no condicionan la contratación de nuestros servicios.
 
-- **Alojamiento del sitio y envío de formularios:** Netlify, Inc.
+Podés retirar tu consentimiento, solicitar el cese de comunicaciones comerciales o el retiro de tus imágenes de nuestros canales oficiales en cualquier momento.
 
-## Conservación
+## 4. Almacenamiento y protección de datos
 
-Conservamos los datos de tu consulta durante el tiempo necesario para responderla y prestar el servicio, y como máximo un año desde el último contacto, salvo que nos pidas eliminarlos antes.
+La información se registra en una agenda y, cuando corresponde, en nuestras conversaciones de WhatsApp. Se conserva durante el tiempo necesario para gestionar nuestros servicios y cumplir con las obligaciones legales aplicables.
 
-## Tus derechos
+Saint Aure adopta medidas razonables de seguridad y confidencialidad. No vende datos personales ni los comparte con otros profesionales para fines comerciales.
 
-De acuerdo con la Ley 25.326 de Protección de Datos Personales, podés solicitar el acceso, la rectificación o la eliminación de tus datos escribiendo a hola@saintaure.com.ar. La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende las denuncias y reclamos relacionados con su incumplimiento.
+Nuestra página y canales de comunicación utilizan servicios externos, como WhatsApp y Netlify, que pueden procesar información personal o técnica, incluso fuera de Argentina.
 
-## Cambios en esta política
+## 5. Tus derechos
 
-Si actualizamos esta política, publicaremos la nueva versión en esta página con su fecha de actualización.
+De acuerdo con la Ley Nacional N.º 25.326, podés solicitar el acceso, actualización, rectificación o supresión de tus datos personales, cuando corresponda, y retirar las autorizaciones otorgadas.
+
+El derecho de acceso puede ejercerse gratuitamente a intervalos no inferiores a seis meses, salvo que exista un interés legítimo que justifique hacerlo antes.
+
+La Agencia de Acceso a la Información Pública (AAIP) es el organismo de control encargado de atender denuncias y reclamos en materia de protección de datos personales.
+
+## 6. Contacto
+
+Para consultas sobre privacidad o para ejercer tus derechos, podés comunicarte a través de nuestro canal oficial:
+
+- WhatsApp: +54 9 341 3463469.
+
+Cualquier actualización de esta política estará disponible en nuestro sitio web.
