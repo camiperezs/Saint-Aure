@@ -199,7 +199,7 @@ export const page = {
       type: "gallery",
       variant: "mosaic",
       eyebrow: "Portfolio",
-      title: "El trabajo habla solo",
+      title: "Good hair. Big Energy. Cero Casualidad",
       lightbox: true,
       images: [
         {
