@@ -2,14 +2,12 @@
   .hero {
     --hh: clamp(40rem, 100svh, 62rem);
     --u: min(0.06944vw, calc(var(--hh) / 900));
-    --hero-hdr: 4.5rem;
 
     position: relative;
     overflow: hidden;
     isolation: isolate;
     block-size: var(--hh);
     color: var(--color-text-primary);
-    background-color: var(--hero-bg);
   }
 
   .hero__bg {
@@ -18,8 +16,9 @@
     z-index: 0;
     overflow: hidden;
     background:
-      radial-gradient(46% 64% at 74% 46%, var(--hero-glow-1), transparent 72%),
-      radial-gradient(36% 46% at 6% 0%, var(--hero-glow-2), transparent 70%);
+      radial-gradient(46% 64% at 74% 46%, var(--glow-warm), transparent 72%),
+      radial-gradient(36% 46% at 6% 0%, var(--glow-soft), transparent 70%);
+    mask-image: linear-gradient(black 58%, transparent);
   }
 
   .hero__glow {
@@ -28,7 +27,7 @@
     inset-block-start: -14%;
     inline-size: 86%;
     block-size: 120%;
-    background: radial-gradient(closest-side, var(--hero-brown), transparent);
+    background: radial-gradient(closest-side, var(--glow-core), transparent);
   }
 
   .hero__amb {
@@ -37,7 +36,7 @@
     inset-block-start: -20%;
     inline-size: 60%;
     block-size: 70%;
-    background: radial-gradient(closest-side, var(--hero-amb), transparent);
+    background: radial-gradient(closest-side, var(--glow-ambient), transparent);
   }
 
   .hero__band {
@@ -46,7 +45,7 @@
     inset-block-start: 30%;
     inline-size: 92%;
     block-size: 34%;
-    background: radial-gradient(closest-side, var(--hero-band), transparent);
+    background: radial-gradient(closest-side, var(--glow-band), transparent);
     filter: blur(24px);
   }
 
@@ -117,7 +116,7 @@
   @media (width < 64rem) {
     .hero {
       block-size: auto;
-      padding-block-start: calc(var(--hero-hdr) - 0.5rem);
+      padding-block-start: calc(var(--header-height) - 0.5rem);
     }
 
     .hero__comp {
@@ -148,12 +147,8 @@
 
     .hero__bg {
       background:
-        radial-gradient(
-          70% 38% at 55% 30%,
-          var(--hero-glow-1),
-          transparent 72%
-        ),
-        radial-gradient(60% 30% at 0 0, var(--hero-glow-2), transparent 70%);
+        radial-gradient(70% 38% at 55% 30%, var(--glow-warm), transparent 72%),
+        radial-gradient(60% 30% at 0 0, var(--glow-soft), transparent 70%);
     }
 
     .hero__glow {

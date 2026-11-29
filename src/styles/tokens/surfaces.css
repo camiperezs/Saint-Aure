@@ -1,7 +1,5 @@
 :root,
 [data-theme] {
-  /* Lenguaje visual: superficies. Todo sale de tokens semánticos, sin hex.
-     `[data-theme]` los recalcula en secciones con tema propio (p. ej. el CTA badge oscuro). */
   --surface-panel-bg: color-mix(in srgb, var(--color-surface) 70%, transparent);
   --surface-panel-border: var(--color-border-default);
   --surface-panel-border-hover: var(--color-link);
@@ -11,8 +9,6 @@
 }
 
 :root {
-  /* Acentos de marca derivados de la paleta del cliente (site.ts): bordes,
-     halos y glows. Nunca escribir el color de un cliente en un componente. */
   --color-accent-soft: color-mix(
     in srgb,
     var(--color-brand-500) 8%,
@@ -36,4 +32,25 @@
   --color-scrim: color-mix(in srgb, black 80%, transparent);
   --shadow-glow: 0 0 1.25rem
     color-mix(in srgb, var(--color-brand-500) 40%, transparent);
+}
+
+:root,
+[data-theme="light"] {
+  --glow-warm: color-mix(in srgb, var(--color-brand-200) 90%, transparent);
+  --glow-soft: color-mix(in srgb, var(--color-secondary-500) 42%, transparent);
+  --glow-core: color-mix(in srgb, var(--color-brand-300) 62%, transparent);
+  --glow-band: color-mix(in srgb, var(--color-brand-300) 50%, transparent);
+  --glow-ambient: color-mix(
+    in srgb,
+    var(--color-secondary-600) 34%,
+    transparent
+  );
+}
+
+[data-theme="dark"] {
+  --glow-warm: color-mix(in srgb, var(--color-secondary-600) 34%, transparent);
+  --glow-soft: color-mix(in srgb, var(--color-brand-400) 11%, transparent);
+  --glow-core: color-mix(in srgb, var(--color-secondary-600) 42%, transparent);
+  --glow-band: color-mix(in srgb, var(--color-brand-400) 15%, transparent);
+  --glow-ambient: color-mix(in srgb, var(--color-brand-400) 10%, transparent);
 }

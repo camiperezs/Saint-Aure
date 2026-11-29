@@ -38,7 +38,11 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: `src/styles/tokens/spacing.css` (tokens de sección), `src/styles/tokens/surfaces.css` (tokens `--glow-*`), `src/layouts/BaseLayout.astro` o `src/pages/index.astro` (capa de fondo), un CSS nuevo para esa capa en `src/styles/utilities/` o junto al layout, `Hero/hero-tokens.css`, `Hero/Hero.css`.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run check:contrast`, `npm run build`. En el navegador: hero + inicio de About a 1366×768 y 1920×1080, claro y oscuro; el corte entre ambos no se nota como línea.
 - **Modelo sugerido**: Opus (diseño visual y tokens).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así, para las etapas siguientes:
+  - Glows compartidos en `surfaces.css`: `--glow-warm`, `--glow-soft`, `--glow-core`, `--glow-band`, `--glow-ambient`, con valores por tema. El hero los usa directamente; los `--hero-glow-*`, `--hero-brown`, `--hero-band`, `--hero-amb` y `--hero-bg` ya no existen.
+  - El fondo continuo es la clase `.backdrop` en `<main>` (`src/styles/utilities/backdrop.css`): un `::before` con glows posicionados en `svh` (96, 150, 235, 330, 430) que se apagan hacia abajo. El hero ya no pinta fondo y su `.hero__bg` se desvanece con `mask-image`. Se ve en todas las páginas que usan `BaseLayout`.
+  - Tokens nuevos: `--header-height` (`layout.css`), `--section-screen-min`, `--section-padding-screen` y `--section-padding-content` (`spacing.css`). Las etapas 2 y 3 los aplican.
+  - `hero-tokens.css` y `hero-dust.ts` ya no tienen hex ni `rgba()`: el polvo lee `--hero-dust` como color CSS.
 
 ### Etapa 2: About y Services
 
@@ -89,4 +93,4 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 
 Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
 
-- (vacío)
+- En claro, la sombra (`--hero-photo-fx`) y la base de la foto del hero se cortan en línea recta en el borde inferior del hero (`overflow: hidden`). Ya pasaba antes de la etapa 1; ahora que el fondo es continuo se nota un poco más. Ver si conviene desvanecer la base de la foto.

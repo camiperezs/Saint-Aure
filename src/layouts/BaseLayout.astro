@@ -1,5 +1,4 @@
 ---
-// Global styles must be imported first: they declare the cascade layer order.
 import "@/styles/global.css";
 
 import type { SiteSEO } from "@/types/site";
@@ -21,7 +20,6 @@ interface Props {
   title?: string;
   description?: string;
   headerOverlay?: boolean;
-  /** Carga el movimiento (GSAP). Solo la home; ver el README (Saint Aure: movimiento). */
   motion?: boolean;
   robots?: SiteSEO["robots"];
 }
@@ -70,7 +68,6 @@ if (site.analytics) {
   </head>
 
   <body>
-    {/* Runs after the head stylesheet so the theme tokens are available. */}
     <script is:inline set:html={themeColorScript} />
     <a class="skip-link" href="#main">
       {labels.skipToContent}
@@ -93,7 +90,7 @@ if (site.analytics) {
       />
     </Header>
 
-    <main id="main" tabindex="-1">
+    <main id="main" class="backdrop" tabindex="-1">
       <slot />
     </main>
 

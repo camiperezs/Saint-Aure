@@ -23,6 +23,10 @@
   --section-spacing-normal: clamp(3rem, min(7vw, 8svh), 7rem);
   --section-spacing-airy: clamp(3.5rem, min(10vw, 11svh), 9rem);
 
+  --section-screen-min: 100svh;
+  --section-padding-screen: clamp(3rem, min(8vw, 9svh), 6rem);
+  --section-padding-content: var(--section-spacing-compact);
+
   --grid-gap-compact: clamp(0.75rem, 1.5vw, 1.5rem);
   --grid-gap-normal: clamp(1rem, 2vw, 2rem);
   --grid-gap-airy: clamp(1.5rem, 3vw, 3rem);

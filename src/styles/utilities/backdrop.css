@@ -1,0 +1,38 @@
+.backdrop {
+  position: relative;
+  isolation: isolate;
+}
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      64rem 44rem at 78% 96svh,
+      color-mix(in srgb, var(--glow-core) 70%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      52rem 40rem at 6% 150svh,
+      var(--glow-ambient),
+      transparent 70%
+    ),
+    radial-gradient(
+      58rem 42rem at 92% 235svh,
+      color-mix(in srgb, var(--glow-warm) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      48rem 38rem at 10% 330svh,
+      color-mix(in srgb, var(--glow-ambient) 70%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      56rem 40rem at 70% 430svh,
+      color-mix(in srgb, var(--glow-soft) 60%, transparent),
+      transparent 70%
+    );
+}

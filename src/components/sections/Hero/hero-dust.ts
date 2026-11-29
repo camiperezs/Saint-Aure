@@ -38,7 +38,7 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let rgb = "242, 217, 178";
+  let color = "transparent";
   let strength = 1;
   let frame = 0;
   let visible = true;
@@ -46,7 +46,7 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
 
   const readColor = () => {
     const styles = getComputedStyle(canvas);
-    rgb = styles.getPropertyValue("--hero-dust").trim() || rgb;
+    color = styles.getPropertyValue("--hero-dust").trim() || color;
     strength = Number.parseFloat(styles.getPropertyValue("--hero-dust-k")) || 1;
   };
 
@@ -67,7 +67,7 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
 
   const draw = (time: number, step: number) => {
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = `rgb(${rgb})`;
+    ctx.fillStyle = color;
 
     for (const mote of motes) {
       if (step > 0) {

@@ -10,9 +10,9 @@
   --grid-columns: 4;
 
   --section-padding-inline: var(--layout-gutter);
-}
 
-/* Breakpoints (media queries cannot read custom properties): 40rem, 48rem, 64rem, 80rem */
+  --header-height: 4.5rem;
+}
 
 @media (min-width: 48rem) {
   :root {
