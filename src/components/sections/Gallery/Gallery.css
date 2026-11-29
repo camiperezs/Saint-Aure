@@ -326,18 +326,16 @@
     inset-inline-end: 1rem;
     z-index: 3;
     display: inline-flex;
-    gap: 0.6rem;
     align-items: center;
-    padding: 0.55rem 1rem;
-    font-size: var(--text-caption);
-    font-weight: var(--font-medium);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    justify-content: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    padding: 0;
     color: var(--lightbox-ink);
     cursor: pointer;
     background: rgb(10 8 6 / 0.35);
     border: 1px solid var(--lightbox-gold);
-    border-radius: var(--radius-pill);
+    border-radius: 50%;
     transition:
       background-color var(--duration-fast),
       color var(--duration-fast);
@@ -585,9 +583,8 @@
         transform 0.8s var(--ease-out-expo);
     }
 
-    .lightbox__stage.is-text-out
-      .lightbox__info
-      > :not(.lightbox__segments, .lightbox__arrows) {
+    .lightbox__stage.is-text-out .lightbox__category,
+    .lightbox__stage.is-text-out .lightbox__title {
       opacity: 0;
       transform: translateY(-0.4rem);
       transition-duration: 0.28s;

@@ -163,6 +163,8 @@ export function initLightbox(root: HTMLElement): void {
     }
 
     shown = target;
+    // El contador solo cambia de número, sin desvanecerse.
+    count.textContent = String(target + 1).padStart(2, "0");
     stage.classList.remove("is-entering");
     stage.classList.add("is-text-out");
     window.setTimeout(() => {

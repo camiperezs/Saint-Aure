@@ -121,8 +121,12 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
             data-lightbox-backdrop
             aria-hidden="true"
           />
-          <button class="lightbox__close" type="button" data-lightbox-close>
-            {labels.close}
+          <button
+            class="lightbox__close"
+            type="button"
+            aria-label={labels.close}
+            data-lightbox-close
+          >
             <Icon name="close" />
           </button>
           <div class="lightbox__stage" data-lightbox-stage>
