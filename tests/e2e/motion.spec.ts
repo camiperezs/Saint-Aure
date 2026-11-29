@@ -71,7 +71,7 @@ test.describe("sin JavaScript", () => {
     await expect(page.locator("html")).not.toHaveClass(/has-motion/);
     expect(await hiddenContent(page)).toEqual([]);
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", "3"]),
+      expect.arrayContaining(["16+", "∞", "3"]),
     );
   });
 });
@@ -88,7 +88,7 @@ test.describe("movimiento reducido", () => {
     await expect(page.locator("html")).not.toHaveClass(/has-motion/);
     expect(await hiddenContent(page)).toEqual([]);
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", "3"]),
+      expect.arrayContaining(["16+", "∞", "3"]),
     );
 
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
@@ -158,7 +158,7 @@ test.describe("movimiento normal", () => {
     await page.waitForTimeout(3000);
 
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", "3"]),
+      expect.arrayContaining(["16+", "∞", "3"]),
     );
   });
 

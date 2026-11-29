@@ -171,24 +171,26 @@ export const page = {
     },
     {
       type: "stats",
-      eyebrow: "Saint Aure en números",
-      title: "Una trayectoria que respalda cada servicio",
-      titleAccent: "cada servicio",
+      eyebrow: "SORRY, NOT SORRY",
+      title: "La excelencia no es un capricho. Es mi estándar",
+      titleAccent: "Es mi estándar",
       items: [
         {
           value: "16+",
-          label: "Años creando belleza",
-          description: "Perfeccionamiento continuo desde 2008",
+          label: "IN MY GLAM ERA",
+          description: "Perfeccionando mi arte. Alimentando mi obsesión.",
         },
         {
-          value: "5",
-          label: "Servicios",
-          description: "Cada uno pensado a medida de tu cabello",
+          value: "∞",
+          label: "I DO IT ALL",
+          description:
+            "Color, cortes, tratamientos, peinados. You name it, I do it.",
         },
         {
           value: "3",
-          label: "Zonas de atención",
-          description: "Rosario, Roldán y Baigorria, presencial y a domicilio",
+          label: "GLAM EVERYWHERE",
+          description:
+            "Rosario, Roldán y Baigorria. Una misma firma, estés donde estés.",
         },
       ],
     },

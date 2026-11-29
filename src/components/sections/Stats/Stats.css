@@ -15,6 +15,16 @@
     color: var(--color-accent-text);
   }
 
+  .stats .section-title__heading {
+    font-weight: var(--font-bold);
+    text-align: center;
+  }
+
+  .stats .section-title__em {
+    display: block;
+    font-weight: var(--font-regular);
+  }
+
   .stats__items {
     display: grid;
     grid-template-columns: 1fr;
@@ -57,10 +67,15 @@
   .stats__value {
     font-family: var(--font-heading);
     font-size: var(--text-display);
-    font-weight: var(--font-regular);
+    font-weight: var(--font-bold);
     line-height: 1;
     color: var(--color-accent-text);
     font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .stats__value[data-symbol] {
+    font-size: calc(var(--text-display) * 1.5);
+    -webkit-text-stroke: 0.04em var(--color-accent-text);
   }
 
   .stats__separator {

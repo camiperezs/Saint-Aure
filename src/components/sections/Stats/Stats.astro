@@ -23,7 +23,11 @@ const titleId = `${id}-title`;
     <ul class="stats__items" role="list">
       {items.map((item) => (
         <li class="stats__item">
-          <p class="stats__value" data-count="">
+          <p
+            class="stats__value"
+            data-count=""
+            data-symbol={/\d/.test(item.value) ? undefined : ""}
+          >
             {item.value}
           </p>
           <span class="stats__separator" aria-hidden="true"></span>
