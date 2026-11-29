@@ -9,7 +9,7 @@ import colorGlow from "@/assets/images/services/color-glow.webp";
 import sleekHair from "@/assets/images/services/sleek-hair.jpg";
 import balayageCaramel from "@/assets/images/gallery/balayage-caramel.webp";
 import balayageBlond from "@/assets/images/gallery/balayage-blond.webp";
-import ojoDeTigre from "@/assets/images/gallery/ojo-de-tigre.webp";
+import balayagePearl from "@/assets/images/gallery/balayage-pearl.webp";
 import corteCapasOndasLargas from "@/assets/images/gallery/corte-capas-ondas-largas.webp";
 import balayageDorado from "@/assets/images/gallery/balayage-dorado.webp";
 
@@ -219,11 +219,11 @@ export const page = {
         },
         {
           image: {
-            src: ojoDeTigre,
-            alt: "Ojo de tigre con reflejos cálidos, visto desde atrás",
+            src: balayagePearl,
+            alt: "Cabello rubio perla con balayage y ondas, visto desde atrás",
           },
-          category: "Color & Glow",
-          title: "Ojo de tigre",
+          category: "Balayage Pearl",
+          title: "Blonde Ambition",
         },
         {
           image: {
