@@ -89,27 +89,48 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    filter: brightness(0.6);
-    transition: filter var(--duration-reveal) var(--ease-standard);
+  }
+
+  .services__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--color-veil) 0%,
+      color-mix(in srgb, var(--color-veil) 30%, transparent) 100%
+    );
+    pointer-events: none;
+    transition: opacity var(--duration-reveal) var(--ease-standard);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .services__item:not([data-open]) .services__photo:hover .services__image {
-      filter: brightness(0.78);
+    .services__item:not([data-open]) .services__photo:hover::after {
+      opacity: 0.6;
     }
   }
 
-  .services__item[data-open] .services__image {
-    filter: none;
+  .services__item[data-open] .services__photo::after {
+    opacity: 0;
+  }
+
+  .services__label {
+    z-index: 1;
   }
 
   @media (min-width: 70.0625rem) {
+    .services__photo::after {
+      background: linear-gradient(
+        0deg,
+        var(--color-veil) 0%,
+        color-mix(in srgb, var(--color-veil) 30%, transparent) 70%
+      );
+    }
+
     .services__image {
       transform: scale(1.7);
       transform-origin: 50% 35%;
-      transition:
-        filter var(--duration-reveal) var(--ease-standard),
-        transform var(--duration-accordion) var(--ease-accordion);
+      transition: transform var(--duration-accordion) var(--ease-accordion);
     }
 
     .services__item[data-open] .services__image {

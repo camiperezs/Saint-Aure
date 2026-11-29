@@ -15,7 +15,7 @@
   }
 
   .stats .section-title__heading {
-    font-weight: var(--font-bold);
+    font-weight: var(--font-medium);
     text-align: center;
   }
 
@@ -42,14 +42,52 @@
     text-align: center;
     background: var(--surface-panel-bg);
     border: 1px solid var(--color-border-default);
+    border-radius: var(--preset-card-radius);
+    transition:
+      transform var(--duration-slow) var(--ease-out-strong),
+      border-color var(--duration-slow) var(--ease-standard);
   }
 
-  .stats__item::before {
+  .stats__item > :not(.stats__sheen) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats__sheen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .stats__sheen::before {
     content: "";
     position: absolute;
-    inset: 0.5rem;
-    border: 1px solid var(--color-border-subtle);
-    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      color-mix(in srgb, var(--color-accent-text) 20%, transparent) 50%,
+      transparent 62%
+    );
+    transform: translateX(-110%);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stats__item:hover {
+      border-color: color-mix(
+        in srgb,
+        var(--color-accent-text) 55%,
+        var(--color-border-default)
+      );
+      transform: translateY(-2px);
+    }
+
+    .stats__item:hover .stats__sheen::before {
+      transform: translateX(110%);
+      transition: transform 1100ms var(--ease-out-strong);
+    }
   }
 
   .stats__item::after {
@@ -70,7 +108,7 @@
     min-block-size: var(--text-display);
     font-family: var(--font-heading);
     font-size: var(--text-display);
-    font-weight: var(--font-bold);
+    font-weight: var(--font-medium);
     line-height: 1;
     color: var(--color-accent-text);
     font-variant-numeric: lining-nums tabular-nums;
@@ -90,7 +128,7 @@
 
   .stats__label {
     font-size: var(--text-ui);
-    font-weight: var(--font-bold);
+    font-weight: var(--font-semibold);
     letter-spacing: var(--eyebrow-tracking);
     text-transform: uppercase;
     color: var(--color-text-primary);
@@ -129,26 +167,34 @@
 
   @supports (mask-composite: exclude) {
     .stats__item::before {
-      border-color: transparent;
-      background:
-        conic-gradient(
-            from var(--sheen-angle),
-            transparent 0deg,
-            color-mix(
-                in oklab,
-                var(--color-accent-text) calc(var(--sheen-strength) * 100%),
-                transparent
-              )
-              28deg,
-            transparent 56deg
-          )
-          border-box,
-        linear-gradient(var(--color-border-subtle), var(--color-border-subtle))
-          border-box;
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid transparent;
+      border-radius: inherit;
+      background: conic-gradient(
+          from var(--sheen-angle),
+          transparent 0deg,
+          color-mix(
+              in oklab,
+              var(--color-accent-text) calc(var(--sheen-strength) * 100%),
+              transparent
+            )
+            28deg,
+          transparent 56deg
+        )
+        border-box;
       mask:
         linear-gradient(var(--color-text-primary) 0 0) padding-box,
         linear-gradient(var(--color-text-primary) 0 0) border-box;
       mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stats__item:hover .stats__sheen::before {
+      transition: none;
     }
   }
 

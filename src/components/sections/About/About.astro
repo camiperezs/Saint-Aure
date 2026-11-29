@@ -1,6 +1,7 @@
 ---
 import type { About } from "@/types/about";
 import Container from "@/components/ui/Container/Container.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./About.css";
@@ -54,7 +55,8 @@ const quoteAfter =
               {specialties.map((specialty) => (
                 <li>
                   <a href={specialty.href} data-services-link>
-                    {specialty.label}
+                    <span class="about__tag-text">{specialty.label}</span>
+                    <Icon name="arrow-right" class="about__tag-arrow" />
                   </a>
                 </li>
               ))}

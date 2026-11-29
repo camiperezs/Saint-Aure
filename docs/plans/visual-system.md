@@ -83,7 +83,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/visual-sys
 - **Archivos**: los tres componentes y sus CSS. Etiquetas D sin reflow; Stats con reflejo diagonal y sin marco interior; Services con velo en lugar de `filter`. Pesos 400 y 500 en Playfair, 600 en etiquetas de DM Sans.
 - **Verificación**: lo común. En el navegador, verificar que las etiquetas de About no cambian de ancho al hacer hover (medir sus posiciones) y que Stats sigue a 60% de pantalla como máximo. `npm run build` y `npm run test:e2e -- tests/e2e/viewport-fit.spec.ts tests/e2e/services.spec.ts tests/e2e/motion.spec.ts tests/e2e/interactions.spec.ts`.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: las etiquetas de About suman `Icon arrow-right` y un `span` de texto; el ancho no cambia al hover (medido 124 px en reposo y con hover, a 1440 px). El velo de Services es un `::after` del botón de foto con `--color-veil` (hover lo baja a 0,6 de opacidad, abierto a 0). Stats agrega `.stats__sheen` para el reflejo diagonal; el marco interior se quitó y el destello giratorio quedó en el borde exterior. Playfair en Stats pasa a 500 y la etiqueta a 600. Se miraron capturas de 1440 px en claro y oscuro (sin 375 px ni la comparación con el boceto al lado).
 
 ### Etapa 6: Gallery, Cta y hero
 
