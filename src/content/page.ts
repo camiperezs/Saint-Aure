@@ -11,7 +11,7 @@ import balayageCaramel from "@/assets/images/gallery/balayage-caramel.webp";
 import balayageBlond from "@/assets/images/gallery/balayage-blond.webp";
 import balayagePearl from "@/assets/images/gallery/balayage-pearl.webp";
 import halfUpGlam from "@/assets/images/gallery/half-up-glam.webp";
-import balayageDorado from "@/assets/images/gallery/balayage-dorado.webp";
+import balayageBeige from "@/assets/images/gallery/balayage-beige.webp";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
 
@@ -235,11 +235,11 @@ export const page = {
         },
         {
           image: {
-            src: balayageDorado,
-            alt: "Balayage dorado con ondas, visto desde atrás",
+            src: balayageBeige,
+            alt: "Cabello largo con balayage rubio arena y ondas, visto desde atrás",
           },
-          category: "Balayage Art",
-          title: "Balayage dorado",
+          category: "Balayage Beige",
+          title: "Rubio arena y contraste",
         },
       ],
       action: {

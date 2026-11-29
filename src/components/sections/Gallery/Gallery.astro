@@ -103,11 +103,11 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
                 rel={action.rel}
               >
                 <Icon name="instagram" />
-                <span class="gallery__more-label">
-                  {action.label}
+                <span class="visually-hidden">{action.label}</span>
+                <span class="gallery__handle">
+                  {handle ?? action.label}
                   <Icon name="arrow-right" />
                 </span>
-                {handle && <span class="gallery__handle">{handle}</span>}
               </a>
             </li>
           )}
