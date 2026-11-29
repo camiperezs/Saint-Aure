@@ -3,7 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MOTION_OK } from "./config";
 import { initAbout } from "./about";
-import { initHeader } from "./header";
 import { initStats } from "./stats";
 import {
   countNumbers,
@@ -26,8 +25,6 @@ mm.add(MOTION_OK, () => {
   let cancelled = false;
   const fontsReady = whenFontsReady();
 
-  const cleanupHeader = initHeader();
-
   void fontsReady.then(() => {
     if (cancelled) {
       return;
@@ -44,7 +41,6 @@ mm.add(MOTION_OK, () => {
 
   return () => {
     cancelled = true;
-    cleanupHeader?.();
     root.classList.remove("has-motion");
   };
 });

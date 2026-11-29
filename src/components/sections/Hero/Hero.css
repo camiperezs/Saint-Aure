@@ -75,6 +75,7 @@
   .hero__photo {
     position: absolute;
     inset: 0;
+    mask-image: linear-gradient(black 86%, transparent 98%);
   }
 
   .hero__pause {

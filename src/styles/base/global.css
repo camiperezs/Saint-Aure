@@ -58,7 +58,7 @@ textarea {
 }
 
 html {
-  scroll-padding-block-start: 5rem;
+  scroll-padding-block-start: var(--header-height);
 }
 
 @media (prefers-reduced-motion: no-preference) {

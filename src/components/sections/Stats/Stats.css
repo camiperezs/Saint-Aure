@@ -1,6 +1,6 @@
 @layer components {
   .stats {
-    padding-block: var(--section-padding-content);
+    padding-block: var(--section-padding);
     color: var(--color-text-primary);
     border-block: 1px solid var(--color-accent-border);
   }

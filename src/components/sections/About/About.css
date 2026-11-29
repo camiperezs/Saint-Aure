@@ -14,7 +14,25 @@
   }
 
   .about {
-    padding-block: var(--section-padding-content);
+    padding-block: var(--section-padding);
+  }
+
+  @media (min-width: 64rem) {
+    .about {
+      display: flex;
+      flex-direction: column;
+      min-block-size: var(--section-screen-min);
+    }
+
+    .about__inner {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .about__grid {
+      flex: 1;
+    }
   }
 
   .about__image {

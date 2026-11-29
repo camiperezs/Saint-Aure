@@ -69,7 +69,7 @@ Header decisions carried into the architecture:
 - Desktop navigation is horizontal.
 - Mobile navigation uses a vertical menu.
 - Standard header is sticky.
-- Overlay header is reserved for the Hero. `Header.css` is the only source of header styling (rule, gold diamond, underlined contact text, round theme and menu buttons).
+- Overlay header is reserved for the Hero. It is `position: fixed` and always visible (it does not hide on scroll); its background fades in with a scroll-driven animation. `Header.css` is the only source of header styling (rule, gold diamond, underlined contact text, round theme and menu buttons).
 - Every WhatsApp button, floating one included, uses the `whatsapp` icon, which is the default in `resolveAction` and `WhatsAppButton`.
 - Navigation uses native anchor links for sections.
 - Header CTA is optional. On mobile it remains visible when space permits; otherwise it moves into the menu.
@@ -90,7 +90,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
 - The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
 - The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
-- The section measures its content, with `--section-padding-content`, and fits one screen (height at most `100svh` minus the header at 1366×768); `tests/e2e/viewport-fit.spec.ts` measures it.
+- From 64rem the section fills one screen (`--section-screen-min`) and its grid stretches to fill it, so the steps spread and the photo grows; `tests/e2e/viewport-fit.spec.ts` measures it.
 - The section is labelled by its heading (`aria-labelledby`). Motion: the photo reveals with `clip-path` and has a scrubbed inner parallax (`src/scripts/motion/about.ts`).
 - ImageBackground supports overlay, opacity, content position and image focal point.
 - Uses semantic section markup and a heading hierarchy consistent with the page.
@@ -99,7 +99,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 - Receives a collection of services. Single accordion component (`Services.astro`, `src/scripts/services.ts`), no variants.
 - Each service has `title`, `description`, `image`, `category`, optional `duration` (shown as the `toConfirm` label when missing), `modality` and `includes`; the section has an optional `note` shown under the title (Saint Aure: "Presupuesto a medida"); the CTA is WhatsApp with `Hola, quiero consultar por {title}.`. `ServiceLabels` supplies `previous`, `next`, `toConfirm`, `view`, `duration`, `modality` and `includes`.
-- Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fills one screen (`--section-screen-min`, `--section-padding-screen`; `viewport-fit` test). The accordion cards keep `--color-background`; the section itself paints no background.
+- Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fills one screen (`--section-screen-min`; `viewport-fit` test). The accordion cards keep `--color-background`; the section itself paints no background.
 - Price formats: fixed, starting-at and on-request.
 - Both individual service CTAs and a general section CTA are optional.
 - Featured item is selected explicitly with a `featured` property, not implicitly by array order.
@@ -200,7 +200,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - One component, `Cta.astro`, with no variants. Pieces in the same folder: `CtaPrompts` (shortcut buttons), `CtaChat` (phone with the brand logo, greeting and send button) and `CtaBubble`.
 - Contract (`src/types/cta.ts`): `eyebrow`, `title` (segments, `accent` in gold italics), `description`, `prompts` (`label` + `message`), `promptsLabel` and `chat` (`name`, `caption`, `greeting`, `sendLabel`). The logo comes from `site.logo`.
 - Each shortcut is a `<button aria-pressed>` with `data-message` and `data-href` (WhatsApp URL built on the server). `cta-prompts.ts` swaps the outgoing bubble text and the send link; the bubble settles in from the bottom right (320 ms Web Animations API, no animation with `prefers-reduced-motion`). The send button is static: no magnetic effect and no press scale. Without JS the button already carries the first message.
-- Full-screen section from 52rem (`--section-padding-screen`), content height with `--section-padding-content` below it, covered by `viewport-fit.spec`. The glow behind the phone is the last glow of `.backdrop`, not a pseudo-element of the section.
+- Full-screen section from 52rem, where the chat stretches to the section height (the thread grows); content height below it. Covered by `viewport-fit.spec`. The glow behind the phone is the last glow of `.backdrop`, not a pseudo-element of the section.
 - Actions elsewhere support a `link` variant (no border, uppercase) and `iconPosition: "start" | "end"`; the trailing arrow shifts slightly on hover and focus.
 - `--color-accent-text` is the semantic token for decorative gold text (quotes, display numerals); `check:contrast` validates it at 4.5:1 in both themes.
 
@@ -493,14 +493,14 @@ The landing reads as one page, not as stacked templates:
   | Order | Section  | Height                                                                 |
   | ----- | -------- | ---------------------------------------------------------------------- |
   | 1     | Hero     | Its own: `clamp(40rem, 100svh, 62rem)` (the opening, capped at 992 px) |
-  | 2     | About    | Its content, at most one screen minus the header                       |
+  | 2     | About    | Full screen from 64rem                                                 |
   | 3     | Services | Full screen                                                            |
   | 4     | Stats    | Its content, at most 60% of the screen                                 |
   | 5     | Gallery  | Full screen                                                            |
   | 6     | Cta      | Full screen from 52rem                                                 |
 
-- **One vertical rhythm.** Full-screen sections use `min-block-size: var(--section-screen-min)` (`100svh`) with `padding-block: var(--section-padding-screen)` and centred content; content sections use `--section-padding-content`. Both live in `src/styles/tokens/spacing.css`, next to `--header-height` in `layout.css`. Sections do not declare their own `clamp()` padding.
-- **Measured, not estimated.** `tests/e2e/viewport-fit.spec.ts` checks every section at 1366×768, 1440×900 and 1920×1080: no section is taller than the screen, and Services, Gallery and Cta (`fill: true`) also fill it.
+- **One vertical rhythm.** Every section uses `padding-block: var(--section-padding)`, so the distance between the content of two consecutive sections is always the same (54 px from each edge at 1366×768, 63 at 1440×900, 76 at 1920×1080). Full-screen sections use `min-block-size: var(--section-screen-min)` (`100svh` minus `--header-height`, because the header is always visible) and stretch their content to fill it instead of centring it, so no section leaves extra slack. The tokens live in `src/styles/tokens/spacing.css`, next to `--header-height` in `layout.css`; `scroll-padding-block-start` uses `--header-height`, so an anchor lands each section right under the header. Sections do not declare their own `clamp()` padding.
+- **Measured, not estimated.** `tests/e2e/viewport-fit.spec.ts` checks every section at 1366×768, 1440×900 and 1920×1080: no section is taller than the screen minus the header, and About, Services, Gallery and Cta (`fill: true`) also fill it.
 - **Code hygiene.** No comments anywhere in the code or configuration, no `style=""` attributes, and scripts only set CSS custom properties through `style.setProperty` (the lightbox lens), never layout properties.
 
 ## 10. Responsive behavior and accessibility

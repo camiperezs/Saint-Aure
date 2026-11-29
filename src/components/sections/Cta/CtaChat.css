@@ -75,6 +75,18 @@
     border-radius: var(--radius-xl);
   }
 
+  @media (min-width: 52rem) {
+    .cta-chat {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+    }
+
+    .cta-chat__thread {
+      flex: 1;
+    }
+  }
+
   .cta-chat__send {
     inline-size: 100%;
   }
