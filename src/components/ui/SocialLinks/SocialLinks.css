@@ -11,9 +11,12 @@
     font-size: var(--text-ui);
     font-weight: var(--font-medium);
     color: var(--color-text-secondary);
+    transition: var(--transition-colors);
   }
 
-  .social-links__link:hover {
-    color: var(--color-text-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .social-links__link:hover {
+      color: var(--color-text-primary);
+    }
   }
 }
