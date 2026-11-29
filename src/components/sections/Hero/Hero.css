@@ -157,6 +157,10 @@
       padding: 0 var(--layout-gutter) 4.75rem;
     }
 
+    .hero__pause {
+      inset-block: calc(var(--header-height) + var(--space-3)) auto;
+    }
+
     .hero__bg {
       background:
         radial-gradient(70% 38% at 55% 30%, var(--glow-warm), transparent 72%),

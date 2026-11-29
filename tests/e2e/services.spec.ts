@@ -49,7 +49,8 @@ test("las flechas recorren los servicios en ciclo", async ({ page }) => {
   await expect(items.first()).toHaveAttribute("aria-expanded", "true");
 });
 
-test("los segmentos abren su servicio", async ({ page }) => {
+test("los segmentos abren su servicio", async ({ page, isMobile }) => {
+  test.skip(isMobile, "La navegación de segmentos es de escritorio");
   const segments = page.locator("[data-services-segment]");
 
   await segments.nth(2).click();

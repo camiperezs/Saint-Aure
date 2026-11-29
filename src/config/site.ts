@@ -24,9 +24,9 @@ export const site: SiteConfig = {
   business: {
     type: "ProfessionalService",
     description,
-    telephone: "+54 9 341 000-0000",
+    telephone: "+54 9 341 360-3419",
     email: "hola@saintaure.com.ar",
-    whatsapp: "+54 9 341 000-0000",
+    whatsapp: "+54 9 341 360-3419",
     address: {
       street: "Rosario, Santa Fe",
       city: "Rosario",

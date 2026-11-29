@@ -12,7 +12,7 @@ const SECTIONS = [
   { name: "Services", selector: "#services", fill: true },
   { name: "Gallery", selector: "#gallery", fill: true },
   { name: "Stats", selector: "#stats", maxViewport: 0.6 },
-  { name: "Cta", selector: "#cta", fill: true },
+  { name: "Cta", selector: "#cta" },
 ];
 
 for (const screen of SCREENS) {
