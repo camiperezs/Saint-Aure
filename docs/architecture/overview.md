@@ -90,7 +90,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
 - The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
 - The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
-- From 64rem the section fills one screen (`--section-screen-min`) and its grid stretches to fill it, so the steps spread and the photo grows; `tests/e2e/viewport-fit.spec.ts` measures it.
+- From 64rem the section fills one screen (`--section-screen-min`) and only the slim portrait column stretches to fill it while the text and the steps stay compact and centred in their columns; the content is capped at 80rem so lines stay short on large screens; `tests/e2e/viewport-fit.spec.ts` measures it.
 - The section is labelled by its heading (`aria-labelledby`). Motion: the photo reveals with `clip-path` and has a scrubbed inner parallax (`src/scripts/motion/about.ts`).
 - ImageBackground supports overlay, opacity, content position and image focal point.
 - Uses semantic section markup and a heading hierarchy consistent with the page.

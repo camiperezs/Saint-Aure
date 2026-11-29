@@ -28,6 +28,7 @@
       display: flex;
       flex: 1;
       flex-direction: column;
+      max-inline-size: 80rem;
     }
 
     .about__grid {
@@ -126,7 +127,7 @@
   }
 
   .about__photo .about__image {
-    object-position: 50% 35%;
+    object-position: 22% 35%;
   }
 
   .about__steps {
@@ -237,7 +238,7 @@
   @media (min-width: 64rem) {
     .about__grid {
       grid-template-columns:
-        minmax(0, 5fr) minmax(0, 3.6fr)
+        minmax(0, 5fr) minmax(0, 2.6fr)
         minmax(0, 5fr);
       gap: clamp(1.5rem, 3vw, 3rem);
       align-items: stretch;
@@ -247,6 +248,17 @@
       aspect-ratio: auto;
       max-inline-size: none;
       min-block-size: 16rem;
+    }
+
+    .about__content {
+      justify-content: center;
+      gap: var(--space-5);
+    }
+
+    .about__steps {
+      grid-auto-rows: auto;
+      align-content: center;
+      row-gap: var(--space-4);
     }
   }
 
