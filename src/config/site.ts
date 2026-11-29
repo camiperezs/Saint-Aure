@@ -201,8 +201,8 @@ export const site: SiteConfig = {
   },
 
   navigation: [
-    { label: "Servicios", href: "/#services" },
     { label: "Sobre mí", href: "/#about" },
+    { label: "Servicios", href: "/#services" },
     { label: "Trabajos", href: "/#gallery" },
     { label: "Contacto", href: "/#cta" },
   ],
