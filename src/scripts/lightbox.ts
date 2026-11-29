@@ -31,7 +31,7 @@ export function initLightbox(root: HTMLElement): void {
   let opener: HTMLElement | null = null;
   let touchStart = 0;
 
-  const SWITCH_MS = 240;
+  const SWITCH_MS = 160;
   let pending = 0;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -65,7 +65,30 @@ export function initLightbox(root: HTMLElement): void {
     };
 
     image.decode().then(enter, enter);
+
+    // Deja listas las fotos vecinas para el próximo cambio.
+    [current - 1, current + 1].forEach(
+      (neighbour) =>
+        void preload(
+          triggers[(neighbour + triggers.length) % triggers.length]?.href,
+        ),
+    );
   };
+
+  const preload = (href?: string) =>
+    new Promise<void>((resolve) => {
+      if (!href) {
+        resolve();
+        return;
+      }
+
+      const photo = new Image();
+      photo.src = href;
+      photo.decode().then(
+        () => resolve(),
+        () => resolve(),
+      );
+    });
 
   // Primera foto: entrada escalonada. Cambios: la actual se desvanece y la
   // nueva aparece con un fundido suave.
@@ -77,13 +100,22 @@ export function initLightbox(root: HTMLElement): void {
       return;
     }
 
+    const target = triggers[(index + triggers.length) % triggers.length];
+
+    // La foto nueva se descarga antes de tocar la actual: así nunca queda el
+    // marco vacío esperando la imagen.
+    const ready = preload(target?.href);
+    const faded = new Promise((resolve) =>
+      window.setTimeout(resolve, SWITCH_MS),
+    );
+
     stage.classList.remove("is-entering");
     stage.classList.add("is-switching");
-    window.setTimeout(() => {
+    void Promise.all([ready, faded]).then(() => {
       if (token === pending) {
         render(index, true);
       }
-    }, SWITCH_MS);
+    });
   };
 
   triggers.forEach((trigger, index) => {

@@ -564,7 +564,7 @@
 
   .lightbox__image,
   .lightbox__info > * {
-    transition: opacity 0.24s ease;
+    transition: opacity 0.16s ease;
   }
 
   .lightbox__stage.is-switching .lightbox__image,
@@ -576,7 +576,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .lightbox__stage.is-changing .lightbox__image {
-      animation: lightbox-fade 0.7s ease both;
+      animation: lightbox-fade 0.45s ease both;
     }
 
     .lightbox__stage.is-changing .lightbox__frame::before {
@@ -584,7 +584,7 @@
     }
 
     .lightbox__stage.is-changing .lightbox__info > * {
-      animation: lightbox-fade 0.7s ease both;
+      animation: lightbox-fade 0.45s ease both;
     }
   }
 
