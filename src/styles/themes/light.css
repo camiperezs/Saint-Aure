@@ -2,34 +2,42 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-background: var(--color-neutral-0);
-  --color-background-alt: var(--color-neutral-50);
-  --color-surface: var(--color-neutral-50);
-  --color-surface-raised: var(--color-neutral-0);
-  --color-surface-sunken: var(--color-neutral-100);
+  --color-background: var(--color-ivory-50);
+  --color-background-alt: var(--color-ivory-100);
+  --color-surface: var(--color-ivory-0);
+  --color-surface-raised: var(--color-ivory-0);
+  --color-surface-sunken: var(--color-ivory-100);
 
-  --color-text-primary: var(--color-neutral-900);
-  --color-text-secondary: var(--color-neutral-700);
-  --color-text-muted: var(--color-neutral-600);
-  --color-text-inverse: var(--color-neutral-0);
+  --color-text-primary: var(--color-ivory-900);
+  --color-text-secondary: var(--color-ivory-600);
+  --color-text-muted: var(--color-ivory-600);
+  --color-text-inverse: var(--color-ivory-0);
 
-  --color-border-subtle: var(--color-neutral-100);
-  --color-border-default: var(--color-neutral-200);
-  --color-border-strong: var(--color-neutral-500);
+  --color-border-subtle: var(--color-ivory-100);
+  --color-border-default: var(--color-ivory-200);
+  --color-border-strong: var(--color-ivory-500);
 
   --color-action-primary: var(--color-brand-700);
   --color-action-primary-hover: var(--color-brand-800);
   --color-action-primary-active: var(--color-brand-900);
-  --color-text-on-primary: var(--color-neutral-0);
+  --color-text-on-primary: var(--color-ivory-0);
 
   --color-action-secondary: var(--color-secondary-700);
   --color-action-secondary-hover: var(--color-secondary-800);
   --color-action-secondary-active: var(--color-secondary-900);
-  --color-text-on-secondary: var(--color-neutral-0);
+  --color-text-on-secondary: var(--color-ivory-0);
 
   --color-link: var(--color-brand-700);
   --color-link-hover: var(--color-brand-800);
   --color-accent-text: var(--color-brand-700);
+  --color-on-accent: var(--color-ivory-0);
+
+  --color-accent-border: color-mix(
+    in srgb,
+    var(--color-brand-700) 36%,
+    transparent
+  );
+  --color-veil: color-mix(in srgb, var(--color-ivory-900) 38%, transparent);
 
   --color-focus: var(--color-brand-600);
   --color-focus-on-primary: var(--color-text-on-primary);
@@ -37,12 +45,21 @@
   --color-selection-background: var(--color-brand-100);
   --color-selection-text: var(--color-brand-950);
 
-  --color-overlay: color-mix(
-    in srgb,
-    var(--color-neutral-950) 60%,
-    transparent
-  );
-  --color-text-on-overlay: var(--color-neutral-0);
+  --color-overlay: color-mix(in srgb, var(--color-ivory-900) 60%, transparent);
+  --color-text-on-overlay: var(--color-ivory-0);
+
+  --shadow-subtle:
+    0 0.0625rem 0.125rem
+      color-mix(in srgb, var(--color-ivory-900) 6%, transparent),
+    0 0.125rem 0.5rem color-mix(in srgb, var(--color-ivory-900) 6%, transparent);
+  --shadow-default:
+    0 0.0625rem 0.125rem
+      color-mix(in srgb, var(--color-ivory-900) 7%, transparent),
+    0 0.25rem 1rem color-mix(in srgb, var(--color-ivory-900) 9%, transparent);
+  --shadow-elevated:
+    0 0.125rem 0.25rem
+      color-mix(in srgb, var(--color-ivory-900) 8%, transparent),
+    0 0.75rem 2rem color-mix(in srgb, var(--color-ivory-900) 14%, transparent);
 
   --color-status-success: var(--color-success-700);
   --color-status-warning: var(--color-warning-700);

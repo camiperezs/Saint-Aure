@@ -14,11 +14,6 @@
     var(--color-brand-500) 8%,
     transparent
   );
-  --color-accent-border: color-mix(
-    in srgb,
-    var(--color-brand-500) 30%,
-    transparent
-  );
   --color-accent-border-strong: color-mix(
     in srgb,
     var(--color-brand-200) 45%,

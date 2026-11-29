@@ -8,6 +8,7 @@ interface ContrastRule {
   foreground: string[];
   background: string[];
   minimum: number;
+  theme?: ThemeName;
 }
 
 const THEME_FILES: Record<ThemeName, string> = {
@@ -15,7 +16,10 @@ const THEME_FILES: Record<ThemeName, string> = {
   dark: "src/styles/themes/dark.css",
 };
 
-const TOKEN_FILE = "src/styles/tokens/colors.css";
+const TOKEN_FILES = [
+  "src/styles/tokens/colors.css",
+  "src/styles/tokens/finish.css",
+];
 
 const BACKGROUNDS = [
   "background",
@@ -29,6 +33,8 @@ const STATUSES = ["success", "warning", "danger", "info"];
 
 const TEXT = 4.5;
 const NON_TEXT = 3;
+
+const HERO_BACKGROUNDS = ["gallery-0", "gallery-100"];
 
 const RULES: ContrastRule[] = [
   {
@@ -91,6 +97,28 @@ const RULES: ContrastRule[] = [
     background: ["action-primary"],
     minimum: NON_TEXT,
   },
+  {
+    foreground: ["on-accent"],
+    background: ["accent-text"],
+    minimum: TEXT,
+  },
+  {
+    foreground: ["finish-primary-fg"],
+    background: ["finish-primary-from", "finish-primary-to"],
+    minimum: TEXT,
+  },
+  {
+    foreground: ["gallery-900", "gallery-600"],
+    background: HERO_BACKGROUNDS,
+    minimum: TEXT,
+    theme: "light",
+  },
+  {
+    foreground: ["brand-700"],
+    background: [...HERO_BACKGROUNDS, "ivory-50", "ivory-100", "ivory-0"],
+    minimum: TEXT,
+    theme: "light",
+  },
 ];
 
 function readDeclarations(path: string): Variables {
@@ -107,13 +135,16 @@ function readDeclarations(path: string): Variables {
 }
 
 function readPalette(): Variables {
-  const { primary, secondary, neutral } = site.appearance.colors;
+  const { primary, secondary, neutral, ivory, gallery } =
+    site.appearance.colors;
   const variables: Variables = {};
 
   const scales: [string, Record<string, string>][] = [
     ["brand", { ...primary }],
     ["secondary", { ...secondary }],
     ["neutral", { ...neutral }],
+    ["ivory", { ...ivory }],
+    ["gallery", { ...gallery }],
   ];
 
   for (const [prefix, scale] of scales) {
@@ -138,11 +169,89 @@ function resolve(name: string, variables: Variables, depth = 0): string {
     return resolve(reference[1], variables, depth + 1);
   }
 
+  const mix = value.match(/^color-mix\(in srgb,\s*(.+)\)$/);
+
+  if (mix?.[1]) {
+    return resolveMix(mix[1], variables, depth);
+  }
+
   if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) {
     throw new Error(`--${name} resolves to an unsupported value: ${value}`);
   }
 
   return value;
+}
+
+function splitArguments(text: string): string[] {
+  const parts: string[] = [];
+  let level = 0;
+  let current = "";
+
+  for (const character of text) {
+    if (character === "(") level++;
+    if (character === ")") level--;
+
+    if (character === "," && level === 0) {
+      parts.push(current.trim());
+      current = "";
+    } else {
+      current += character;
+    }
+  }
+
+  parts.push(current.trim());
+
+  return parts;
+}
+
+function toChannels(hex: string): number[] {
+  const digits =
+    hex.length === 4
+      ? [...hex.slice(1)].map((digit) => digit + digit).join("")
+      : hex.slice(1);
+
+  return [0, 2, 4].map((index) => parseInt(digits.slice(index, index + 2), 16));
+}
+
+function resolveMix(text: string, variables: Variables, depth: number): string {
+  const operands = splitArguments(text).map((operand) => {
+    const match = operand.match(/^(.*?)(?:\s+(\d+(?:\.\d+)?)%)?$/);
+    const color = match?.[1]?.trim() ?? operand;
+    const percent = match?.[2] === undefined ? undefined : Number(match[2]);
+    const reference = color.match(/^var\(--([\w-]+)\)$/);
+
+    if (color === "transparent") {
+      throw new Error("color-mix with transparent is not a solid color");
+    }
+
+    return {
+      hex: reference?.[1] ? resolve(reference[1], variables, depth + 1) : color,
+      percent,
+    };
+  });
+
+  const [first, second] = operands;
+
+  if (!first || !second) {
+    throw new Error(`Unsupported color-mix: ${text}`);
+  }
+
+  const secondShare =
+    second.percent ?? (first.percent === undefined ? 50 : 100 - first.percent);
+  const weight = secondShare / 100;
+  const a = toChannels(first.hex);
+  const b = toChannels(second.hex);
+
+  return (
+    "#" +
+    a
+      .map((channel, index) =>
+        Math.round(channel * (1 - weight) + (b[index] ?? 0) * weight)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 
 function luminance(hex: string): number {
@@ -169,7 +278,10 @@ function contrast(foreground: string, background: string): number {
 }
 
 const palette = readPalette();
-const tokens = readDeclarations(TOKEN_FILE);
+const tokens = TOKEN_FILES.reduce<Variables>(
+  (all, file) => ({ ...all, ...readDeclarations(file) }),
+  {},
+);
 let checks = 0;
 const failures: string[] = [];
 
@@ -177,6 +289,10 @@ for (const [theme, file] of Object.entries(THEME_FILES)) {
   const variables = { ...palette, ...tokens, ...readDeclarations(file) };
 
   for (const rule of RULES) {
+    if (rule.theme && rule.theme !== theme) {
+      continue;
+    }
+
     for (const foreground of rule.foreground) {
       for (const background of rule.background) {
         checks++;

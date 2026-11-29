@@ -2,6 +2,7 @@ import type { SiteAppearance } from "@/types/site";
 import type {
   FontFace,
   ColorScale,
+  NeutralScale,
   EyebrowStyle,
   HeadingTracking,
   CardSurface,
@@ -50,7 +51,7 @@ export function getAppearanceStyles(appearance: SiteAppearance): string {
 
   const variables: Record<string, string> = {};
 
-  const addScale = (prefix: string, scale: ColorScale) => {
+  const addScale = (prefix: string, scale: ColorScale | NeutralScale) => {
     for (const [key, value] of Object.entries(scale)) {
       variables[`--color-${prefix}-${key}`] = value;
     }
@@ -59,6 +60,14 @@ export function getAppearanceStyles(appearance: SiteAppearance): string {
   addScale("brand", colors.primary);
   addScale("secondary", colors.secondary);
   addScale("neutral", colors.neutral);
+
+  if (colors.ivory) {
+    addScale("ivory", colors.ivory);
+  }
+
+  if (colors.gallery) {
+    addScale("gallery", colors.gallery);
+  }
 
   variables["--font-body"] = typography.body;
 

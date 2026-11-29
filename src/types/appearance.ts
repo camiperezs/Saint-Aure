@@ -24,6 +24,8 @@ export interface BrandPalette {
   primary: ColorScale;
   secondary: ColorScale;
   neutral: NeutralScale;
+  ivory?: NeutralScale;
+  gallery?: NeutralScale;
 }
 
 export type FontWeight = 400 | 500 | 600 | 700;
@@ -52,11 +54,11 @@ export interface TypographyConfig {
   fonts: FontFace[];
 }
 
-export type SurfaceRadius = "none" | "sm" | "md" | "lg" | "xl" | "2xl";
+export type SurfaceRadius = "none" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
-export type ButtonRadius = "none" | "sm" | "md" | "lg" | "pill";
+export type ButtonRadius = "none" | "xs" | "sm" | "md" | "lg" | "pill";
 
-export type BadgeRadius = "none" | "sm" | "md" | "pill";
+export type BadgeRadius = "none" | "xs" | "sm" | "md" | "pill";
 
 export interface ShapeConfig {
   cards?: SurfaceRadius;
