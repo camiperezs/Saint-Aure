@@ -23,7 +23,7 @@
   }
 
   .services__list {
-    --services-text: 21rem;
+    --services-text: 24rem;
     --services-room: calc(
       min(100vw, var(--container-wide)) - 2 * var(--layout-gutter)
     );

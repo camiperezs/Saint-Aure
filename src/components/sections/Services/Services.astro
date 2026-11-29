@@ -86,12 +86,12 @@ const titleId = `${id}-title`;
                   </div>
                 </dl>
                 <p class="services__includes">
-                  <b>{labels.includes}</b> · {service.includes}
+                  <b>{labels.includes}</b> {service.includes}
                 </p>
                 <ActionButton
                   variant="primary"
                   action={{
-                    label: "Consultar por WhatsApp",
+                    label: service.actionLabel ?? "Consultar por WhatsApp",
                     whatsapp: {
                       message: `Hola, quiero consultar por ${service.title}.`,
                     },

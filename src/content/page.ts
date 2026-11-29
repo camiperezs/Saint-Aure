@@ -20,7 +20,7 @@ const services: Service[] = [
     id: "bridal-glam",
     title: "Bridal Glam",
     description:
-      "Prueba previa, peinado el día del casamiento y acompañamiento para que el look dure toda la noche.",
+      "Peinado de novia pensado para acompañarte en uno de los días más importantes de tu vida. Elegancia, duración y un look que se sienta tan especial como vos.",
     image: {
       src: bridalGlam,
       alt: "Novia con peinado recogido y detalles de flores",
@@ -28,7 +28,9 @@ const services: Service[] = [
     category: "Novias",
     duration: "2–3 hs",
     modality: "Presencial o a domicilio",
-    includes: "Prueba previa",
+    includes:
+      "prueba previa, asesoramiento personalizado y peinado el día del evento.",
+    actionLabel: "I do! Darling",
   },
   {
     id: "balayage-art",
@@ -41,7 +43,7 @@ const services: Service[] = [
     },
     category: "Iluminación",
     modality: "Presencial",
-    includes: "Diagnóstico previo",
+    includes: "diagnóstico previo",
   },
   {
     id: "events-glam",
@@ -55,7 +57,7 @@ const services: Service[] = [
     category: "Gala",
     duration: "60–90 min",
     modality: "Presencial o a domicilio",
-    includes: "Recogidos y ondas",
+    includes: "recogidos y ondas",
   },
   {
     id: "color-glow",
@@ -68,7 +70,7 @@ const services: Service[] = [
     },
     category: "Tono & brillo",
     modality: "Presencial",
-    includes: "Diagnóstico de tono",
+    includes: "diagnóstico de tono",
   },
   {
     id: "sleek-hair",
@@ -82,7 +84,7 @@ const services: Service[] = [
     category: "Textura",
     duration: "2–4 hs según largo",
     modality: "Presencial",
-    includes: "Control de frizz",
+    includes: "control de frizz",
   },
 ];
 
