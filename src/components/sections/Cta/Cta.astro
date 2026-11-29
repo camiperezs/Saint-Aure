@@ -1,0 +1,47 @@
+---
+import type { CTA } from "@/types/cta";
+import type { Image } from "@/types/image";
+import Container from "@/components/ui/Container/Container.astro";
+import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
+import { getWhatsAppUrl } from "@/utils/whatsapp";
+import CtaChat from "./CtaChat.astro";
+import CtaPrompts from "./CtaPrompts.astro";
+import "./Cta.css";
+
+type Props = CTA & { id?: string; logo?: Image };
+
+const {
+  id = "cta",
+  eyebrow,
+  title,
+  description,
+  prompts,
+  promptsLabel,
+  chat,
+  logo,
+} = Astro.props;
+
+const titleId = `${id}-title`;
+const items = prompts.map((prompt) => ({
+  ...prompt,
+  href: getWhatsAppUrl(prompt.message),
+}));
+const [first] = items;
+---
+
+<section id={id} aria-labelledby={titleId} class="section cta">
+  <Container size="standard" class="cta__grid">
+    <div class="cta__copy">
+      <SectionTitle
+        id={titleId}
+        eyebrow={eyebrow}
+        title={title.map((segment) => segment.text).join("")}
+        titleAccent={title.find((segment) => segment.accent)?.text}
+        description={description}
+        accent
+      />
+      <CtaPrompts label={promptsLabel} prompts={items} />
+    </div>
+    {first && <CtaChat {...chat} logo={logo} message={first.message} />}
+  </Container>
+</section>

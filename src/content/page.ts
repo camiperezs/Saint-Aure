@@ -252,33 +252,46 @@ export const page = {
     },
     {
       type: "cta",
-      variant: "badge",
-      title: "¿Tenés algo en mente para tu cabello?",
+      eyebrow: "Escribime sin vueltas",
+      title: [
+        { text: "¿Tenés algo en mente para tu " },
+        { text: "cabello", accent: true },
+        { text: "?" },
+      ],
       description:
-        "Contame qué estás buscando y te asesoro sin compromiso para planificar tu próxima cita o evento especial.",
-      image: {
-        src: "/placeholders/portrait.svg",
-        alt: "Saint Aure",
-        width: 120,
-        height: 120,
-      },
-      details: [
+        "Contame qué estás buscando y te asesoro sin compromiso para planificar tu próxima cita o evento especial. Elegí por dónde empezar:",
+      promptsLabel: "Preguntas frecuentes",
+      prompts: [
         {
-          icon: "shield",
-          title: "Atención Presencial",
-          description: "En mi espacio de Rosario, con cita previa.",
+          label: "¿Me queda un balayage?",
+          message:
+            "Hola Aure! Quiero saber si un balayage va con mi tono de cabello.",
         },
         {
-          icon: "map-pin",
-          title: "Servicio a Domicilio",
-          description:
-            "Me traslado a Rosario, Roldán y Baigorria para que estés cómoda en tu hogar.",
+          label: "Peinado para mi casamiento",
+          message:
+            "Hola Aure! Me caso pronto y quiero consultar por el peinado de novia y la prueba.",
+        },
+        {
+          label: "¿Venís a Roldán o Baigorria?",
+          message: "Hola Aure! Estoy en Roldán, ¿podés venir a domicilio?",
+        },
+        {
+          label: "Quiero pasar a rubio",
+          message:
+            "Hola Aure! Quiero pasar a total blond, ¿cuántas sesiones necesitaría?",
+        },
+        {
+          label: "Alisado y cuidados",
+          message:
+            "Hola Aure! Quería consultar por un alisado y los cuidados después.",
         },
       ],
-      primaryAction: {
-        label: "Consultar por WhatsApp",
-        iconPosition: "start",
-        whatsapp: { message: whatsappMessage },
+      chat: {
+        name: "Saint Aure",
+        caption: "Peinados y color · Rosario",
+        greeting: "¡Hola! Contame qué tenés en mente y lo vemos juntas ✨",
+        sendLabel: "Enviar este mensaje",
       },
     },
   ],

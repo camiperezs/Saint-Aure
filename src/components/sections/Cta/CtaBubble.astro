@@ -1,0 +1,17 @@
+---
+import "./CtaBubble.css";
+
+interface Props {
+  direction: "in" | "out";
+  live?: boolean;
+}
+
+const { direction, live = false } = Astro.props;
+---
+
+<p
+  class:list={["cta-bubble", `cta-bubble--${direction}`]}
+  aria-live={live ? "polite" : undefined}
+>
+  <slot />
+</p>

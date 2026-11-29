@@ -1,0 +1,38 @@
+---
+import type { Image } from "@/types/image";
+import BrandLogo from "@/components/layout/BrandLogo/BrandLogo.astro";
+import ActionButton from "@/components/ui/ActionButton/ActionButton.astro";
+import CtaBubble from "./CtaBubble.astro";
+import "./CtaChat.css";
+
+interface Props {
+  logo?: Image;
+  name: string;
+  caption: string;
+  greeting: string;
+  sendLabel: string;
+  message: string;
+}
+
+const { logo, name, caption, greeting, sendLabel, message } = Astro.props;
+---
+
+<div class="cta-chat">
+  <div class="cta-chat__top">
+    {logo && <BrandLogo logo={{ ...logo, alt: "" }} class="cta-chat__avatar" />}
+    <div>
+      <p class="cta-chat__name">{name}</p>
+      <p class="cta-chat__caption">{caption}</p>
+    </div>
+  </div>
+  <div class="cta-chat__thread">
+    <CtaBubble direction="in">{greeting}</CtaBubble>
+    <CtaBubble direction="out" live>
+      {message}
+    </CtaBubble>
+  </div>
+  <ActionButton
+    class="cta-chat__send"
+    action={{ label: sendLabel, whatsapp: { message } }}
+  />
+</div>

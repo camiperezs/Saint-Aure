@@ -1,0 +1,31 @@
+@layer components {
+  .cta-bubble {
+    max-inline-size: 85%;
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    border-radius: var(--radius-xl);
+    text-wrap: pretty;
+  }
+
+  .cta-bubble--in {
+    justify-self: start;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-raised);
+    border-end-start-radius: var(--radius-sm);
+  }
+
+  .cta-bubble--out {
+    justify-self: end;
+    color: var(--color-text-on-primary);
+    background-color: var(--color-action-primary);
+    border-end-end-radius: var(--radius-sm);
+  }
+
+  @media (forced-colors: active) {
+    .cta-bubble {
+      border: 1px solid CanvasText;
+    }
+  }
+}

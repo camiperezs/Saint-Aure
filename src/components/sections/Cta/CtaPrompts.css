@@ -1,0 +1,52 @@
+@layer components {
+  .cta-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .cta-prompts__item {
+    padding: var(--space-2) var(--space-4);
+    font: inherit;
+    font-size: var(--text-small);
+    line-height: var(--text-ui-line-height);
+    text-align: start;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-pill);
+    transition:
+      color var(--duration-fast, 150ms),
+      border-color var(--duration-fast, 150ms),
+      background-color var(--duration-fast, 150ms);
+  }
+
+  .cta-prompts__item[aria-pressed="true"] {
+    color: var(--color-accent-text);
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent-text) 10%,
+      transparent
+    );
+    border-color: var(--color-accent-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cta-prompts__item:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-accent-text);
+    }
+
+    .cta-prompts__item[aria-pressed="true"]:hover {
+      color: var(--color-accent-text);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cta-prompts__item[aria-pressed="true"] {
+      border-width: 2px;
+      border-color: Highlight;
+    }
+  }
+}

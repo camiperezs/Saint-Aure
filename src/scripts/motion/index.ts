@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MOTION_OK } from "./config";
 import { initAbout } from "./about";
-import { initCta, initMagnetic } from "./cta";
+import { initMagnetic } from "./cta";
 import { initHeader } from "./header";
 import { initStats } from "./stats";
 import {
@@ -46,7 +46,6 @@ mm.add(MOTION_OK, () => {
     countNumbers();
     initAbout();
     initStats();
-    initCta();
     ScrollTrigger.refresh();
   });
 

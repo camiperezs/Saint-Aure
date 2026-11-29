@@ -1,10 +1,11 @@
 ---
 import type { Section } from "@/types/section";
 import type { SiteLabels } from "@/types/site";
+import { site } from "@/config/site";
 import About from "./About/About.astro";
 import Benefits from "./Benefits/Benefits.astro";
-import CallToAction from "./CallToAction/CallToAction.astro";
 import Contact from "./Contact/Contact.astro";
+import Cta from "./Cta/Cta.astro";
 import FAQ from "./FAQ/FAQ.astro";
 import Gallery from "./Gallery/Gallery.astro";
 import Location from "./Location/Location.astro";
@@ -87,7 +88,7 @@ const sectionId = (type: string) => {
     case "video":
       return <Video {...section} id={id} labels={labels.video} />;
     case "cta":
-      return <CallToAction {...section} id={id} />;
+      return <Cta {...section} id={id} logo={site.logo} />;
     default:
       return null;
   }

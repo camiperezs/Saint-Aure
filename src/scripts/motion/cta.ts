@@ -2,50 +2,7 @@ import { gsap } from "gsap";
 import { duration, ease } from "./config";
 
 /**
- * CTA `badge`: el panel se descubre con `clip-path` y el logo entra con un
- * asentamiento de escala. El CSS deja ambos en su estado inicial bajo
- * `has-motion`; el failsafe de motion-init.js los muestra. Solo `clip-path`,
- * `scale` y `opacity` del logo (no es LCP).
- */
-export function initCta(): void {
-  document
-    .querySelectorAll<HTMLElement>(".cta--badge .cta__panel")
-    .forEach((panel) => {
-      const badge = panel.querySelector<HTMLElement>(".cta__badge");
-      const timeline = gsap.timeline({
-        scrollTrigger: { trigger: panel, start: "top 85%", once: true },
-      });
-
-      // Valores finales explícitos y sin `clearProps`: al limpiar, el CSS de
-      // `has-motion` (estado inicial oculto) volvería a aplicarse.
-      timeline.fromTo(
-        panel,
-        { clipPath: "inset(0 0 100% 0)" },
-        {
-          clipPath: "inset(0 0 0% 0)",
-          duration: duration.feature,
-          ease: ease.enter,
-        },
-      );
-
-      if (badge) {
-        timeline.fromTo(
-          badge,
-          { opacity: 0, scale: 0.6 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: duration.reveal,
-            ease: ease.enter,
-          },
-          0.45,
-        );
-      }
-    });
-}
-
-/**
- * Efecto magnético en los botones primarios del CTA. Solo con puntero
+ * Efecto magnético en el botón de enviar del CTA. Solo con puntero
  * fino (se registra dentro de `matchMedia`). El botón se acerca un poco al
  * cursor cuando está cerca, vía `--mx` / `--my` (el CSS aplica `translate`),
  * así no pisa el `scale` de `:active`. Devuelve la limpieza.
@@ -56,7 +13,7 @@ export function initMagnetic(): () => void {
   const max = 10;
 
   const items = Array.from(
-    document.querySelectorAll<HTMLElement>(".cta .button--primary"),
+    document.querySelectorAll<HTMLElement>(".cta-chat__send"),
   ).map((element) => {
     element.dataset.magnetic = "";
     return {

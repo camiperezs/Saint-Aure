@@ -13,7 +13,6 @@ const REVEALED = [
   ".stats__value",
   ".stats__label",
   ".about__image",
-  ".cta__panel",
   ".background-media",
   ".hero__copy > *",
   ".hero__photo",

@@ -75,7 +75,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/cta-chat.m
   - Comprobar con `grep -rn "CallToAction\|cta--\|cta__panel\|cta__badge\|cta__detail\|CTADetail\|initCta" src tests` que no queda nada.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run check:contrast`, `npm run build` y `npx playwright test viewport-fit motion conversions`. Capturas de la página real a 1366×768, 1440×900, 1920×1080 y 390 px, en claro y oscuro, mirarlas al lado del boceto y medir el alto (regla 2). Leer el `font-size` calculado del titular y compararlo con el de About.
 - **Modelo sugerido**: Opus (diseño fiel a un boceto, contrato nuevo, limpieza amplia).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: el título usa `SectionTitle` con `accent` (mismo eyebrow con filete que Gallery) y, como en Gallery, sin el filete bajo el titular, que el boceto no tiene. `Cta.astro` convierte `title` (segmentos) a `title` + `titleAccent`. El botón de enviar es una acción `whatsapp` (`ActionButton`), así toma el ícono por defecto; `CtaChat` recibe el mensaje, no el `href`. `logo` es opcional en `Cta` porque `site.logo` lo es en la plantilla. `min-block-size: 100svh` solo desde `52rem`; en el test va con `underHeader`, como Services y Gallery. Medido: 768/900/1080 px de alto exactos, titular 42,24/49,5/56 px, igual que About.
 
 ### Etapa 2: Atajos interactivos, tests y documentación
 
