@@ -1,8 +1,8 @@
 @layer components {
   .cta-chat {
-    justify-self: center;
+    justify-self: end;
     position: relative;
-    inline-size: min(100%, 24rem);
+    inline-size: min(100%, 29rem);
     padding: var(--space-5) var(--space-6);
     background-color: var(--color-background-alt);
     border: 1px solid var(--color-border-default);
@@ -64,7 +64,7 @@
     display: grid;
     align-content: safe end;
     gap: var(--space-3);
-    block-size: 12.5rem;
+    block-size: 13rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     margin-block: var(--space-4);
