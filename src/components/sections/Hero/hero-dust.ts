@@ -40,6 +40,7 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
   let dpr = 1;
   let color = "transparent";
   let strength = 1;
+  let radius = 1;
   let frame = 0;
   let visible = true;
   let last = 0;
@@ -48,6 +49,7 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
     const styles = getComputedStyle(canvas);
     color = styles.getPropertyValue("--hero-dust").trim() || color;
     strength = Number.parseFloat(styles.getPropertyValue("--hero-dust-k")) || 1;
+    radius = Number.parseFloat(styles.getPropertyValue("--hero-dust-r")) || 1;
   };
 
   const fitCount = () => {
@@ -86,7 +88,13 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
 
       ctx.globalAlpha = alpha * strength;
       ctx.beginPath();
-      ctx.arc(mote.x * width, mote.y * height, mote.r * dpr, 0, Math.PI * 2);
+      ctx.arc(
+        mote.x * width,
+        mote.y * height,
+        mote.r * radius * dpr,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
     }
 

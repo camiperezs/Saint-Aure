@@ -92,7 +92,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/visual-sys
 - **Archivos**: Gallery (zoom 1,04, caption, tarjeta de Instagram a escala del ícono), Cta (preguntas satinadas, chat), `hero-dust.ts` (lee `--hero-dust-r`), `hero-tokens.css`.
 - **Verificación**: lo común, más ver las motas en claro y en oscuro a 1440 y 390 px, y con movimiento reducido. `npm run build` y `npm run test:e2e -- tests/e2e/hero.spec.ts tests/e2e/layout.spec.ts tests/e2e/viewport-fit.spec.ts tests/e2e/interactions.spec.ts`.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: la tarjeta de Instagram queda centrada con ícono grande (`clamp(3rem, 6svh, 4.5rem)`), el usuario debajo y la etiqueta de `action` visible más abajo, sin flecha; el zoom de 1,04 y el caption de 2 px ya estaban de la etapa 3 y se pasó la duración a `--duration-cinematic`. Las preguntas de Cta usan los tokens de `finish.css` (reposo liviano, hover con 1 px y reflejo, seleccionada = primaria satinada). `hero-dust.ts` lee `--hero-dust-r`. Se miraron capturas de Gallery y Cta a 1440 px en claro y oscuro; no se vieron las motas a 390 px ni con movimiento reducido.
 
 ### Etapa 7: Tipografía, íconos, movimiento y cierre
 
