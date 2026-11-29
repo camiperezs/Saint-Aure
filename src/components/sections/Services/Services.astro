@@ -12,7 +12,15 @@ type Props = Services & {
   labels: ServiceLabels;
 };
 
-const { id = "services", eyebrow, title, note, services, labels } = Astro.props;
+const {
+  id = "services",
+  eyebrow,
+  title,
+  titleAccent,
+  note,
+  services,
+  labels,
+} = Astro.props;
 
 const titleId = `${id}-title`;
 ---
@@ -20,7 +28,13 @@ const titleId = `${id}-title`;
 <section id={id} aria-labelledby={titleId} class="section services">
   <Container size="wide" class="services__inner">
     <div class="services__head">
-      <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
+      <SectionTitle
+        id={titleId}
+        eyebrow={eyebrow}
+        title={title}
+        titleAccent={titleAccent}
+        accent
+      />
       {note && <p class="services__note">{note}</p>}
     </div>
     <div class="services__body" data-services>

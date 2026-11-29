@@ -53,6 +53,7 @@ export interface ServiceLabels {
 export interface Services {
   type: "services";
   title: string;
+  titleAccent?: string;
   eyebrow?: string;
   note?: string;
   services: Service[];

@@ -154,9 +154,10 @@ export const page = {
     },
     {
       type: "services",
-      eyebrow: "Colección de servicios",
-      title: "Servicios",
-      note: "Presupuesto a medida",
+      eyebrow: "The Iconic Five",
+      title: "Los más deseados",
+      titleAccent: "deseados",
+      note: "Cinco especialidades. Una firma inconfundible.",
       services,
     },
     {
