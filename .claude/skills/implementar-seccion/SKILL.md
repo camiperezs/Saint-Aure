@@ -54,7 +54,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
 ### 7. Imágenes
 
-- Los originales de la clienta quedan en `public/works/`; la imagen que usa la página va en `src/assets/images/` con un nombre que diga qué es y dónde se usa (`about-portrait.png`, `hero-photo.webp`), nunca el nombre original (`WhatsApp Image…`, `foto-prueba…`).
+- Los originales de la clienta quedan en `design/originals/` (no se publican); la imagen que usa la página va en `src/assets/images/<seccion>/` con un nombre que diga qué es (`about/about-portrait.png`, `hero/hero-photo.webp`), nunca el nombre original (`WhatsApp Image…`, `foto-prueba…`).
 - Al reemplazar una foto de prueba por la definitiva se mantiene la ruta y el nombre.
 - Las fotos de prueba de baja resolución se recortan con `object-fit: cover` y se avisa que se verán blandas. No se disimula con efectos.
 

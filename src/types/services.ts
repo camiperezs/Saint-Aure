@@ -30,7 +30,7 @@ export interface Service {
   id: string;
   title: string;
   description: string;
-  image: Extract<Image, { width: number }>;
+  image: Image;
   category: string;
   duration?: string;
   modality: string;

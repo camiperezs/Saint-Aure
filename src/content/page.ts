@@ -1,7 +1,17 @@
 import type { Page } from "@/types/page";
 import type { Service } from "@/types/services";
-import heroPhoto from "@/assets/images/hero-photo.webp";
-import aboutPortrait from "@/assets/images/about-portrait.png";
+import heroPhoto from "@/assets/images/hero/hero-photo.webp";
+import aboutPortrait from "@/assets/images/about/about-portrait.png";
+import bridalGlam from "@/assets/images/services/bridal-glam.webp";
+import balayageArt from "@/assets/images/services/balayage-art.webp";
+import eventsGlam from "@/assets/images/services/events-glam.webp";
+import colorGlow from "@/assets/images/services/color-glow.webp";
+import sleekHair from "@/assets/images/services/sleek-hair.webp";
+import balayageRubioOndas from "@/assets/images/gallery/balayage-rubio-ondas.webp";
+import recogidoOndasSueltas from "@/assets/images/gallery/recogido-ondas-sueltas.webp";
+import ojoDeTigre from "@/assets/images/gallery/ojo-de-tigre.webp";
+import corteCapasOndasLargas from "@/assets/images/gallery/corte-capas-ondas-largas.webp";
+import balayageDorado from "@/assets/images/gallery/balayage-dorado.webp";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
 
@@ -12,10 +22,8 @@ const services: Service[] = [
     description:
       "Prueba previa, peinado el día del casamiento y acompañamiento para que el look dure toda la noche.",
     image: {
-      src: "/works/catalog/novia.webp",
+      src: bridalGlam,
       alt: "Novia con peinado recogido y detalles de flores",
-      width: 800,
-      height: 1000,
     },
     category: "Novias",
     duration: "2–3 hs",
@@ -28,10 +36,8 @@ const services: Service[] = [
     description:
       "Iluminación a mano alzada que se funde con tu color natural y crece sin marcas.",
     image: {
-      src: "/works/catalog/balayage.webp",
+      src: balayageArt,
       alt: "Melena con balayage rubio miel",
-      width: 800,
-      height: 1000,
     },
     category: "Iluminación",
     modality: "Presencial",
@@ -43,10 +49,8 @@ const services: Service[] = [
     description:
       "Recogidos, semirrecogidos y ondas para fiestas, egresos y celebraciones.",
     image: {
-      src: "/works/catalog/eventos.webp",
+      src: eventsGlam,
       alt: "Peinado semirrecogido de fiesta",
-      width: 800,
-      height: 1000,
     },
     category: "Gala",
     duration: "60–90 min",
@@ -59,10 +63,8 @@ const services: Service[] = [
     description:
       "Diagnóstico del tono ideal para tu piel y coloración pareja de raíz a puntas.",
     image: {
-      src: "/works/catalog/colorimetria.webp",
+      src: colorGlow,
       alt: "Coloración castaño profundo y brillante",
-      width: 800,
-      height: 1000,
     },
     category: "Tono & brillo",
     modality: "Presencial",
@@ -74,10 +76,8 @@ const services: Service[] = [
     description:
       "Tratamientos de alisado que reducen el frizz y dejan el cabello dócil por meses.",
     image: {
-      src: "/works/catalog/alisados.webp",
+      src: sleekHair,
       alt: "Cabello largo, lacio y con brillo",
-      width: 800,
-      height: 1000,
     },
     category: "Textura",
     duration: "2–4 hs según largo",
@@ -193,9 +193,7 @@ export const page = {
       images: [
         {
           image: {
-            src: "/works/balayge/balayage.webp",
-            width: 1284,
-            height: 1586,
+            src: balayageRubioOndas,
             alt: "Balayage rubio con ondas, visto desde atrás",
           },
           category: "Balayage Art",
@@ -203,9 +201,7 @@ export const page = {
         },
         {
           image: {
-            src: "/works/peinado.webp",
-            width: 1279,
-            height: 1600,
+            src: recogidoOndasSueltas,
             alt: "Recogido con ondas sueltas visto desde atrás",
           },
           category: "Events Glam",
@@ -213,9 +209,7 @@ export const page = {
         },
         {
           image: {
-            src: "/works/ojo-de-tigre/ojo-de-tigre.webp",
-            width: 1086,
-            height: 1448,
+            src: ojoDeTigre,
             alt: "Ojo de tigre con reflejos cálidos, visto desde atrás",
           },
           category: "Color & Glow",
@@ -223,9 +217,7 @@ export const page = {
         },
         {
           image: {
-            src: "/works/corte/corte-02.webp",
-            width: 1284,
-            height: 1590,
+            src: corteCapasOndasLargas,
             alt: "Corte en capas y ondas largas, visto desde atrás",
           },
           category: "Corte",
@@ -233,9 +225,7 @@ export const page = {
         },
         {
           image: {
-            src: "/works/balayge/balayage-02.webp",
-            width: 1284,
-            height: 1585,
+            src: balayageDorado,
             alt: "Balayage dorado con ondas, visto desde atrás",
           },
           category: "Balayage Art",

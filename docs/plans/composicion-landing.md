@@ -78,7 +78,10 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: `public/works/*` (mover), `src/assets/images/*`, `design/originals/`, `src/content/page.ts`, y los tipos y componentes que hoy aceptan `src` como texto si hace falta que acepten `ImageMetadata` (Gallery y las tarjetas de Services). Documentación que nombra `public/works/`.
 - **Verificación**: lo de siempre, `npm run build`, `npx playwright test` completo. Revisar que las imágenes de Gallery, Services y About se vean igual que antes. `grep -r "public/works\|/works/"` sin resultados fuera de `design/`.
 - **Modelo sugerido**: Sonnet (mover, renombrar y ajustar imports), salvo que los tipos pidan rediseño.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así, para las etapas siguientes:
+  - Imágenes en `src/assets/images/{hero,about,services,gallery}/` con nombres descriptivos, importadas desde `page.ts` (también las de Services y Gallery, que ya no llevan `width`/`height` a mano). `Service.image` pasó a aceptar `Image` completo.
+  - `public/works/` ya no existe: los originales sin usar quedaron en `design/originals/works/`.
+  - README y regla 7 de `implementar-seccion` actualizados. Build y `playwright test` completo pasan (137 ok, 37 omitidos por proyecto).
 
 ### Etapa 5: Sin comentarios, sin colores sueltos, sin estilos en línea
 
