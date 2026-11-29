@@ -56,15 +56,27 @@ export function initServices(root: HTMLElement): void {
     photo.addEventListener("click", () => open(index));
   });
 
+  let pending = -1;
+
   items.forEach((item, index) => {
-    item.addEventListener("mouseenter", () => {
-      if (window.innerWidth <= HOVER_MIN_WIDTH) {
+    item.addEventListener("mousemove", (event) => {
+      if (window.innerWidth <= HOVER_MIN_WIDTH || pending === index) {
+        return;
+      }
+      if (event.movementX === 0 && event.movementY === 0) {
         return;
       }
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => open(index), intentDelay());
+      pending = index;
+      timer = window.setTimeout(() => {
+        pending = -1;
+        open(index);
+      }, intentDelay());
     });
-    item.addEventListener("mouseleave", () => window.clearTimeout(timer));
+    item.addEventListener("mouseleave", () => {
+      window.clearTimeout(timer);
+      pending = -1;
+    });
   });
 
   segments.forEach((segment, index) => {
