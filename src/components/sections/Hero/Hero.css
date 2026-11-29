@@ -97,8 +97,17 @@
   }
 
   .hero__title {
-    margin: 1.25rem 0 2.5rem;
+    margin: 1.25rem 0 1.5rem;
     font-size: max(2.5rem, calc(80 * var(--u)));
+  }
+
+  .hero__lead {
+    max-inline-size: 34ch;
+    margin: 0 0 2.1rem;
+    font-size: max(1rem, calc(19 * var(--u)));
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    text-wrap: pretty;
   }
 
   .hero__actions {
@@ -175,6 +184,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .hero__eyebrow,
+    .hero__lead,
     .hero__actions,
     .hero__pause {
       animation: hero-up 1s var(--ease-out-expo) both;
@@ -182,6 +192,10 @@
 
     .hero__eyebrow {
       animation-delay: 0.05s;
+    }
+
+    .hero__lead {
+      animation-delay: 0.85s;
     }
 
     .hero__actions {

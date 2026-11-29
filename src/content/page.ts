@@ -90,11 +90,14 @@ export const page = {
   hero: {
     eyebrow: "Saint Aure",
     titleLines: [
-      [{ text: "Vos ya sos" }],
-      [{ text: "icónica,", accent: true }, { text: " yo me" }],
-      [{ text: "encargo de" }],
-      [{ text: "que se note" }],
+      [{ text: "Vos ya sos " }, { text: "icónica,", accent: true }],
+      [
+        { text: "yo me encargo de que se " },
+        { text: "note", accent: true },
+        { text: "." },
+      ],
     ],
+    description: "Good hair. Big energy. Main character vibes.",
     image: {
       src: heroPhoto,
       alt: "Mujer de espaldas con cabello largo ondulado y reflejos caramelo",
@@ -142,10 +145,10 @@ export const page = {
         },
       ],
       quote:
-        "Cada trabajo es único. Lo que más valoro es escuchar qué querés y acompañarte hasta el resultado que buscás.",
-      quoteAccent: "escuchar qué querés",
+        "No me interesa que encajes en un Estándar de Belleza. Me interesa que seas tu propio Estándar.",
+      quoteAccent: "tu propio Estándar",
       quoteAuthor: "Tomás Mooney",
-      quoteRole: "Peluquero · Rosario, Roldán y Baigorria",
+      quoteRole: "Hair Artist & Creative Director. Saint Aure",
     },
     {
       type: "services",
