@@ -126,7 +126,12 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
             <Icon name="close" />
           </button>
           <div class="lightbox__stage" data-lightbox-stage>
-            <div class="lightbox__frame">
+            <div class="lightbox__frame" data-lightbox-frame>
+              <img
+                class="lightbox__image is-active"
+                alt=""
+                data-lightbox-image
+              />
               <img class="lightbox__image" alt="" data-lightbox-image />
               <span
                 class="lightbox__lens"

@@ -30,7 +30,7 @@ test("lightbox opens, navigates, closes and restores focus", async ({
   const altOf = (index: number) =>
     triggers.nth(index).locator("img").getAttribute("alt");
   const dialog = page.locator("[data-lightbox]");
-  const image = page.locator("[data-lightbox-image]");
+  const image = page.locator("[data-lightbox-image].is-active");
 
   await triggers.first().click();
   await expect(dialog).toBeVisible();

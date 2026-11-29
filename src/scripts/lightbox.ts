@@ -12,7 +12,10 @@ export function initLightbox(root: HTMLElement): void {
 
   const part = <T extends HTMLElement>(name: string) =>
     dialog.querySelector<T>(`[data-lightbox-${name}]`);
-  const image = part<HTMLImageElement>("image");
+  const layers = [
+    ...dialog.querySelectorAll<HTMLImageElement>("[data-lightbox-image]"),
+  ];
+  const frame = part("frame");
   const lens = part("lens");
   const backdrop = part("backdrop");
   const category = part("category");
@@ -23,7 +26,16 @@ export function initLightbox(root: HTMLElement): void {
     ...dialog.querySelectorAll<HTMLElement>("[data-lightbox-go]"),
   ];
 
-  if (!image || !lens || !backdrop || !category || !title || !count || !stage) {
+  if (
+    layers.length < 2 ||
+    !frame ||
+    !lens ||
+    !backdrop ||
+    !category ||
+    !title ||
+    !count ||
+    !stage
+  ) {
     return;
   }
 
@@ -31,49 +43,13 @@ export function initLightbox(root: HTMLElement): void {
   let opener: HTMLElement | null = null;
   let touchStart = 0;
 
-  const SWITCH_MS = 160;
+  const SWITCH_MS = 180;
   let pending = 0;
+  let front = 0;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const render = (index: number, switching: boolean) => {
-    current = (index + triggers.length) % triggers.length;
-
-    const trigger = triggers[current];
-    const thumbnail = trigger?.querySelector("img");
-
-    if (!trigger || !thumbnail) {
-      return;
-    }
-
-    image.src = trigger.href;
-    image.alt = thumbnail.alt;
-    backdrop.style.backgroundImage = `url("${trigger.href}")`;
-    lens.style.backgroundImage = `url("${trigger.href}")`;
-    category.textContent = trigger.dataset.category ?? "";
-    title.textContent = trigger.dataset.title ?? "";
-    count.textContent = String(current + 1).padStart(2, "0");
-    segments.forEach((segment, position) =>
-      segment.setAttribute("aria-current", String(position === current)),
-    );
-
-    // Espera a que la foto esté lista para que no aparezca de golpe.
-    const enter = () => {
-      stage.classList.remove("is-switching", "is-entering");
-      void stage.offsetWidth;
-      stage.classList.toggle("is-changing", switching);
-      stage.classList.add("is-entering");
-    };
-
-    image.decode().then(enter, enter);
-
-    // Deja listas las fotos vecinas para el próximo cambio.
-    [current - 1, current + 1].forEach(
-      (neighbour) =>
-        void preload(
-          triggers[(neighbour + triggers.length) % triggers.length]?.href,
-        ),
-    );
-  };
+  const photoAt = (index: number) =>
+    triggers[(index + triggers.length) % triggers.length];
 
   const preload = (href?: string) =>
     new Promise<void>((resolve) => {
@@ -90,40 +66,101 @@ export function initLightbox(root: HTMLElement): void {
       );
     });
 
-  // Primera foto: entrada escalonada. Cambios: la actual se desvanece y la
-  // nueva aparece con un fundido suave.
-  const show = (index: number) => {
-    const token = ++pending;
+  // Textos, contador, fondo y lupa de la foto `index`.
+  const fill = (index: number) => {
+    current = (index + triggers.length) % triggers.length;
 
-    if (!dialog.open || calm.matches) {
-      render(index, false);
+    const trigger = photoAt(current);
+
+    if (!trigger) {
       return;
     }
 
-    const target = triggers[(index + triggers.length) % triggers.length];
-
-    // La foto nueva se descarga antes de tocar la actual: así nunca queda el
-    // marco vacío esperando la imagen.
-    const ready = preload(target?.href);
-    const faded = new Promise((resolve) =>
-      window.setTimeout(resolve, SWITCH_MS),
+    backdrop.style.backgroundImage = `url("${trigger.href}")`;
+    lens.style.backgroundImage = `url("${trigger.href}")`;
+    category.textContent = trigger.dataset.category ?? "";
+    title.textContent = trigger.dataset.title ?? "";
+    count.textContent = String(current + 1).padStart(2, "0");
+    segments.forEach((segment, position) =>
+      segment.setAttribute("aria-current", String(position === current)),
     );
 
-    stage.classList.remove("is-entering");
-    stage.classList.add("is-switching");
-    void Promise.all([ready, faded]).then(() => {
-      if (token === pending) {
-        render(index, true);
-      }
+    // Deja listas las vecinas para el próximo cambio.
+    [current - 1, current + 1].forEach((neighbour) => {
+      void preload(photoAt(neighbour)?.href);
     });
+  };
+
+  // Carga la foto en la capa de atrás y devuelve esa capa ya decodificada.
+  const load = async (layer: HTMLImageElement, index: number) => {
+    const trigger = photoAt(index);
+
+    if (!trigger) {
+      return;
+    }
+
+    layer.src = trigger.href;
+    layer.alt = trigger.querySelector("img")?.alt ?? "";
+    await layer.decode().catch(() => undefined);
+  };
+
+  // Primera foto: entrada escalonada.
+  const open = async (index: number) => {
+    const token = ++pending;
+    front = 0;
+    layers.forEach((layer, position) => {
+      layer.classList.toggle("is-active", position === 0);
+    });
+    await load(layers[0] as HTMLImageElement, index);
+
+    if (token !== pending) {
+      return;
+    }
+
+    fill(index);
+    stage.classList.remove("is-switching", "is-changing", "is-entering");
+    void stage.offsetWidth;
+    stage.classList.add("is-entering");
+  };
+
+  // Cambio: la foto actual no se toca hasta que la nueva está lista; después
+  // las dos capas se funden. Solo los textos se desvanecen y reaparecen.
+  const show = async (index: number) => {
+    if (!dialog.open || calm.matches) {
+      await open(index);
+      return;
+    }
+
+    const token = ++pending;
+    const incoming = layers[1 - front] as HTMLImageElement;
+    const outgoing = layers[front] as HTMLImageElement;
+
+    stage.classList.remove("is-entering", "is-changing");
+    stage.classList.add("is-switching");
+
+    await Promise.all([
+      load(incoming, (index + triggers.length) % triggers.length),
+      new Promise((resolve) => window.setTimeout(resolve, SWITCH_MS)),
+    ]);
+
+    if (token !== pending) {
+      return;
+    }
+
+    fill(index);
+    incoming.classList.add("is-active");
+    outgoing.classList.remove("is-active");
+    front = 1 - front;
+    stage.classList.remove("is-switching");
+    stage.classList.add("is-changing");
   };
 
   triggers.forEach((trigger, index) => {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       opener = trigger;
-      show(index);
       dialog.showModal();
+      void open(index);
     });
   });
 
@@ -168,30 +205,37 @@ export function initLightbox(root: HTMLElement): void {
     { passive: true },
   );
 
-  // Lupa: solo con puntero fino; el CSS la muestra únicamente con hover.
-  image.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") {
+  // Lupa: solo con puntero fino; el CSS la muestra únicamente con hover y la
+  // lupa reemplaza al cursor. La foto llena el marco con `object-fit: cover`.
+  frame.addEventListener("pointermove", (event) => {
+    const image = layers[front];
+
+    if (event.pointerType !== "mouse" || !image?.naturalWidth) {
       return;
     }
 
-    const rect = image.getBoundingClientRect();
-    const frame = image.parentElement?.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    const box = frame.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    const scale = Math.max(
+      box.width / image.naturalWidth,
+      box.height / image.naturalHeight,
+    );
+    const shownWidth = image.naturalWidth * scale;
+    const shownHeight = image.naturalHeight * scale;
+    const offsetX = (box.width - shownWidth) / 2;
+    const offsetY = (box.height - shownHeight) / 2;
     const size = lens.offsetWidth;
 
-    if (!frame) {
-      return;
-    }
-
-    lens.style.left = `${rect.left - frame.left + x}px`;
-    lens.style.top = `${rect.top - frame.top + y}px`;
-    lens.style.backgroundSize = `${rect.width * LENS_ZOOM}px ${rect.height * LENS_ZOOM}px`;
-    lens.style.backgroundPosition = `${size / 2 - x * LENS_ZOOM}px ${size / 2 - y * LENS_ZOOM}px`;
+    lens.style.left = `${x}px`;
+    lens.style.top = `${y}px`;
+    lens.style.backgroundSize = `${shownWidth * LENS_ZOOM}px ${shownHeight * LENS_ZOOM}px`;
+    lens.style.backgroundPosition = `${size / 2 - (x - offsetX) * LENS_ZOOM}px ${size / 2 - (y - offsetY) * LENS_ZOOM}px`;
   });
 
   dialog.addEventListener("close", () => {
-    image.removeAttribute("src");
+    pending += 1;
+    layers.forEach((layer) => layer.removeAttribute("src"));
     opener?.focus();
   });
 }

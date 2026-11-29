@@ -363,10 +363,11 @@
 
   .lightbox__frame {
     position: relative;
-    display: flex;
     align-self: center;
-    inline-size: fit-content;
-    max-inline-size: 100%;
+    /* Marco de tamaño fijo (4/5): las fotos cambian sin que se mueva nada. */
+    inline-size: min(48vw, calc((100svh - 7.4rem) * 0.8));
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.5);
   }
 
   .lightbox__frame::before {
@@ -378,12 +379,17 @@
   }
 
   .lightbox__image {
-    position: relative;
-    inline-size: auto;
-    max-inline-size: 100%;
-    block-size: auto;
-    max-block-size: calc(100svh - 7.4rem);
-    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.5);
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .lightbox__image.is-active {
+    opacity: 1;
   }
 
   .lightbox__lens {
@@ -403,11 +409,11 @@
 
   /* Con mouse la lupa reemplaza al cursor: queda centrada en el puntero. */
   @media (hover: hover) and (pointer: fine) {
-    .lightbox__image {
+    .lightbox__frame {
       cursor: none;
     }
 
-    .lightbox__image:hover + .lightbox__lens {
+    .lightbox__frame:hover .lightbox__lens {
       opacity: 1;
     }
   }
@@ -533,7 +539,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .lightbox__stage.is-entering .lightbox__image {
+    .lightbox__stage.is-entering .lightbox__image.is-active {
       animation: lightbox-photo 0.7s var(--ease-out-expo) both;
     }
 
@@ -562,12 +568,10 @@
     }
   }
 
-  .lightbox__image,
   .lightbox__info > * {
-    transition: opacity 0.16s ease;
+    transition: opacity 0.18s ease;
   }
 
-  .lightbox__stage.is-switching .lightbox__image,
   .lightbox__stage.is-switching
     .lightbox__info
     > :not(.lightbox__segments, .lightbox__arrows) {
@@ -575,14 +579,6 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .lightbox__stage.is-changing .lightbox__image {
-      animation: lightbox-fade 0.45s ease both;
-    }
-
-    .lightbox__stage.is-changing .lightbox__frame::before {
-      animation: none;
-    }
-
     .lightbox__stage.is-changing .lightbox__info > * {
       animation: lightbox-fade 0.45s ease both;
     }
@@ -625,10 +621,7 @@
 
     .lightbox__frame {
       justify-self: center;
-    }
-
-    .lightbox__image {
-      max-block-size: calc(100svh - 21rem);
+      inline-size: min(100%, calc((100svh - 21rem) * 0.8));
     }
 
     .lightbox__title {
