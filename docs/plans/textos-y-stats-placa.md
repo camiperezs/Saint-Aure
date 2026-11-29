@@ -51,7 +51,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/textos-y-s
 - **Archivos**: `src/types/about.ts` (`paragraphs`; `specialties` de `string[]` a `{ label; href }[]`), `src/types/services.ts` (campo `id`), `About.astro`, `About.css` (el hashtag pasa a ser link: foco visible y hover, mismo aspecto), `Services.astro` (`id` del `<li>`), `Services.css` (`scroll-margin-top`), `src/scripts/services.ts` (abrir por hash), `src/content/page.ts`, `tests/e2e/` (un test nuevo corto: abrir `/#services-color-glow` deja ese servicio con `aria-expanded="true"`; click en el hashtag hace lo mismo).
 - **Verificación**: `check`, `lint`, `format:check`, `build`, `npx playwright test` del spec nuevo y de `viewport-fit`. En el navegador: click en cada uno de los cinco hashtags, con el servicio que ya estaba abierto y con otro; teclado (Tab, Enter); a 1366×768 y 390 px. Comprobar que el select del formulario y el mensaje de WhatsApp muestran los nombres nuevos.
 - **Modelo sugerido**: Opus (ajuste visual y de altura de About con tres párrafos; si se parte, Sonnet para Services).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Decisiones de Camila: el eyebrow es solo "THE ARTIST BEHIND THE MAGIC" y la cita final se mantiene (con "Tomás"). Para que entre en una pantalla a 1366×768 se reajustaron columnas (5.2/2/5.4fr, retrato más angosto), se acortaron gaps y la firma y el cargo de la cita van en una sola línea. `titleAccent` se quitó de About. No se verificó el select del formulario ni el WhatsApp a mano: salen del `title` del servicio.
 
 ### Etapa 3: Stats, estructura de la placa dorada
 

@@ -26,7 +26,11 @@ const titleId = `${id}-title`;
     <div class="services__body" data-services>
       <ul class="services__list">
         {services.map((service, index) => (
-          <li class="services__item" data-open={index === 0 ? "" : undefined}>
+          <li
+            class="services__item"
+            id={`${id}-${service.id}`}
+            data-open={index === 0 ? "" : undefined}
+          >
             <button
               class="services__photo"
               type="button"

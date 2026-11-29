@@ -45,6 +45,7 @@
   }
 
   .services__item {
+    scroll-margin-block-start: 5rem;
     position: relative;
     flex: 1 1 0;
     min-inline-size: 0;

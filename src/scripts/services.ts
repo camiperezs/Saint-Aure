@@ -79,6 +79,47 @@ export function initServices(root: HTMLElement): void {
     });
   });
 
+  const section = root.closest("section");
+
+  function openFromHash(hash: string): boolean {
+    const index = items.findIndex((item) => `#${item.id}` === hash);
+    if (index < 0) {
+      return false;
+    }
+    open(index);
+    return true;
+  }
+
+  function scrollToSection(): void {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    section?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+
+  // Repetir el mismo hash no dispara `hashchange`, por eso el click se atiende aparte.
+  document
+    .querySelectorAll<HTMLAnchorElement>("a[data-services-link]")
+    .forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const hash = new URL(link.href).hash;
+        if (!openFromHash(hash)) {
+          return;
+        }
+        event.preventDefault();
+        history.pushState(null, "", hash);
+        scrollToSection();
+      });
+    });
+
+  window.addEventListener("hashchange", () => {
+    if (openFromHash(location.hash)) {
+      scrollToSection();
+    }
+  });
+
+  openFromHash(location.hash);
+
   previous?.addEventListener("click", () => step(-1));
   next?.addEventListener("click", () => step(1));
 }

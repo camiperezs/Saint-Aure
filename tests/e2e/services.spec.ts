@@ -130,3 +130,25 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     expect(sectionOverflow).toEqual([]);
   });
 }
+
+test("abrir /#services-color-glow deja ese servicio abierto", async ({
+  page,
+}) => {
+  await page.goto("/#services-color-glow");
+
+  await expect(
+    page.locator("#services-color-glow [data-services-item]"),
+  ).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(`${photos}[aria-expanded=true]`)).toHaveCount(1);
+});
+
+test("el hashtag de About abre su servicio", async ({ page }) => {
+  await page
+    .locator('.about__specialties a[href="#services-sleek-hair"]')
+    .click();
+
+  await expect(
+    page.locator("#services-sleek-hair [data-services-item]"),
+  ).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(`${photos}[aria-expanded=true]`)).toHaveCount(1);
+});

@@ -27,6 +27,7 @@ export type Price =
     };
 
 export interface Service {
+  id: string;
   title: string;
   description: string;
   image: Extract<Image, { width: number }>;

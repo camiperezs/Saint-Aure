@@ -13,7 +13,7 @@ const {
   id = "about",
   eyebrow,
   title,
-  titleAccent,
+  paragraphs,
   specialties,
   image,
   steps,
@@ -41,17 +41,20 @@ const quoteAfter =
     <div class="about__grid">
       <div class="about__content">
         <div class="about__intro">
-          <SectionTitle
-            id={titleId}
-            eyebrow={eyebrow}
-            title={title}
-            titleAccent={titleAccent}
-            accent
-          />
+          <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
+          <div class="about__text">
+            {paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
           {specialties && specialties.length > 0 && (
             <ul class="about__specialties">
               {specialties.map((specialty) => (
-                <li>{specialty}</li>
+                <li>
+                  <a href={specialty.href} data-services-link>
+                    {specialty.label}
+                  </a>
+                </li>
               ))}
             </ul>
           )}

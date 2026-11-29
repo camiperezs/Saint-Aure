@@ -7,7 +7,8 @@ const whatsappMessage = "Hola, quiero consultar un turno.";
 
 const services: Service[] = [
   {
-    title: "Peinados para novias",
+    id: "bridal-glam",
+    title: "Bridal Glam",
     description:
       "Prueba previa, peinado el día del casamiento y acompañamiento para que el look dure toda la noche.",
     image: {
@@ -22,7 +23,8 @@ const services: Service[] = [
     includes: "Prueba previa",
   },
   {
-    title: "Balayage",
+    id: "balayage-art",
+    title: "Balayage Art",
     description:
       "Iluminación a mano alzada que se funde con tu color natural y crece sin marcas.",
     image: {
@@ -36,7 +38,8 @@ const services: Service[] = [
     includes: "Diagnóstico previo",
   },
   {
-    title: "Peinados para eventos",
+    id: "events-glam",
+    title: "Events Glam",
     description:
       "Recogidos, semirrecogidos y ondas para fiestas, egresos y celebraciones.",
     image: {
@@ -51,7 +54,8 @@ const services: Service[] = [
     includes: "Recogidos y ondas",
   },
   {
-    title: "Colorimetría",
+    id: "color-glow",
+    title: "Color & Glow",
     description:
       "Diagnóstico del tono ideal para tu piel y coloración pareja de raíz a puntas.",
     image: {
@@ -65,7 +69,8 @@ const services: Service[] = [
     includes: "Diagnóstico de tono",
   },
   {
-    title: "Alisados",
+    id: "sleek-hair",
+    title: "Sleek Hair",
     description:
       "Tratamientos de alisado que reducen el frizz y dejan el cabello dócil por meses.",
     image: {
@@ -106,42 +111,42 @@ export const page = {
   sections: [
     {
       type: "about",
-      eyebrow: "Sobre el profesional",
-      title:
-        "Hola, soy Tomas. Hace 16 años que convierto lo que imaginás en cabello a medida",
-      titleAccent: "cabello a medida",
-      specialties: [
-        "Novias",
-        "Balayage",
-        "Eventos",
-        "Colorimetría",
-        "Alisados",
+      eyebrow: "THE ARTIST BEHIND THE MAGIC",
+      title: "Hola, soy Tomás.",
+      paragraphs: [
+        "16 años creando belleza, rompiendo reglas y haciendo de mi locura una forma de arte.",
+        "No hago simplemente pelo. Creo versiones de vos que todavía no conocés, pero que vas a amar.",
+        "Mucho talento. Mucha pasión. Cada creación, una declaración de identidad.",
       ],
+      specialties: services.map((service) => ({
+        label: service.title,
+        href: `#services-${service.id}`,
+      })),
       image: {
         src: aboutPortrait,
-        alt: "Tomas de perfil, con el cabello largo, ondas y reflejos dorados",
+        alt: "Tomás de perfil, con el cabello largo, ondas y reflejos dorados",
       },
       steps: [
         {
-          title: "Escucho y diagnostico",
+          title: "Let's talk, babe",
           description:
-            "Me contás qué imaginás y reviso tu cabello antes de proponer nada.",
+            "Me contás qué soñás, analizamos tu cabello y encontramos esa versión de vos que merece salir a la luz. Acá no improvisamos, creamos.",
         },
         {
-          title: "Te presupuesto a medida",
+          title: "Luxury, no surprises",
           description:
-            "Presupuesto claro y sin compromiso. Para novias, con prueba previa.",
+            "Cada cabello es un universo y cada servicio una experiencia personalizada. Presupuestos claros, asesoramiento real y cero letra chica.",
         },
         {
-          title: "Lo hago y lo cuido",
+          title: "Your moment",
           description:
-            "En mi espacio de Rosario o en tu casa, pensado para durar todo el evento.",
+            "En mi espacio, en tu casa o en ese evento. Me encargo de que te sientas tan espectacular como te vas a ver.",
         },
       ],
       quote:
         "Cada trabajo es único. Lo que más valoro es escuchar qué querés y acompañarte hasta el resultado que buscás.",
       quoteAccent: "escuchar qué querés",
-      quoteAuthor: "Tomas Mooney",
+      quoteAuthor: "Tomás Mooney",
       quoteRole: "Peluquero · Rosario, Roldán y Baigorria",
       action: {
         label: "Escribir por WhatsApp",

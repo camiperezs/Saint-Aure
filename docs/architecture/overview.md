@@ -87,7 +87,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 **About**
 
 - One component, `About.astro`, with no variants. It lays out three zones that share top and bottom edges from 64rem: title with specialty tags and a CTA, a tall portrait, and vertical numbered steps. A wide centered quote with a visible signature (`quoteAuthor`, optional `quoteRole`) closes the section.
-- Required: `title`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `titleAccent`, `specialties`, `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
+- Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
 - The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
 - The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
 - The section uses `--section-spacing-compact` so it fits one screen (height at most `100svh` minus the header at 1366×768); `tests/e2e/viewport-fit.spec.ts` measures it.

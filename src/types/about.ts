@@ -6,6 +6,11 @@ export interface AboutStep {
   description: string;
 }
 
+export interface AboutSpecialty {
+  label: string;
+  href: string;
+}
+
 /**
  * Sobre el profesional en tres zonas (texto, retrato alto, pasos) con una
  * cita ancha y su firma debajo.
@@ -14,8 +19,8 @@ export interface About {
   type: "about";
   eyebrow?: string;
   title: string;
-  titleAccent?: string;
-  specialties?: string[];
+  paragraphs: string[];
+  specialties?: AboutSpecialty[];
   image: Image;
   steps: AboutStep[];
   quote: string;
