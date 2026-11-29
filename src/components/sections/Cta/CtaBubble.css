@@ -1,9 +1,9 @@
 @layer components {
   .cta-bubble {
-    max-inline-size: 85%;
+    max-inline-size: 90%;
     margin: 0;
     padding: var(--space-3) var(--space-4);
-    font-size: var(--text-small);
+    font-size: var(--text-body);
     line-height: 1.45;
     border-radius: var(--radius-xl);
     text-wrap: pretty;
@@ -21,20 +21,7 @@
     color: var(--color-text-on-primary);
     background-color: var(--color-action-primary);
     border-end-end-radius: var(--radius-sm);
-  }
-
-  .cta-bubble--out {
-    transition: opacity 180ms ease;
-  }
-
-  .cta-bubble--out.is-fading {
-    opacity: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cta-bubble--out {
-      transition: none;
-    }
+    transform-origin: bottom right;
   }
 
   @media (forced-colors: active) {

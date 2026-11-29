@@ -19,7 +19,11 @@ const { logo, name, caption, greeting, sendLabel, message } = Astro.props;
 
 <div class="cta-chat">
   <div class="cta-chat__top">
-    {logo && <BrandLogo logo={{ ...logo, alt: "" }} class="cta-chat__avatar" />}
+    <div class="cta-chat__avatar-wrap">
+      {logo && (
+        <BrandLogo logo={{ ...logo, alt: "" }} class="cta-chat__avatar" />
+      )}
+    </div>
     <div>
       <p class="cta-chat__name">{name}</p>
       <p class="cta-chat__caption">{caption}</p>

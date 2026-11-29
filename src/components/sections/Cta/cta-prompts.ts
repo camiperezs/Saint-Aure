@@ -1,5 +1,3 @@
-const FADE_MS = 180;
-
 function initPrompts(group: HTMLElement): void {
   const scope = group.closest<HTMLElement>(".cta");
   const bubble = scope?.querySelector<HTMLElement>(".cta-bubble--out");
@@ -13,12 +11,6 @@ function initPrompts(group: HTMLElement): void {
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let timer: number | undefined;
-
-  const show = (message: string) => {
-    bubble.textContent = message;
-    bubble.classList.remove("is-fading");
-  };
 
   for (const item of items) {
     item.addEventListener("click", () => {
@@ -29,15 +21,20 @@ function initPrompts(group: HTMLElement): void {
       }
 
       send.href = href;
-      window.clearTimeout(timer);
+      bubble.textContent = message;
 
-      if (reduceMotion.matches) {
-        show(message);
-        return;
+      // Como un mensaje que se acaba de enviar: sube desde la esquina
+      // inferior derecha y se asienta, sin pasar por un vacío.
+      if (!reduceMotion.matches) {
+        bubble.getAnimations().forEach((animation) => animation.cancel());
+        bubble.animate(
+          [
+            { opacity: 0, transform: "translateY(0.75rem) scale(0.9)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+        );
       }
-
-      bubble.classList.add("is-fading");
-      timer = window.setTimeout(() => show(message), FADE_MS);
     });
   }
 }
