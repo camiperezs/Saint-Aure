@@ -196,8 +196,8 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 **Cta**
 
-- One component, `Cta.astro`, with no variants. Pieces in the same folder: `CtaPrompts` (shortcut buttons), `CtaChat` (phone with the brand logo, greeting and send button) and `CtaBubble`.
-- Contract (`src/types/cta.ts`): `eyebrow`, `title` (segments, `accent` in gold italics), `description`, `prompts` (`label` + `message`), `promptsLabel` and `chat` (`name`, `caption`, `greeting`, `sendLabel`). The logo comes from `site.logo`.
+- One component, `Cta.astro`, with no variants. Pieces in the same folder: `CtaPrompts` (shortcut buttons), `CtaChat` (phone with the brand logo, the client message and send button) and `CtaBubble`.
+- Contract (`src/types/cta.ts`): `eyebrow`, `title` (segments, `accent` in gold italics), `description`, `prompts` (`label` + `message`), `promptsLabel` and `chat` (`name`, `caption`, `sendLabel`). The logo comes from `site.logo`.
 - Each shortcut is a `<button aria-pressed>` with `data-message` and `data-href` (WhatsApp URL built on the server). `cta-prompts.ts` swaps the outgoing bubble text and the send link; the bubble settles in from the bottom right (320 ms Web Animations API, no animation with `prefers-reduced-motion`). The send button is static: no magnetic effect and no press scale. Without JS the button already carries the first message.
 - Full-screen section from 52rem, where the chat stretches to the section height (the thread grows); content height below it. Covered by `viewport-fit.spec`. The glow behind the phone is the last glow of `.backdrop`, not a pseudo-element of the section.
 - Actions elsewhere support a `link` variant (no border, uppercase) and `iconPosition: "start" | "end"`; the trailing arrow shifts slightly on hover and focus.

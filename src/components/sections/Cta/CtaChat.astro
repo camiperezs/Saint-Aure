@@ -9,12 +9,11 @@ interface Props {
   logo?: Image;
   name: string;
   caption: string;
-  greeting: string;
   sendLabel: string;
   message: string;
 }
 
-const { logo, name, caption, greeting, sendLabel, message } = Astro.props;
+const { logo, name, caption, sendLabel, message } = Astro.props;
 ---
 
 <div class="cta-chat">
@@ -30,7 +29,6 @@ const { logo, name, caption, greeting, sendLabel, message } = Astro.props;
     </div>
   </div>
   <div class="cta-chat__thread">
-    <CtaBubble direction="in">{greeting}</CtaBubble>
     <CtaBubble direction="out" live>
       {message}
     </CtaBubble>

@@ -15,7 +15,6 @@ export interface CTA {
   chat: {
     name: string;
     caption: string;
-    greeting: string;
     sendLabel: string;
   };
 }

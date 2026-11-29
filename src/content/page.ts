@@ -14,6 +14,7 @@ import halfUpGlam from "@/assets/images/gallery/half-up-glam.webp";
 import balayageBeige from "@/assets/images/gallery/balayage-beige.webp";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
+const hello = "¡Hola, Tomás!";
 
 const services: Service[] = [
   {
@@ -252,46 +253,60 @@ export const page = {
     },
     {
       type: "cta",
-      eyebrow: "Escribime sin vueltas",
+      eyebrow: "DON'T BE SHY",
       title: [
-        { text: "¿Tenés algo en mente para tu " },
-        { text: "cabello", accent: true },
-        { text: "?" },
+        { text: "Vos y yo tenemos " },
+        { text: "algo pendiente", accent: true },
       ],
       description:
-        "Contame qué estás buscando y te asesoro sin compromiso para planificar tu próxima cita o evento especial. Elegí por dónde empezar:",
+        "Contame qué tenés en mente. Un cambio sutil o una transformación dramática. Es momento de dejar Pinterest y hacerlo realidad.",
       promptsLabel: "Preguntas frecuentes",
       prompts: [
         {
-          label: "¿Me queda un balayage?",
-          message:
-            "Hola Aure! Quiero saber si un balayage va con mi tono de cabello.",
+          label: "Necesito un glow up",
+          message: `${hello} Necesito un cambio de look, pero todavía no sé bien qué hacerme. ¿Me asesorás?`,
         },
         {
-          label: "Peinado para mi casamiento",
-          message:
-            "Hola Aure! Me caso pronto y quiero consultar por el peinado de novia y la prueba.",
+          label: "Blonde era",
+          message: `${hello} Quiero entrar en mi blonde era. ¿Podemos ver qué rubio sería ideal para mí?`,
         },
         {
-          label: "¿Venís a Roldán o Baigorria?",
-          message: "Hola Aure! Estoy en Roldán, ¿podés venir a domicilio?",
+          label: "Balayage, please",
+          message: `${hello} Estoy obsesionada con tus balayages. Quiero saber cuál quedaría mejor en mi pelo.`,
         },
         {
-          label: "Quiero pasar a rubio",
-          message:
-            "Hola Aure! Quiero pasar a total blond, ¿cuántas sesiones necesitaría?",
+          label: "Bride to be",
+          message: `${hello} Me caso y quiero que te encargues de mi peinado. ¿Me contás cómo trabajás con novias?`,
         },
         {
-          label: "Alisado y cuidados",
-          message:
-            "Hola Aure! Quería consultar por un alisado y los cuidados después.",
+          label: "Tengo un evento, babe",
+          message: `${hello} Tengo un evento y necesito un peinado espectacular. ¿Tenés disponibilidad?`,
+        },
+        {
+          label: "Frizz? No, thanks",
+          message: `${hello} Quiero despedirme del frizz. ¿Qué alisado o tratamiento me recomendás?`,
+        },
+        {
+          label: "Mi pelo pide auxilio",
+          message: `${hello} Mi pelo necesita un rescate urgente. ¿Podemos hacer un diagnóstico y ver qué tratamiento necesita?`,
+        },
+        {
+          label: "New Hair, New Me",
+          message: `${hello} Tengo ganas de cambiar mi corte o mi color. Quiero que me ayudes a encontrar mi próximo look.`,
+        },
+        {
+          label: "Glam a domicilio",
+          message: `${hello} Quería consultar por tus servicios a domicilio, disponibilidad y presupuesto.`,
+        },
+        {
+          label: "Quiero mi turno",
+          message: `${hello} Quiero reservar un turno con vos. ¿Qué disponibilidad tenés?`,
         },
       ],
       chat: {
         name: "Saint Aure",
-        caption: "Peinados y color · Rosario",
-        greeting: "¡Hola! Contame qué tenés en mente y lo vemos juntas ✨",
-        sendLabel: "Enviar este mensaje",
+        caption: "Good hair start with a little conversation",
+        sendLabel: "Do your magic",
       },
     },
   ],

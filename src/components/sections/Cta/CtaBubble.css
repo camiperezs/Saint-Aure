@@ -1,9 +1,9 @@
 @layer components {
   .cta-bubble {
-    max-inline-size: 90%;
+    max-inline-size: 94%;
     margin: 0;
     padding: var(--space-3) var(--space-4);
-    font-size: var(--text-body);
+    font-size: var(--text-small);
     line-height: 1.45;
     border-radius: var(--radius-xl);
     text-wrap: pretty;

@@ -62,9 +62,11 @@
 
   .cta-chat__thread {
     display: grid;
-    align-content: end;
+    align-content: safe end;
     gap: var(--space-3);
-    min-block-size: 17rem;
+    block-size: 11.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     margin-block: var(--space-4);
     padding: var(--space-4) var(--space-3);
     background-image: radial-gradient(
@@ -73,18 +75,6 @@
     );
     background-size: 1.1rem 1.1rem;
     border-radius: var(--radius-xl);
-  }
-
-  @media (min-width: 52rem) {
-    .cta-chat {
-      display: flex;
-      flex-direction: column;
-      align-self: stretch;
-    }
-
-    .cta-chat__thread {
-      flex: 1;
-    }
   }
 
   .cta-chat__send {
