@@ -10,7 +10,7 @@ import sleekHair from "@/assets/images/services/sleek-hair.jpg";
 import balayageCaramel from "@/assets/images/gallery/balayage-caramel.webp";
 import balayageBlond from "@/assets/images/gallery/balayage-blond.webp";
 import balayagePearl from "@/assets/images/gallery/balayage-pearl.webp";
-import corteCapasOndasLargas from "@/assets/images/gallery/corte-capas-ondas-largas.webp";
+import halfUpGlam from "@/assets/images/gallery/half-up-glam.webp";
 import balayageDorado from "@/assets/images/gallery/balayage-dorado.webp";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
@@ -227,11 +227,11 @@ export const page = {
         },
         {
           image: {
-            src: corteCapasOndasLargas,
-            alt: "Corte en capas y ondas largas, visto desde atrás",
+            src: halfUpGlam,
+            alt: "Cabello castaño largo con ondas y rodete alto, visto desde atrás",
           },
-          category: "Corte",
-          title: "Corte en capas y ondas largas",
+          category: "Half Up Glam",
+          title: "Semi-recogido romántico",
         },
         {
           image: {
