@@ -2,6 +2,7 @@
 import type { Image } from "@/types/image";
 import type { FooterConfig, NavigationLink } from "@/types/navigation";
 import BrandLogo from "@/components/layout/BrandLogo/BrandLogo.astro";
+import Icon from "@/components/ui/Icon/Icon.astro";
 import Container from "@/components/ui/Container/Container.astro";
 import SocialLinks from "@/components/ui/SocialLinks/SocialLinks.astro";
 import "./Footer.css";
@@ -32,10 +33,17 @@ const year = new Date().getFullYear();
 
 <footer class="footer" data-alt={String(alt)}>
   <Container size="wide" class="footer__inner">
-    <div class="footer__brand">
+    <div class="footer__top">
       {logo ? <BrandLogo logo={logo} /> : <p class="footer__name">{brand}</p>}
-      {location && <p class="footer__location">{location}</p>}
-      <SocialLinks links={social} label={socialLabel} />
+      <div class="footer__contact">
+        {location && (
+          <p class="footer__location">
+            <Icon name="map-pin" />
+            {location}
+          </p>
+        )}
+        <SocialLinks links={social} label={socialLabel} />
+      </div>
     </div>
 
     <div class="footer__bottom">

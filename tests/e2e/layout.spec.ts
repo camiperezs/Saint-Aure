@@ -220,7 +220,6 @@ for (const [width, height] of [
           read(selector, "Top"),
           read(selector, "Bottom"),
         ]),
-        read("footer", "Top"),
       ];
     });
 

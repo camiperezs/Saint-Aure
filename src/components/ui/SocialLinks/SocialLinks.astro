@@ -1,5 +1,6 @@
 ---
 import type { NavigationLink } from "@/types/navigation";
+import Icon from "@/components/ui/Icon/Icon.astro";
 import "./SocialLinks.css";
 
 interface Props {
@@ -14,7 +15,8 @@ const { links, label, class: className } = Astro.props;
 {links.length > 0 && (
   <ul class:list={["social-links", className]} aria-label={label}>
     {links.map((link) => (
-      <li>
+      <li class="social-links__item">
+        <Icon name={/instagram/i.test(link.label) ? "instagram" : "link"} />
         <a
           class="social-links__link"
           href={link.href}

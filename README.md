@@ -40,7 +40,7 @@ El hero vive en `src/components/sections/Hero/` y el header en `src/components/l
 
 ## Saint Aure: composición de la página
 
-Las secciones tienen fondo plano alternado por orden de aparición (`data-alt`, que calcula `PageSections.astro` por índice: la primera después del hero usa el fondo, la siguiente el alternativo, y así; el footer continúa la secuencia con `footerAlt`). El hero mantiene su propio fondo. Todas usan el mismo relleno (`--section-padding`), así que están a la misma distancia entre sí. About, Services, Gallery y Cta ocupan la pantalla menos el header (`--section-screen-min`) y estiran su contenido para llenarla; Stats es un banner que mide su contenido. El header está siempre visible. Lo mide `tests/e2e/viewport-fit.spec.ts`. El detalle está en la sección 9.11 de [Arquitectura](docs/architecture/overview.md).
+Las secciones tienen fondo plano alternado por orden de aparición (`data-alt`, que calcula `PageSections.astro` por índice: la primera después del hero usa el fondo, la siguiente el alternativo, y así; el footer continúa la secuencia con `footerAlt`). El hero mantiene su propio fondo. Las secciones usan el mismo relleno (`--section-padding`), así que están a la misma distancia entre sí; el footer es una franja compacta con su propio relleno. About, Services, Gallery y Cta ocupan la pantalla menos el header (`--section-screen-min`) y estiran su contenido para llenarla; Stats es un banner que mide su contenido. El header está siempre visible. Lo mide `tests/e2e/viewport-fit.spec.ts`. El detalle está en la sección 9.11 de [Arquitectura](docs/architecture/overview.md).
 
 ## Requisitos
 
