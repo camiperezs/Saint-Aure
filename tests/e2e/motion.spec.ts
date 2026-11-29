@@ -104,7 +104,6 @@ test.describe("movimiento reducido", () => {
 
     // Sin pin ni scrub: ningún ScrollTrigger deja un espaciador en el DOM.
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
-    await expect(page.locator(".gallery.is-horizontal")).toHaveCount(0);
   });
 
   test("el acordeón de servicios cambia sin transiciones", async ({ page }) => {

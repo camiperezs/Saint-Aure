@@ -30,5 +30,3 @@ export const stagger = {
 
 /** Movimiento con preferencia normal. En `reduce` no se registra nada. */
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-/** Pin y scroll horizontal: solo desktop con puntero fino. */
-export const DESKTOP_FINE = "(min-width: 64rem) and (hover: hover)";

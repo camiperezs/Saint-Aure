@@ -116,14 +116,14 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 ### 4.3 Complementary sections
 
-| Component      | Variants         | Optional capabilities                 |
-| -------------- | ---------------- | ------------------------------------- |
-| `Benefits`     | Grid, Horizontal | Icon, image, CTA                      |
-| `Gallery`      | Grid, Masonry    | Captions, Lightbox, CTA               |
-| `Testimonials` | Cards, Carousel  | Avatar, initials, rating, source, CTA |
-| `Process`      | Steps, Timeline  | Icon, image, CTA                      |
-| `FAQ`          | Accordion, Grid  | Configurable indicator, CTA           |
-| `Location`     | Map, Information | Provider map, hours, directions       |
+| Component      | Variants              | Optional capabilities                 |
+| -------------- | --------------------- | ------------------------------------- |
+| `Benefits`     | Grid, Horizontal      | Icon, image, CTA                      |
+| `Gallery`      | Grid, Masonry, Mosaic | Captions, Lightbox, CTA               |
+| `Testimonials` | Cards, Carousel       | Avatar, initials, rating, source, CTA |
+| `Process`      | Steps, Timeline       | Icon, image, CTA                      |
+| `FAQ`          | Accordion, Grid       | Configurable indicator, CTA           |
+| `Location`     | Map, Information      | Provider map, hours, directions       |
 
 **Benefits**
 
@@ -137,7 +137,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - Receives a collection of images.
 - Supports local and external image sources.
 - Each image has an ID, source and meaningful alternative text; caption and aspect ratio are optional.
-- Grid and Masonry variants.
+- Grid, Masonry and Mosaic variants. Mosaic shows five photos with floating labels and an Instagram tile (`action` + `handle`), fills one screen, and has no scroll motion.
 - Lightbox is configurable per project.
 - Lightbox must support keyboard operation, focus management, Escape to close and appropriate background-scroll handling.
 - CTA is optional.

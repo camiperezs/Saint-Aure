@@ -19,7 +19,7 @@ export interface GalleryLabels {
 
 export interface Gallery {
   type: "gallery";
-  variant: "grid" | "masonry" | "portfolio" | "mosaic";
+  variant: "grid" | "masonry" | "mosaic";
   eyebrow?: string;
   title: string;
   description?: string;

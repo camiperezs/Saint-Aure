@@ -49,6 +49,22 @@ test("lightbox opens, navigates, closes and restores focus", async ({
   await expect(triggers.first()).toBeFocused();
 });
 
+test("mosaic gallery has five photos and a safe Instagram link", async ({
+  page,
+}) => {
+  const gallery = page.locator(".gallery--mosaic");
+  test.skip((await gallery.count()) === 0, "No mosaic gallery on this page");
+
+  await expect(gallery.locator(".gallery__trigger")).toHaveCount(5);
+
+  const more = gallery.locator("a.gallery__more");
+  await expect(more).toHaveCount(1);
+  await expect(more).toHaveAttribute("href", /instagram\.com\/saintaure\.ros/);
+  await expect(more).toHaveAttribute("target", "_blank");
+  await expect(more).toHaveAttribute("rel", /noopener/);
+  await expect(more).toHaveAttribute("rel", /noreferrer/);
+});
+
 test("FAQ allows several answers open at once", async ({ page }) => {
   const questions = page.locator(".faq__item summary");
   test.skip((await questions.count()) < 2, "No FAQ accordion on this page");

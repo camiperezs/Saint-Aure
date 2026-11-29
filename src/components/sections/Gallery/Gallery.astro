@@ -113,13 +113,6 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
           )}
         </ul>
       </div>
-      {variant === "portfolio" && (
-        <span
-          class="gallery__progress"
-          data-gallery-progress
-          aria-hidden="true"
-        />
-      )}
 
       {lightbox && (
         <dialog class="lightbox" aria-label={title} data-lightbox>
