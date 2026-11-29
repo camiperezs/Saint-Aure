@@ -132,6 +132,47 @@ for (const width of [320, 375, 768, 1024, 1440]) {
   });
 }
 
+for (const [width, height] of [
+  [320, 640],
+  [360, 640],
+  [390, 844],
+  [600, 800],
+  [820, 1180],
+  [1024, 600],
+  [1280, 593],
+]) {
+  test(`cada servicio muestra su contenido completo a ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const items = page.locator(photos);
+    const count = await items.count();
+
+    for (let index = 0; index < count; index++) {
+      await items.nth(index).evaluate((element) => element.click());
+      const detail = page
+        .locator(".services__item[data-open] .services__detail")
+        .first();
+      await expect(detail).toHaveCSS("opacity", "1");
+      const clipped = await page
+        .locator(".services__item[data-open]")
+        .evaluate((item) => {
+          const panel = item
+            .querySelector(".services__panel")
+            ?.getBoundingClientRect();
+          const bottom = Math.max(
+            ...[
+              ...(item.querySelector(".services__detail")?.children ?? []),
+            ].map((child) => child.getBoundingClientRect().bottom),
+          );
+          return panel ? bottom > panel.bottom : true;
+        });
+      expect(clipped).toBe(false);
+    }
+  });
+}
+
 test("abrir /#services-color-glow deja ese servicio abierto", async ({
   page,
 }) => {

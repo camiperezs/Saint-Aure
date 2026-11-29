@@ -410,7 +410,7 @@
     }
 
     .services__item[data-open] {
-      block-size: 50rem;
+      block-size: 46rem;
     }
 
     .services__item[data-open] .services__photo {
@@ -434,6 +434,18 @@
       inline-size: 100%;
       justify-content: flex-start;
       padding: var(--space-5);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .services__item[data-open] {
+      block-size: 50rem;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .services__item[data-open] {
+      block-size: 53rem;
     }
   }
 

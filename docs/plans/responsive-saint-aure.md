@@ -31,7 +31,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Archivos**: `Services.css`, `tests/e2e/services.spec.ts`, `tests/e2e/viewport-fit.spec.ts`.
 - **Verificación**: `npm run check`, `lint`, `format:check`, `build`, `npx playwright test services viewport-fit`. Capturas con la fila abierta en cada servicio (los textos más largos), mirando que el botón, "Incluye" y las fotos no se corten. Decidir si el punto de corte de 70 rem sube o si el acordeón horizontal se adapta mejor a 1024 px.
 - **Modelo sugerido**: Opus (layout con container queries y medidas).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Se midió a los siete tamaños: a 820 y 1024 px el acordeón vertical (28 rem abierto, 4 filas de 4,25 rem) no corta nada y queda centrado, así que no se tocó. El corte de 70 rem se mantiene: a 1024 px la foto del acordeón horizontal quedaría de ~40 px. Lo que sobraba era el alto de la fila abierta en móvil (hasta 130 px de hueco a 600 px): ahora 46 rem hasta 40 rem de ancho, 50 rem hasta 30 rem y 53 rem hasta 22 rem (a 320 px el contenido rozaba el borde). Test nuevo en `services.spec` que comprueba que el contenido de cada servicio no sale del panel a 320, 360, 390, 600, 820, 1024 y 1280×593.
 
 ### Etapa 2: Hero en móvil y pantallas bajas
 
