@@ -102,6 +102,11 @@ test.describe("movimiento reducido", () => {
 
     // Sin pin ni scrub: ningún ScrollTrigger deja un espaciador en el DOM.
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
+
+    // Sin destello en las placas.
+    await page.locator(".stats__items").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    await expect(page.locator(".stats__item--sheen")).toHaveCount(0);
   });
 
   test("el acordeón de servicios cambia sin transiciones", async ({ page }) => {
@@ -168,6 +173,22 @@ test.describe("movimiento normal", () => {
     expect((await stats(page)).map((value) => value.trim())).toEqual(
       expect.arrayContaining(["16+", "5", "3"]),
     );
+  });
+
+  test("el destello recorre cada placa una vez y se apaga", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-motion-ready", "");
+    await page.locator(".stats__items").scrollIntoViewIfNeeded();
+
+    const plates = page.locator(".stats__item");
+    await expect(page.locator(".stats__item--sheen").first()).toBeAttached();
+    // Al terminar la animación la clase se quita: queda el marco estático.
+    await expect(page.locator(".stats__item--sheen")).toHaveCount(0, {
+      timeout: 5000,
+    });
+    expect(await plates.count()).toBe(3);
   });
 
   test("las páginas sin movimiento no cargan el módulo", async ({ page }) => {

@@ -99,10 +99,90 @@
     }
   }
 
+  /* Cifras en degradé dorado. `color` queda como respaldo (y es lo que mide
+     axe); solo el relleno del texto pasa a transparente. */
+  @supports (background-clip: text) {
+    .stats__value {
+      background: linear-gradient(
+        180deg,
+        var(--color-brand-200),
+        var(--color-brand-400)
+      );
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Destello especular (D5): el marco interior pinta un conic-gradient
+     recortado a su borde de 1px. En reposo el brillo tiene fuerza 0 y solo se
+     ve el marco sutil; `stats__item--sheen` (src/scripts/motion/stats.ts) lo
+     hace recorrer el marco una vez. Sin soporte de máscara queda el borde
+     simple de arriba. */
+  @supports (mask-composite: exclude) {
+    .stats__item::before {
+      border-color: transparent;
+      background:
+        conic-gradient(
+            from var(--sheen-angle),
+            transparent 0deg,
+            color-mix(
+                in oklab,
+                var(--color-brand-200) calc(var(--sheen-strength) * 100%),
+                transparent
+              )
+              28deg,
+            transparent 56deg
+          )
+          border-box,
+        linear-gradient(var(--color-border-subtle), var(--color-border-subtle))
+          border-box;
+      mask:
+        linear-gradient(#000 0 0) padding-box,
+        linear-gradient(#000 0 0) border-box;
+      mask-composite: exclude;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stats__item--sheen::before {
+      animation: stats-sheen var(--duration-sheen) var(--ease-in-out-strong);
+    }
+  }
+
+  @keyframes stats-sheen {
+    0% {
+      --sheen-angle: 0deg;
+      --sheen-strength: 0;
+    }
+
+    20%,
+    75% {
+      --sheen-strength: 0.85;
+    }
+
+    100% {
+      --sheen-angle: 360deg;
+      --sheen-strength: 0;
+    }
+  }
+
   /* Movimiento (src/scripts/motion/stats.ts): solo con `has-motion`. */
   .has-motion .stats__value,
   .has-motion .stats__label,
   .has-motion .stats__description {
     opacity: 0;
   }
+}
+
+/* Fuera de la capa: `@property` solo vale en el nivel superior. */
+@property --sheen-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --sheen-strength {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }

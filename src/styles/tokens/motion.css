@@ -7,6 +7,7 @@
   --duration-spin: 800ms;
   --duration-accordion: 900ms;
   --duration-intent: 220ms;
+  --duration-sheen: 1600ms;
 
   /* Easing */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -36,5 +37,6 @@
     --duration-slow: 0ms;
     --duration-reveal: 0ms;
     --duration-accordion: 0ms;
+    --duration-sheen: 0ms;
   }
 }

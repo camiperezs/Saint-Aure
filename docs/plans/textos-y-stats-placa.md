@@ -69,7 +69,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/textos-y-s
 - **Archivos**: `Stats.css` (`@property --sheen-angle`, animación, hover, `prefers-reduced-motion`), `src/scripts/motion/stats.ts` (dispara el destello al entrar y mantiene el conteo), `tests/e2e/motion.spec.ts`; cierre: `README.md` si cambia la tabla de componentes, `.claude/skills/implementar-seccion/SKILL.md` (Stats en "Hecha"), y borrar este plan.
 - **Verificación**: `check`, `lint`, `format:check`, `build`, `npx playwright test` completo, `check:contrast`. En el navegador: ver el destello en vivo (no alcanza con la captura), con reduced-motion activado y sin JS. Que no se vea parpadeo ni salto de layout.
 - **Modelo sugerido**: Opus (movimiento fino y CSS moderno).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. El destello vive en el `::before` (marco interior) con dos `@property` (`--sheen-angle` y `--sheen-strength`, este último para que en reposo no quede brillo) y se recorta con `mask-composite: exclude`; sin soporte queda el borde simple. Duración en el token nuevo `--duration-sheen` (1600 ms, 0 con reduced-motion) y escalonado en `stagger.plates` (0.18 s). El JS pone `stats__item--sheen` al entrar y en hover con puntero fino, y la quita en `animationend`. Las cifras usan `-webkit-text-fill-color: transparent` y conservan `color`, que es lo que mide axe. Se corrigió además el test de About en `accessibility.spec.ts`, que había quedado viejo desde la etapa 2. El cierre del plan queda para la sesión de retoques, porque hay retoques pendientes.
 
 ## Retoques
 
@@ -80,3 +80,6 @@ Lo de abajo no es parte de las etapas. Camila decide si se aplica:
 - La galería y el `category` de los servicios usan los nombres viejos ("Balayage", "Bridal", "Color"). Alinearlos con los nuevos.
 - Confirmar el texto de la placa "5 Servicios" (D6) y "Años creando belleza" frente al actual "años de experiencia".
 - La descripción SEO de `site.ts` y el `title` de la página siguen con los textos anteriores.
+- En el titular de Stats, la "o" final de "cada servicio" (itálica) sale recortada a la derecha. Probablemente sea la máscara de líneas de SplitText.
+- `docs/architecture/overview.md` no pasa `format:check` (ya fallaba antes de la etapa 4).
+- Camila pidió "eliminar todos los comentarios del código". Falta definir el alcance (todo el repo o solo lo de este plan) y si se conservan los que explican decisiones (CSP, failsafe, `@property`).

@@ -66,18 +66,13 @@ for (const theme of themes) {
     const headingId = await heading.getAttribute("id");
     await expect(about).toHaveAttribute("aria-labelledby", headingId ?? "");
     await expect(about.locator("figure blockquote")).toHaveCount(1);
-    // SplitText parte el <em> en uno por línea: se compara el texto unido.
+    // SplitText parte el titular en líneas: se compara el texto normalizado.
     await expect
-      .poll(() =>
-        heading.locator("em").evaluateAll((ems) =>
-          ems
-            .map((em) => em.textContent?.trim())
-            .filter(Boolean)
-            .join(" "),
-        ),
+      .poll(async () =>
+        ((await heading.textContent()) ?? "").replace(/\s+/g, " ").trim(),
       )
-      .toBe("cabello a medida");
-    await expect(about.locator("figure figcaption")).toHaveText("Tomas Mooney");
+      .toBe("Hola, soy Tomás.");
+    await expect(about.locator("figure figcaption")).toHaveText("Tomás Mooney");
 
     const results = await new AxeBuilder({ page })
       .include("#about")

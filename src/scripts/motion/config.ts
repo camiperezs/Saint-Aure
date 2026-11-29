@@ -26,6 +26,8 @@ export const ease = {
 export const stagger = {
   lines: 0.08,
   items: 0.06,
+  /** Destello de las placas de Stats: uno tras otro, sin esperar al anterior. */
+  plates: 0.18,
 } as const;
 
 /** Movimiento con preferencia normal. En `reduce` no se registra nada. */

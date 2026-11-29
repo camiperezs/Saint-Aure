@@ -87,7 +87,7 @@ Orden de trabajo (cada una es una etapa propia, la siguiente solo cuando la ante
 | Header y botón flotante | Hecha                                                     |
 | Services (acordeón)    | Hecha                                                      |
 | Gallery                | Sin plan                                                   |
-| Stats                  | Sin plan                                                   |
+| Stats                  | Hecha                                                      |
 | CTA                    | Sin plan                                                   |
 | Footer                 | Sin plan                                                   |
 
