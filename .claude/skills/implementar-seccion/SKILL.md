@@ -29,7 +29,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
   | 3     | Services | Pantalla completa                                        |
   | 4     | Stats    | Lo que mida, banner bajo: como máximo 60 % de la pantalla |
   | 5     | Gallery  | Pantalla completa                                        |
-  | 6     | Cta      | Pantalla completa desde 52rem                            |
+  | 6     | Cta      | Lo que mida, entra en una pantalla                       |
 
 - El header está siempre visible (fijo en la home, sin esconderse al bajar). Pantalla completa es `min-block-size: var(--section-screen-min)` (`100svh` menos el header).
 - **Todas las secciones están a la misma distancia entre sí**: todas usan `padding-block: var(--section-padding)`, el único token de relleno de sección. En una sección de pantalla completa el contenido se estira hasta llenarla (flex o grid con `flex: 1`); no se centra, porque el sobrante quedaría como un hueco distinto en cada sección. Ninguna sección declara su propio `clamp()` de relleno.
