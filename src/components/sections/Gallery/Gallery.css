@@ -459,6 +459,10 @@
     line-height: 1.05;
     letter-spacing: -0.02em;
     text-wrap: balance;
+
+    /* Reserva el alto de tres líneas: con títulos de distinto largo el
+       contador, los segmentos y las flechas no se mueven nunca. */
+    min-block-size: 3.15em;
   }
 
   .lightbox__count {
@@ -627,6 +631,7 @@
 
     .lightbox__title {
       font-size: 1.7rem;
+      min-block-size: 2.1em;
     }
 
     .lightbox__info {
