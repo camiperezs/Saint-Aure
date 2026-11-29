@@ -27,11 +27,11 @@ const titleId = `${id}-title`;
 ---
 
 <section id={id} aria-labelledby={titleId} class="section services">
-  <Container size="full">
+  <Container size="full" class="services__inner">
     <div class="services__head">
       <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
     </div>
-    <div data-services>
+    <div class="services__body" data-services>
       <ul class="services__list">
         {services.map((service, index) => (
           <li class="services__item" data-open={index === 0 ? "" : undefined}>

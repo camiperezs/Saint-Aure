@@ -1,7 +1,18 @@
 @layer components {
   .services {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100svh;
     padding-block: clamp(1rem, 2.5svh, 2rem);
     background: var(--color-background-alt);
+  }
+
+  .services__inner,
+  .services__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
   }
 
   .services__head {
@@ -14,13 +25,14 @@
   }
 
   .services__list {
-    --services-height: clamp(20rem, min(42vw, 87svh - 11rem), 60rem);
-    --services-photo: calc(var(--services-height) * 0.8);
+    --services-photo: min(80cqh, 34vw);
     --services-text: 21rem;
 
     display: flex;
+    flex: 1 1 0rem;
     gap: 0.6rem;
-    block-size: var(--services-height);
+    min-block-size: 20rem;
+    container-type: size;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -50,7 +62,7 @@
   .services__photo {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: min(0px, calc((100cqw - var(--services-photo)) / 2));
+    inset-inline-start: min(0rem, calc((100cqw - var(--services-photo)) / 2));
     inline-size: var(--services-photo);
     padding: 0;
     overflow: hidden;
@@ -330,8 +342,10 @@
     }
 
     .services__list {
+      flex: none;
       flex-direction: column;
-      block-size: auto;
+      min-block-size: 0;
+      container-type: normal;
     }
 
     .services__item,

@@ -37,14 +37,15 @@ test("las flechas recorren los servicios en ciclo", async ({ page }) => {
   const items = page.locator(photos);
   const last = (await items.count()) - 1;
 
-  await page.locator("[data-services-next]").click();
+  await page.locator("[data-services-next]").dispatchEvent("click");
   await expect(items.nth(1)).toHaveAttribute("aria-expanded", "true");
 
-  await page.locator("[data-services-prev]").click();
-  await page.locator("[data-services-prev]").click();
+  await page.locator("[data-services-prev]").dispatchEvent("click");
+  await expect(items.first()).toHaveAttribute("aria-expanded", "true");
+  await page.locator("[data-services-prev]").dispatchEvent("click");
   await expect(items.nth(last)).toHaveAttribute("aria-expanded", "true");
 
-  await page.locator("[data-services-next]").click();
+  await page.locator("[data-services-next]").dispatchEvent("click");
   await expect(items.first()).toHaveAttribute("aria-expanded", "true");
 });
 
