@@ -34,7 +34,6 @@ export interface Service {
   duration?: string;
   modality: string;
   includes: string;
-  price: Price;
 }
 
 export interface ServiceLabels {
@@ -54,5 +53,6 @@ export interface Services {
   type: "services";
   title: string;
   eyebrow?: string;
+  note?: string;
   services: Service[];
 }

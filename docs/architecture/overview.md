@@ -98,7 +98,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 **Services**
 
 - Receives a collection of services. Single accordion component (`Services.astro`, `src/scripts/services.ts`), no variants.
-- Each service has `title`, `description`, `image`, `category`, optional `duration` (shown as the `toConfirm` label when missing), `modality`, `includes` and `price`; the CTA is WhatsApp with `Hola, quiero consultar por {title}.`. `ServiceLabels` supplies `previous`, `next`, `toConfirm`, `view`, `duration`, `modality` and `includes`.
+- Each service has `title`, `description`, `image`, `category`, optional `duration` (shown as the `toConfirm` label when missing), `modality` and `includes`; the section has an optional `note` shown under the title (Saint Aure: "Presupuesto a medida"); the CTA is WhatsApp with `Hola, quiero consultar por {title}.`. `ServiceLabels` supplies `previous`, `next`, `toConfirm`, `view`, `duration`, `modality` and `includes`.
 - Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fits one screen (`viewport-fit` test).
 - Price formats: fixed, starting-at and on-request.
 - Both individual service CTAs and a general section CTA are optional.

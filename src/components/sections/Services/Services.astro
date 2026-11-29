@@ -5,31 +5,23 @@ import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
-import { formatPrice } from "@/utils/price";
 import "./Services.css";
 
 type Props = Services & {
   id?: string;
   labels: ServiceLabels;
-  locale: string;
 };
 
-const {
-  id = "services",
-  eyebrow,
-  title,
-  services,
-  labels,
-  locale,
-} = Astro.props;
+const { id = "services", eyebrow, title, note, services, labels } = Astro.props;
 
 const titleId = `${id}-title`;
 ---
 
 <section id={id} aria-labelledby={titleId} class="section services">
-  <Container size="full" class="services__inner">
+  <Container size="wide" class="services__inner">
     <div class="services__head">
       <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
+      {note && <p class="services__note">{note}</p>}
     </div>
     <div class="services__body" data-services>
       <ul class="services__list">
@@ -77,9 +69,6 @@ const titleId = `${id}-title`;
                 </dl>
                 <p class="services__includes">
                   <b>{labels.includes}</b> · {service.includes}
-                </p>
-                <p class="services__price">
-                  {formatPrice(service.price, locale, labels)}
                 </p>
                 <ActionButton
                   variant="primary"

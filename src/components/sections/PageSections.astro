@@ -48,14 +48,7 @@ const sectionId = (type: string) => {
     case "about":
       return <About {...section} id={id} />;
     case "services":
-      return (
-        <Services
-          {...section}
-          id={id}
-          labels={labels.services}
-          locale={locale}
-        />
-      );
+      return <Services {...section} id={id} labels={labels.services} />;
     case "benefits":
       return <Benefits {...section} id={id} />;
     case "process":

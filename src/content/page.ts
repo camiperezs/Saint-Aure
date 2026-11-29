@@ -5,8 +5,6 @@ import aboutPortrait from "@/assets/images/about-portrait.png";
 
 const whatsappMessage = "Hola, quiero consultar un turno.";
 
-const price = { type: "quote" as const, label: "Presupuesto a medida" };
-
 const services: Service[] = [
   {
     title: "Peinados para novias",
@@ -22,7 +20,6 @@ const services: Service[] = [
     duration: "2–3 hs",
     modality: "Presencial o a domicilio",
     includes: "Prueba previa",
-    price,
   },
   {
     title: "Balayage",
@@ -37,7 +34,6 @@ const services: Service[] = [
     category: "Color",
     modality: "Presencial",
     includes: "Diagnóstico previo",
-    price,
   },
   {
     title: "Peinados para eventos",
@@ -53,7 +49,6 @@ const services: Service[] = [
     duration: "60–90 min",
     modality: "Presencial o a domicilio",
     includes: "Recogidos y ondas",
-    price,
   },
   {
     title: "Colorimetría",
@@ -68,7 +63,6 @@ const services: Service[] = [
     category: "Tono & brillo",
     modality: "Presencial",
     includes: "Diagnóstico de tono",
-    price,
   },
   {
     title: "Alisados",
@@ -84,7 +78,6 @@ const services: Service[] = [
     duration: "2–4 hs según largo",
     modality: "Presencial",
     includes: "Control de frizz",
-    price,
   },
 ];
 
@@ -160,6 +153,7 @@ export const page = {
       type: "services",
       eyebrow: "Colección de servicios",
       title: "Servicios",
+      note: "Presupuesto a medida",
       services,
     },
     {
