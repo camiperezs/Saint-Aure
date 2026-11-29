@@ -1,10 +1,8 @@
 ---
 import type { About } from "@/types/about";
-import ActionButton from "@/components/ui/ActionButton/ActionButton.astro";
 import Container from "@/components/ui/Container/Container.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
-import { imageSizes } from "@/utils/image-sizes";
 import "./About.css";
 
 type Props = About & { id?: string };
@@ -21,7 +19,6 @@ const {
   quoteAccent,
   quoteAuthor,
   quoteRole,
-  action,
 } = Astro.props;
 
 const titleId = `${id}-title`;
@@ -58,12 +55,15 @@ const quoteAfter =
             </ul>
           )}
         </div>
-        {action && <ActionButton action={action} />}
       </div>
 
       <div class="about__photo">
         <div class="about__frame" data-reveal="image" data-parallax>
-          <Media image={image} class="about__image" sizes={imageSizes.column} />
+          <Media
+            image={image}
+            class="about__image"
+            sizes="(min-width: 64rem) 34rem, (min-width: 48rem) 50vw, 100vw"
+          />
         </div>
       </div>
 

@@ -80,17 +80,16 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 | Component  | Variants                      | Optional capabilities                                    |
 | ---------- | ----------------------------- | -------------------------------------------------------- |
-| `About`    | None (single layout)          | Portrait, specialties, steps, quote with signature, CTA  |
+| `About`    | None (single layout)          | Portrait, specialties, steps, quote with signature       |
 | `Services` | Grid, List, Featured, Catalog | Images/icons, configurable prices, item CTA, section CTA |
 | `Contact`  | Split, Centered, Form         | Contact channels, configurable form, section CTA         |
 
 **About**
 
-- One component, `About.astro`, with no variants. It lays out three zones that share top and bottom edges from 64rem: title with specialty tags and a CTA, a tall portrait, and vertical numbered steps. A wide centered quote with a visible signature (`quoteAuthor`, optional `quoteRole`) closes the section.
-- Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
+- One component, `About.astro`, with no variants. It lays out three zones that share top and bottom edges from 64rem: title with paragraphs and specialty tags, a tall portrait, and vertical numbered steps. A wide centered quote with a visible signature (`quoteAuthor`, optional `quoteRole`) closes the section.
+- Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
 - The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
-- The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
-- From 64rem the section fills one screen (`--section-screen-min`) and it follows the J2 mockup: three columns (5 / 2.7 / 5.3fr) share top and bottom edges, the CTA sits at the bottom of the text column, the steps spread over the height and a single straight portrait (no frame, no radius) fills the row; the content is capped at 80rem; `tests/e2e/viewport-fit.spec.ts` measures it.
+- From 64rem the section fills one screen (`--section-screen-min`) and it follows the J2 mockup: three columns (5 / 2 / 5.3fr, a slim tall portrait) share top and bottom edges, the section has no CTA, the steps take three equal rows joined by a continuous line and a single straight portrait (no frame, no radius) fills the row; the content is capped at 80rem; `tests/e2e/viewport-fit.spec.ts` measures it.
 - The section is labelled by its heading (`aria-labelledby`). Motion: the photo reveals with `clip-path` and has a scrubbed inner parallax (`src/scripts/motion/about.ts`).
 - ImageBackground supports overlay, opacity, content position and image focal point.
 - Uses semantic section markup and a heading hierarchy consistent with the page.

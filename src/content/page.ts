@@ -1,7 +1,7 @@
 import type { Page } from "@/types/page";
 import type { Service } from "@/types/services";
 import heroPhoto from "@/assets/images/hero/hero-photo.webp";
-import aboutPortrait from "@/assets/images/about/about-portrait.webp";
+import aboutPortrait from "@/assets/images/about/about-portrait.jpg";
 import bridalGlam from "@/assets/images/services/bridal-glam.webp";
 import balayageArt from "@/assets/images/services/balayage-art.webp";
 import eventsGlam from "@/assets/images/services/events-glam.webp";
@@ -90,22 +90,20 @@ export const page = {
   hero: {
     eyebrow: "Saint Aure",
     titleLines: [
-      [{ text: "El cabello que" }],
-      [{ text: "imaginaste,", accent: true }, { text: " en" }],
-      [{ text: "las manos que lo" }],
-      [{ text: "hacen realidad" }],
+      [{ text: "Vos ya sos" }],
+      [{ text: "icónica,", accent: true }, { text: " yo me" }],
+      [{ text: "encargo de" }],
+      [{ text: "que se note" }],
     ],
-    description:
-      "16 años de experiencia. Atención presencial y a domicilio en Rosario, Roldán y Baigorria.",
     image: {
       src: heroPhoto,
       alt: "Mujer de espaldas con cabello largo ondulado y reflejos caramelo",
     },
     primaryAction: {
-      label: "Consultar por WhatsApp",
+      label: "Book your glam",
       whatsapp: { message: whatsappMessage },
     },
-    secondaryAction: { label: "Ver trabajos", href: "#gallery" },
+    secondaryAction: { label: "Explore my art", href: "#gallery" },
   },
 
   sections: [
@@ -148,11 +146,6 @@ export const page = {
       quoteAccent: "escuchar qué querés",
       quoteAuthor: "Tomás Mooney",
       quoteRole: "Peluquero · Rosario, Roldán y Baigorria",
-      action: {
-        label: "Escribir por WhatsApp",
-        whatsapp: { message: whatsappMessage },
-        variant: "primary",
-      },
     },
     {
       type: "services",

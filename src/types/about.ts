@@ -1,4 +1,3 @@
-import type { Action } from "./action";
 import type { Image } from "./image";
 
 export interface AboutStep {
@@ -23,5 +22,4 @@ export interface About {
   quoteAccent?: string;
   quoteAuthor: string;
   quoteRole?: string;
-  action?: Action;
 }

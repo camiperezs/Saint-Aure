@@ -1,18 +1,4 @@
 @layer components {
-  .about .button--primary,
-  [data-theme="dark"] .about .button--primary {
-    background-image: none;
-    border-radius: var(--preset-button-radius);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .about .button--primary:hover:not(:disabled, [aria-disabled="true"]) {
-      background-color: var(--color-action-primary-hover);
-      filter: none;
-      box-shadow: none;
-    }
-  }
-
   .about {
     padding-block: var(--section-padding);
   }
@@ -239,7 +225,7 @@
   @media (min-width: 64rem) {
     .about__grid {
       grid-template-columns:
-        minmax(0, 5fr) minmax(0, 2.7fr)
+        minmax(0, 5fr) minmax(0, 2fr)
         minmax(0, 5.3fr);
       gap: clamp(1.5rem, 3vw, 3rem);
       align-items: stretch;
@@ -249,11 +235,6 @@
       aspect-ratio: auto;
       max-inline-size: none;
       min-block-size: 16rem;
-    }
-
-    .about__steps {
-      grid-auto-rows: auto;
-      align-content: space-between;
     }
   }
 
