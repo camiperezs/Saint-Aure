@@ -56,41 +56,42 @@ const services: Service[] = [
       alt: "Peinado semirrecogido de fiesta",
     },
     category: "Eventos",
-    duration: "60–120 min",
+    duration: "1–2 hs",
     modality: "Presencial o a domicilio",
     includes: "asesoramiento previo y peinado personalizado según tu estilo.",
     actionLabel: "Steal the Show!",
   },
   {
     id: "color-glow",
-    title: "Color Tono & Brillo",
+    title: "Color & Glow",
     description:
       "Color personalizado para darle nueva vida a tu cabello. Más brillo, más intención y un resultado que hable de vos.",
     image: {
       src: colorGlow,
       alt: "Cabello largo en capas, color cobrizo intenso y brillante, visto de espaldas",
     },
-    category: "Tono & Brillo",
+    category: "Color",
     duration: "Desde 60 min",
     modality: "Presencial",
     includes:
       "diagnóstico, elección del tono ideal y asesoramiento de mantenimiento.",
-    actionLabel: "Color Me Iconic",
+    actionLabel: "Basic? Never",
   },
   {
     id: "sleek-hair",
     title: "Sleek Hair",
     description:
-      "Tratamientos de alisado que reducen el frizz y dejan el cabello dócil por meses.",
+      "Frizz? Not in my world, babe. Que tu vida sea un caos, pero jamás tu pelo. Suavidad que enamora, brillo que hipnotiza y un liso que se convierte en tu nuevo capricho.",
     image: {
       src: sleekHair,
       alt: "Cabello largo, lacio, rubio miel y con brillo, visto de espaldas",
     },
-    category: "Textura",
+    category: "Alisados",
     duration: "2–4 hs según largo",
     modality: "Presencial",
-    includes: "control de frizz",
-    actionLabel: "I do! Darling",
+    includes:
+      "diagnóstico previo y recomendación personalizada según tu tipo de cabello.",
+    actionLabel: "Too Glam To Frizz!",
   },
 ];
 
