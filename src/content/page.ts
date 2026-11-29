@@ -36,14 +36,14 @@ const services: Service[] = [
     id: "balayage-art",
     title: "Balayage Art",
     description:
-      "Iluminación a mano alzada que se funde con tu color natural y crece sin marcas.",
+      "Luz, dimensión y un balayage hecho con intención. Un resultado elegante que se funde con tu base natural y crece de manera armoniosa.",
     image: {
       src: balayageArt,
       alt: "Melena con balayage rubio miel",
     },
     category: "Iluminación",
     modality: "Presencial",
-    includes: "diagnóstico previo",
+    includes: "diagnóstico previo y diseño personalizado de color.",
   },
   {
     id: "events-glam",
