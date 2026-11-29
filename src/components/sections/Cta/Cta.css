@@ -1,32 +1,12 @@
 @layer components {
-  /* Una pantalla de alto en escritorio, como Services y Gallery: el header
-     va encima y el contenido queda centrado en vertical. */
   .cta {
-    position: relative;
-    overflow: clip;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: var(--section-spacing-compact);
-  }
-
-  /* Resplandor dorado detrás del teléfono, para que la sección no quede vacía. */
-  .cta::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: -10%;
-    inline-size: min(70rem, 90%);
-    pointer-events: none;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent-text) 20%, transparent),
-      transparent
-    );
+    padding-block: var(--section-padding-content);
   }
 
   .cta__grid {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-fluid-md);
@@ -40,14 +20,14 @@
     min-inline-size: 0;
   }
 
-  /* El boceto no lleva filete bajo el título (igual que Gallery). */
   .cta .section-title--accent .section-title__heading::after {
     content: none;
   }
 
   @media (min-width: 52rem) {
     .cta {
-      min-block-size: 100svh;
+      min-block-size: var(--section-screen-min);
+      padding-block: var(--section-padding-screen);
     }
 
     .cta__grid {

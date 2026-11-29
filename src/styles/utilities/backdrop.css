@@ -34,5 +34,10 @@
       56rem 40rem at 70% 430svh,
       color-mix(in srgb, var(--glow-soft) 60%, transparent),
       transparent 70%
+    ),
+    radial-gradient(
+      60rem 46rem at 82% calc(100% - 50svh),
+      color-mix(in srgb, var(--glow-core) 60%, transparent),
+      transparent 70%
     );
 }

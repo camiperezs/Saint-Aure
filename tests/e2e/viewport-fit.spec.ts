@@ -10,9 +10,9 @@ const SECTIONS = [
   { name: "hero", selector: ".hero", underHeader: true },
   { name: "About", selector: "#about" },
   { name: "Services", selector: "#services", underHeader: true, fill: true },
-  { name: "Gallery", selector: "#gallery", underHeader: true },
+  { name: "Gallery", selector: "#gallery", underHeader: true, fill: true },
   { name: "Stats", selector: "#stats", maxViewport: 0.6 },
-  { name: "Cta", selector: "#cta", underHeader: true },
+  { name: "Cta", selector: "#cta", underHeader: true, fill: true },
 ];
 
 for (const screen of SCREENS) {

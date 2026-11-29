@@ -64,7 +64,12 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: esos tres CSS (en Gallery, los colores del lightbox pasan a tokens), `viewport-fit.spec.ts`. Si el banner necesita otro marcado, `Stats/Stats.astro`.
 - **Verificación**: lo de siempre más `npx playwright test viewport-fit`. Capturas de página completa de principio a fin, claro y oscuro. Revisar especialmente Services → Stats → Gallery.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así, para las etapas siguientes:
+  - Stats ya no lleva `data-theme="dark"` (decisión de Camila en la sesión): sigue el tema de la página. Sin fondo propio, `padding-block: var(--section-padding-content)`, filetes `--color-accent-border` arriba y abajo y tarjetas con `--surface-panel-bg` (velo traslúcido). Las cifras van en degradé de `--color-accent-text` y el destello usa `--color-accent-text`. Mide 436 / 488 / 528 px (57 %, 54 %, 49 % de la pantalla).
+  - Gallery: `min-block-size: var(--section-screen-min)` y `padding-block: var(--section-padding-screen)`. El lightbox sigue siempre oscuro, con `--lightbox-ink` (`neutral-0`), `--lightbox-night` (`neutral-950`) y `color-mix()`; ya no tiene hex ni `rgb()`.
+  - Cta: sin `::before`. El resplandor detrás del teléfono es un sexto glow de `.backdrop` anclado a `calc(100% - 50svh)` (el final de `<main>`). En escritorio, pantalla completa con `--section-padding-screen`; en móvil, `--section-padding-content`.
+  - `viewport-fit.spec.ts`: `fill: true` también en Gallery y Cta.
+  - Los CSS de Stats, Gallery y Cta quedaron sin comentarios.
 
 ### Etapa 4: Imágenes por sección
 

@@ -11,12 +11,7 @@ const { id = "stats", eyebrow, title, titleAccent, items } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
-<section
-  id={id}
-  aria-labelledby={titleId}
-  class="section stats"
-  data-theme="dark"
->
+<section id={id} aria-labelledby={titleId} class="section stats">
   <Container size="wide" class="stats__inner">
     <SectionTitle
       id={titleId}
