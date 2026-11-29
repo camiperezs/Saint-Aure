@@ -3,6 +3,7 @@ import type { Image } from "./image";
 
 export interface GalleryItem {
   image: Image;
+  category?: string;
   title?: string;
   description?: string;
   aspectRatio?: "1/1" | "4/5" | "4/3" | "3/4" | "16/9";
@@ -17,11 +18,12 @@ export interface GalleryLabels {
 
 export interface Gallery {
   type: "gallery";
-  variant: "grid" | "masonry" | "portfolio";
+  variant: "grid" | "masonry" | "portfolio" | "mosaic";
   eyebrow?: string;
   title: string;
   description?: string;
   images: GalleryItem[];
   lightbox?: boolean;
   action?: Action;
+  handle?: string;
 }

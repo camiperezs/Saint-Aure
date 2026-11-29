@@ -33,7 +33,7 @@ export const catalog: CatalogEntry[] = [
   ...variants("process", ["steps", "timeline"]),
   ...sectionsOf("video").map((section) => ({ label: "video", section })),
   ...variants("testimonials", ["cards", "carousel"]),
-  ...variants("gallery", ["grid", "masonry", "portfolio"]),
+  ...variants("gallery", ["grid", "masonry", "portfolio", "mosaic"]),
   ...variants("faq", ["accordion", "grid"]),
   ...variants("location", ["map", "information"]),
   ...variants("contact", ["split", "centered", "form"]),

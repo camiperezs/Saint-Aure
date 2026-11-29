@@ -1,9 +1,11 @@
 ---
 import type { Gallery, GalleryLabels } from "@/types/gallery";
+import Actions from "@/components/ui/Actions/Actions.astro";
+import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import { imageSizes } from "@/utils/image-sizes";
-import SectionShell from "../SectionShell.astro";
+import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./Gallery.css";
 
 type Props = Gallery & { id?: string; labels: GalleryLabels };
@@ -17,8 +19,12 @@ const {
   images,
   lightbox = true,
   action,
+  handle,
   labels,
 } = Astro.props;
+
+const mosaic = variant === "mosaic";
+const titleId = `${id}-title`;
 
 const imageClass = (ratio?: string) =>
   ratio
@@ -29,106 +35,139 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
   typeof src === "string" ? src : src.src;
 ---
 
-<SectionShell
+<section
   id={id}
-  class={`gallery gallery--${variant}`}
-  eyebrow={eyebrow}
-  title={title}
-  description={description}
-  action={action}
+  aria-labelledby={titleId}
+  class={`section gallery gallery--${variant}`}
 >
-  <div data-gallery={lightbox ? "" : undefined}>
-    <div class="gallery__viewport" data-gallery-viewport>
-      <ul class="gallery__items" role="list">
-        {images.map((item, index) => {
-          const caption = [item.title, item.description]
-            .filter(Boolean)
-            .join(" — ");
+  <Container size={mosaic ? "wide" : "standard"} class="gallery__inner">
+    <div class="gallery__head">
+      <SectionTitle
+        id={titleId}
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+        accent={mosaic}
+      />
+    </div>
+    <div class="gallery__body" data-gallery={lightbox ? "" : undefined}>
+      <div class="gallery__viewport" data-gallery-viewport>
+        <ul class="gallery__items" role="list">
+          {images.map((item, index) => {
+            const caption = [item.title, item.description]
+              .filter(Boolean)
+              .join(" — ");
 
-          return (
-            <li>
-              <figure class="gallery__item">
-                {lightbox ? (
-                  <a
-                    class="gallery__trigger"
-                    href={fullSource(item.image.src)}
-                    data-lightbox-index={index}
-                    data-caption={caption}
-                  >
-                    <span class="visually-hidden">{labels.open}:</span>
+            return (
+              <li>
+                <figure class="gallery__item">
+                  {lightbox ? (
+                    <a
+                      class="gallery__trigger"
+                      href={fullSource(item.image.src)}
+                      data-lightbox-index={index}
+                      data-caption={caption}
+                    >
+                      <span class="visually-hidden">{labels.open}:</span>
+                      <Media
+                        image={item.image}
+                        class={imageClass(item.aspectRatio)}
+                        sizes={imageSizes.column}
+                      />
+                    </a>
+                  ) : (
                     <Media
                       image={item.image}
                       class={imageClass(item.aspectRatio)}
                       sizes={imageSizes.column}
                     />
-                  </a>
-                ) : (
-                  <Media
-                    image={item.image}
-                    class={imageClass(item.aspectRatio)}
-                    sizes={imageSizes.column}
-                  />
-                )}
-                {(item.title || item.description) && (
-                  <figcaption class="gallery__caption">
-                    {item.title && (
-                      <span class="gallery__title">{item.title}</span>
-                    )}
-                    {item.description && <span>{item.description}</span>}
-                  </figcaption>
-                )}
-              </figure>
+                  )}
+                  {(item.category || item.title || item.description) && (
+                    <figcaption class="gallery__caption">
+                      {item.category && (
+                        <span class="gallery__category">{item.category}</span>
+                      )}
+                      {item.title && (
+                        <span class="gallery__title">{item.title}</span>
+                      )}
+                      {item.description && <span>{item.description}</span>}
+                    </figcaption>
+                  )}
+                </figure>
+              </li>
+            );
+          })}
+          {mosaic && action && "href" in action && (
+            <li>
+              <a
+                class="gallery__more"
+                href={action.href}
+                target={action.target}
+                rel={action.rel}
+              >
+                <Icon name="instagram" />
+                <span class="gallery__more-label">
+                  {action.label}
+                  <Icon name="arrow-right" />
+                </span>
+                {handle && <span class="gallery__handle">{handle}</span>}
+              </a>
             </li>
-          );
-        })}
-      </ul>
-    </div>
-    {variant === "portfolio" && (
-      <span
-        class="gallery__progress"
-        data-gallery-progress
-        aria-hidden="true"
-      />
-    )}
+          )}
+        </ul>
+      </div>
+      {variant === "portfolio" && (
+        <span
+          class="gallery__progress"
+          data-gallery-progress
+          aria-hidden="true"
+        />
+      )}
 
-    {lightbox && (
-      <dialog class="lightbox" aria-label={title} data-lightbox>
-        <div class="lightbox__toolbar">
-          <button
-            class="lightbox__button"
-            type="button"
-            aria-label={labels.close}
-            data-lightbox-close
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-        <figure class="lightbox__figure">
-          <img class="lightbox__image" alt="" data-lightbox-image />
-          <figcaption class="lightbox__caption" data-lightbox-caption hidden />
-        </figure>
-        <div class="lightbox__navigation">
-          <button
-            class="lightbox__button"
-            type="button"
-            aria-label={labels.previous}
-            data-lightbox-prev
-          >
-            <Icon name="arrow-left" />
-          </button>
-          <button
-            class="lightbox__button"
-            type="button"
-            aria-label={labels.next}
-            data-lightbox-next
-          >
-            <Icon name="arrow-right" />
-          </button>
-        </div>
-      </dialog>
-    )}
-  </div>
-</SectionShell>
+      {lightbox && (
+        <dialog class="lightbox" aria-label={title} data-lightbox>
+          <div class="lightbox__toolbar">
+            <button
+              class="lightbox__button"
+              type="button"
+              aria-label={labels.close}
+              data-lightbox-close
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          <figure class="lightbox__figure">
+            <img class="lightbox__image" alt="" data-lightbox-image />
+            <figcaption
+              class="lightbox__caption"
+              data-lightbox-caption
+              hidden
+            />
+          </figure>
+          <div class="lightbox__navigation">
+            <button
+              class="lightbox__button"
+              type="button"
+              aria-label={labels.previous}
+              data-lightbox-prev
+            >
+              <Icon name="arrow-left" />
+            </button>
+            <button
+              class="lightbox__button"
+              type="button"
+              aria-label={labels.next}
+              data-lightbox-next
+            >
+              <Icon name="arrow-right" />
+            </button>
+          </div>
+        </dialog>
+      )}
+    </div>
+    {action && !mosaic && <Actions actions={[action]} />}
+  </Container>
+</section>
 
 <script>
   import { initLightbox } from "@/scripts/lightbox";

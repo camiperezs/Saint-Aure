@@ -157,125 +157,6 @@ export const page = {
       services,
     },
     {
-      type: "gallery",
-      variant: "portfolio",
-      eyebrow: "Portfolio",
-      title: "El trabajo habla solo",
-      description:
-        "Click en cualquier imagen para expandir en alta resolución editorial.",
-      lightbox: true,
-      images: [
-        {
-          image: {
-            src: "/works/peinado.webp",
-            width: 1279,
-            height: 1600,
-            alt: "Recogido con ondas sueltas visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/total-blond/total-blond.webp",
-            width: 1088,
-            height: 1600,
-            alt: "Rubio total liso, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/corte/corte.webp",
-            width: 1281,
-            height: 1600,
-            alt: "Corte en capas con color cobrizo, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/corte/corte-02.webp",
-            width: 1284,
-            height: 1590,
-            alt: "Corte en capas y ondas largas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage.webp",
-            width: 1284,
-            height: 1586,
-            alt: "Balayage rubio con ondas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-02.webp",
-            width: 1284,
-            height: 1585,
-            alt: "Balayage dorado con ondas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-04.webp",
-            width: 1284,
-            height: 1586,
-            alt: "Balayage con ondas largas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-05.webp",
-            width: 1284,
-            height: 1595,
-            alt: "Balayage luminoso con ondas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-06.webp",
-            width: 1284,
-            height: 1593,
-            alt: "Balayage rubio claro con ondas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-08.webp",
-            width: 1122,
-            height: 1402,
-            alt: "Balayage con reflejos dorados, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/balayge/balayage-bronde.webp",
-            width: 1086,
-            height: 1448,
-            alt: "Balayage bronde con ondas, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-        {
-          image: {
-            src: "/works/ojo-de-tigre/ojo-de-tigre.webp",
-            width: 1086,
-            height: 1448,
-            alt: "Ojo de tigre con reflejos cálidos, visto desde atrás",
-          },
-          aspectRatio: "4/5",
-        },
-      ],
-    },
-    {
       type: "stats",
       variant: "ruled",
       eyebrow: "Saint Aure en números",
@@ -298,6 +179,72 @@ export const page = {
           description: "En tu espacio o en el nuestro",
         },
       ],
+    },
+    {
+      type: "gallery",
+      variant: "mosaic",
+      eyebrow: "Portfolio",
+      title: "El trabajo habla solo",
+      lightbox: true,
+      images: [
+        {
+          image: {
+            src: "/works/balayge/balayage.webp",
+            width: 1284,
+            height: 1586,
+            alt: "Balayage rubio con ondas, visto desde atrás",
+          },
+          category: "Balayage",
+          title: "Balayage rubio con ondas",
+        },
+        {
+          image: {
+            src: "/works/peinado.webp",
+            width: 1279,
+            height: 1600,
+            alt: "Recogido con ondas sueltas visto desde atrás",
+          },
+          category: "Peinado",
+          title: "Recogido con ondas sueltas",
+        },
+        {
+          image: {
+            src: "/works/ojo-de-tigre/ojo-de-tigre.webp",
+            width: 1086,
+            height: 1448,
+            alt: "Ojo de tigre con reflejos cálidos, visto desde atrás",
+          },
+          category: "Color",
+          title: "Ojo de tigre",
+        },
+        {
+          image: {
+            src: "/works/corte/corte-02.webp",
+            width: 1284,
+            height: 1590,
+            alt: "Corte en capas y ondas largas, visto desde atrás",
+          },
+          category: "Corte",
+          title: "Corte en capas y ondas largas",
+        },
+        {
+          image: {
+            src: "/works/balayge/balayage-02.webp",
+            width: 1284,
+            height: 1585,
+            alt: "Balayage dorado con ondas, visto desde atrás",
+          },
+          category: "Balayage",
+          title: "Balayage dorado",
+        },
+      ],
+      action: {
+        label: "Ver más en Instagram",
+        href: "https://www.instagram.com/saintaure.ros/?hl=es",
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+      handle: "@saintaure.ros",
     },
     {
       type: "cta",

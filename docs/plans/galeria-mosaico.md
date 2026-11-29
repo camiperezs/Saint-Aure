@@ -30,7 +30,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/galeria-mo
 - **Archivos**: `src/types/gallery.ts` (variante `mosaic`, `category`, `handle`), `Gallery.astro`, `Gallery.css`, `src/dev/catalog.ts`, `src/content/page.ts` (variante `mosaic`, 5 imágenes con `category` y `title`, `action` de Instagram con `handle`, sacar `description` y el título viejo según D9), ícono de Instagram si falta.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`. Catálogo `/dev/components` y la página real a 375 y 1280 px, y también 1920×1080, en claro y oscuro. Medir que la sección mide ≤ `100svh` en desktop y mirar las capturas. Contraste de las etiquetas en ambos temas (`npm run check:contrast` si se tocaron tokens).
 - **Modelo sugerido**: Opus (diseño visual fiel a un boceto).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: `Gallery.astro` pasó a tener su propia `<section>` (ya no usa `SectionShell`) y el recuadro de Instagram usa el ícono `arrow-right` en vez del glifo «→». El nombre del handle usa `--text-body`. Las variantes `grid`/`masonry` siguen; `portfolio` sigue hasta la etapa 3.
 
 ### Etapa 2: Ampliación con lupa
 

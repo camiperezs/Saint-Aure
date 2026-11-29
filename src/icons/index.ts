@@ -4,6 +4,7 @@ import arrowRight from "./arrow-right.svg?raw";
 import check from "./check.svg?raw";
 import clock from "./clock.svg?raw";
 import close from "./close.svg?raw";
+import instagram from "./instagram.svg?raw";
 import link from "./link.svg?raw";
 import mail from "./mail.svg?raw";
 import mapPin from "./map-pin.svg?raw";
@@ -20,6 +21,7 @@ export const icons = {
   check,
   clock,
   close,
+  instagram,
   link,
   mail,
   "map-pin": mapPin,
