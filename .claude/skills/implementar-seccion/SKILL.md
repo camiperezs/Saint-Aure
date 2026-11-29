@@ -20,6 +20,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
 ### 2. La sección entra en una pantalla
 
+- Qué secciones ocupan la pantalla completa y cuáles miden lo que su contenido necesita lo define `docs/plans/composicion-landing.md`. Pantalla completa es `min-block-size: 100svh` con el contenido centrado y con márgenes propios; nunca una sección pegada a los bordes. Ninguna sección pinta un fondo plano propio: el fondo es continuo (D1 del plan).
 - Alto de la sección menor o igual a `100svh` menos el alto del header, medido a **1366×768** (el piso). Tiene que cumplirse también a 1440×900 y 1920×1080, en claro y oscuro, con zoom al 100 %.
 - Se logra con el relleno vertical y los tamaños de la escala compartida (regla 3), no con textos más chicos solo en esa sección ni con `overflow: hidden`.
 - Se mide, no se estima. Con Playwright: `section.getBoundingClientRect().height` contra `innerHeight - header`. Cada sección corregida se suma a `tests/e2e/viewport-fit.spec.ts`.
@@ -47,6 +48,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 ### 6. Sencillez
 
 - Un componente con su CSS, el contenido en `page.ts` y un tipo en `src/types/` con solo los campos que se usan.
+- Sin comentarios en el código (CSS, `.astro`, `.ts`, `.js`, configuración), ni los que parezcan útiles. Sin colores hexadecimales ni `rgb()` fuera de la paleta de `site.ts`: se usan los tokens `--color-*` y `color-mix()`. Sin estilos en línea.
 - Sin banderas de configuración "por si acaso", sin helpers de un solo uso, sin capas de abstracción. Se prefiere repetir tres líneas antes que inventar una utilidad.
 - Reglas de arquitectura que siguen vigentes: tokens semánticos, estilos en `@layer components`, sin atributos `style=""` (CSP), claro y oscuro con paleta propia, WCAG 2.2 AA.
 

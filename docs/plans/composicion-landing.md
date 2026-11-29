@@ -1,0 +1,92 @@
+# Composición de la landing
+
+Alcance: **plantilla** (componentes, estilos, tokens, tests) y **cliente** (`page.ts`, `src/assets/images/`, `public/`). Saint Aure es el único cliente de este repositorio.
+
+Problema: el hero y las cinco secciones se resolvieron una por una, cada una con su alto, su relleno y su fondo. Se leen como plantillas distintas apiladas: `min-block-size: 100svh` en Services, Gallery y Cta, rellenos propios en cada una, fondos planos sin relación (solo el hero tiene glows) y cortes secos entre secciones.
+
+## Orden y alto de las secciones
+
+| Orden | Sección               | Componente | Alto                                                              |
+| ----- | --------------------- | ---------- | ----------------------------------------------------------------- |
+| 1     | Hero                  | `Hero`     | Pantalla completa                                                 |
+| 2     | Sobre mí              | `About`    | Lo que mida su contenido                                          |
+| 3     | Servicios             | `Services` | Pantalla completa                                                 |
+| 4     | Trayectoria (banner)  | `Stats`    | Lo que mida; banner bajo, alrededor de media pantalla como máximo |
+| 5     | El trabajo habla solo | `Gallery`  | Pantalla completa                                                 |
+| 6     | Contacto              | `Cta`      | Pantalla completa                                                 |
+
+## Decisiones
+
+- **D1 — Fondo continuo (opción A).** Una sola capa de fondo detrás de todo `<main>`, que continúa el lenguaje del hero (glows dorados) hacia abajo y se apaga de forma gradual. Las secciones no pintan fondo propio. Se acabó la alternancia `background` / `background-alt` entre secciones. Si una sección necesita separarse (por ejemplo el banner), lo hace con borde fino (`--color-border-subtle`) o un velo traslúcido, nunca con un color plano distinto.
+- **D2 — "Pantalla completa" significa `min-block-size: 100svh` con el contenido centrado y con márgenes propios.** El contenido tiene que caber en una pantalla a 1366×768 (se mantiene la regla 2 de `implementar-seccion`, ver D8) y llevar relleno vertical suficiente para no verse pegado a los bordes ni al header. "Lo que mida" significa sin `min-block-size`, con el relleno estándar.
+- **D3 — Un solo ritmo vertical.** Todas las secciones usan los mismos tokens de relleno de `src/styles/tokens/spacing.css`. Se agregan tokens para "sección de pantalla completa" y "sección de contenido" y se eliminan los `clamp()` propios de cada sección. El hero conserva su alto propio por ser la apertura.
+- **D4 — Todo color sale de la paleta.** Ningún hex ni `rgb()`/`rgba()` fuera de `src/config/site.ts` (que es donde se define la paleta). Los colores de `hero-tokens.css`, el lightbox de Gallery, `hero-dust.ts`, `HeroOrbit.css`, `HeroButton.css`, `borders.css`, `themes/dark.css` y `Stats.css` pasan a `color-mix()` sobre los tokens `--color-*`. Los glows del hero se vuelven tokens compartidos (`--glow-*`) que usa también el fondo continuo.
+- **D5 — Sin estilos en línea.** Ningún atributo `style=""` en `.astro` ni asignaciones a `element.style` en scripts (CSP). Hoy `grep` no encuentra atributos; la etapa 5 lo comprueba también en scripts.
+- **D6 — Sin comentarios en todo el proyecto**, ni siquiera los útiles: CSS, `.astro`, `.ts`, `.js`, `.mjs`, `.yml`, `.toml`, `.json5`. Aplica a lo que se escriba en cada etapa desde ahora. La limpieza de lo existente (~100 comentarios en 40 archivos) es la etapa 5. Atención: los scripts de `src/scripts/inline/` llevan hash en la CSP, así que al quitarles comentarios hay que recomprobar la build y los tests de CSP.
+- **D7 — Imágenes por sección, sin nombres originales.** Todas las imágenes que usa la página van a `src/assets/images/<seccion>/` (`hero/`, `about/`, `services/`, `gallery/`) con nombres que digan qué son y se importan desde `page.ts`. `public/works/` desaparece. Lo que no se usa y es original de la clienta (los `WhatsApp Image…`, `hero-v2.png`, `logo.png`, `cc22ef70….jpg`, el resto de fotos sin usar) se mueve a `design/originals/` (fuera de `public/`, no se publica). `public/brand/logo.webp` queda donde está porque lo usan `site.ts` y el manifest. Actualiza la regla 7 de `implementar-seccion`.
+- **D8 — Regla 2 de `implementar-seccion` corregida** (ya aplicado en la sesión de planificación): una sección entra en una pantalla; la pantalla completa solo la piden las secciones de la tabla de arriba, y las demás miden lo que su contenido necesita. La regla 4 de "sin comentarios" también se agregó.
+- **D9 — Revisión por página entera.** La verificación de cada etapa incluye captura de página completa a 1366×768, 1440×900 y 1920×1080 (claro y oscuro) mirando las uniones entre secciones, no solo cada sección por separado.
+
+## Plan por etapas
+
+Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicion-landing.md <número>`.
+
+### Etapa 1: Tokens y fondo continuo
+
+- **Objetivo**: existe una capa de fondo común detrás de `<main>` que continúa el glow del hero hacia abajo, y el hero termina fundiéndose con ella. Los tokens de relleno y de alto de sección están definidos. Los colores del hero son tokens de la paleta.
+- **Leer antes**: D1, D3, D4, D6; skill `landing-design`; `implementar-seccion` (reglas 2 y 3); `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/components/sections/Hero/Hero.css`, `Hero/hero-tokens.css`, `src/styles/tokens/spacing.css`, `src/styles/tokens/surfaces.css`, `src/styles/themes/light.css` y `dark.css`.
+- **Archivos**: `src/styles/tokens/spacing.css` (tokens de sección), `src/styles/tokens/surfaces.css` (tokens `--glow-*`), `src/layouts/BaseLayout.astro` o `src/pages/index.astro` (capa de fondo), un CSS nuevo para esa capa en `src/styles/utilities/` o junto al layout, `Hero/hero-tokens.css`, `Hero/Hero.css`.
+- **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run check:contrast`, `npm run build`. En el navegador: hero + inicio de About a 1366×768 y 1920×1080, claro y oscuro; el corte entre ambos no se nota como línea.
+- **Modelo sugerido**: Opus (diseño visual y tokens).
+- **Estado**: Pendiente.
+
+### Etapa 2: About y Services
+
+- **Objetivo**: About mide lo que su contenido y Services ocupa la pantalla con márgenes equilibrados, ambos sin fondo propio y con el relleno común.
+- **Leer antes**: D1, D2, D3, D6, D9; skills `implementar-seccion` y `landing-design`; `About/About.astro` y `About.css`, `Services/Services.astro` y `Services.css`, `tests/e2e/viewport-fit.spec.ts`.
+- **Archivos**: los CSS de About y Services (quitar `background`, `min-block-size` propio y `clamp()` de relleno; usar los tokens de la etapa 1), `viewport-fit.spec.ts`.
+- **Verificación**: lo de siempre más `npx playwright test viewport-fit services` (rehacer la build antes). Capturas de página completa de hero → About → Services.
+- **Modelo sugerido**: Opus.
+- **Estado**: Pendiente.
+
+### Etapa 3: Stats, Gallery y Cta
+
+- **Objetivo**: Stats es un banner de alto propio, Gallery y Cta ocupan la pantalla con márgenes equilibrados, sin fondos planos propios. El glow del Cta sale del sistema de fondo y no de un `::before` suelto. La página completa se lee como una sola.
+- **Leer antes**: D1 a D4, D6, D9; skills `implementar-seccion` y `landing-design`; `Stats/Stats.css`, `Gallery/Gallery.css`, `Cta/Cta.css`.
+- **Archivos**: esos tres CSS (en Gallery, los colores del lightbox pasan a tokens), `viewport-fit.spec.ts`. Si el banner necesita otro marcado, `Stats/Stats.astro`.
+- **Verificación**: lo de siempre más `npx playwright test viewport-fit`. Capturas de página completa de principio a fin, claro y oscuro. Revisar especialmente Services → Stats → Gallery.
+- **Modelo sugerido**: Opus.
+- **Estado**: Pendiente.
+
+### Etapa 4: Imágenes por sección
+
+- **Objetivo**: las imágenes están en `src/assets/images/<seccion>/` con nombres claros, `page.ts` las importa, `public/works/` ya no existe y los originales sin usar están en `design/originals/`.
+- **Leer antes**: D7; `src/content/page.ts`, `src/types/image.ts`, `src/types/gallery.ts`, `src/components/ui/Media/Media.astro`, `src/utils/image-sizes.ts`; `grep` de `works/` en `docs/`, `README.md` y `tests/`.
+- **Archivos**: `public/works/*` (mover), `src/assets/images/*`, `design/originals/`, `src/content/page.ts`, y los tipos y componentes que hoy aceptan `src` como texto si hace falta que acepten `ImageMetadata` (Gallery y las tarjetas de Services). Documentación que nombra `public/works/`.
+- **Verificación**: lo de siempre, `npm run build`, `npx playwright test` completo. Revisar que las imágenes de Gallery, Services y About se vean igual que antes. `grep -r "public/works\|/works/"` sin resultados fuera de `design/`.
+- **Modelo sugerido**: Sonnet (mover, renombrar y ajustar imports), salvo que los tipos pidan rediseño.
+- **Estado**: Pendiente.
+
+### Etapa 5: Sin comentarios, sin colores sueltos, sin estilos en línea
+
+- **Objetivo**: ningún comentario en el proyecto, ningún color fuera de la paleta y ningún estilo en línea.
+- **Leer antes**: D4, D5, D6. Obtener la lista con `grep` en lugar de leer archivos enteros: comentarios (`/\*`, `<!--`, `^\s*//`, `#` en yml/toml), colores (`#[0-9a-f]{3,8}`, `rgb(`, `rgba(`) fuera de `site.ts`, y `style=` / `.style.` en `src/`.
+- **Archivos**: todos los de `src/`, `tests/`, `scripts/`, `.github/workflows/ci.yml`, `netlify.toml`, `astro.config.mjs`, `eslint.config.js`, `playwright.config.ts`. Excepciones: `src/config/site.ts` conserva la paleta (es la fuente de los tokens) y los archivos de `.claude/skills/` (son documentación). Los `<!-- -->` y `//` dentro de textos de `src/content/legal/` no son comentarios.
+- **Verificación**: lo de siempre, `npm run build` y `npx playwright test` completo (los scripts inline cambian de hash: confirmar que la CSP y `consent`/`theme` siguen pasando), `npm run check:contrast`, `npm run check:launch`. `grep` final sin resultados.
+- **Modelo sugerido**: Sonnet.
+- **Estado**: Pendiente.
+
+### Etapa 6: Verificación global y cierre
+
+- **Objetivo**: la landing completa verificada como una sola página, tests actualizados y documentación al día.
+- **Leer antes**: D9; `tests/e2e/viewport-fit.spec.ts`, `docs/architecture/overview.md`, `README.md`, `.claude/skills/implementar-seccion/SKILL.md`.
+- **Archivos**: `tests/e2e/viewport-fit.spec.ts` (pantalla completa para Services, Gallery y Cta; "no más de una pantalla" para About y Stats), documentación de arquitectura y README, tabla de secciones de la skill.
+- **Verificación**: `npm run check`, `lint`, `format:check`, `build`, `npx playwright test` completo, `npm run check:launch`. Capturas de página completa a 1366×768, 1440×900, 1920×1080 y 390 px, en claro y oscuro, miradas de punta a punta.
+- **Modelo sugerido**: Opus.
+- **Estado**: Pendiente.
+
+## Retoques
+
+Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
+
+- (vacío)
