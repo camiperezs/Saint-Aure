@@ -150,7 +150,9 @@ for (const [width, height] of [
     const count = await items.count();
 
     for (let index = 0; index < count; index++) {
-      await items.nth(index).evaluate((element) => element.click());
+      await items
+        .nth(index)
+        .evaluate((element: HTMLElement) => element.click());
       const detail = page
         .locator(".services__item[data-open] .services__detail")
         .first();

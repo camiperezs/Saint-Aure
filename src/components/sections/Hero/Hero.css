@@ -145,8 +145,12 @@
       position: relative;
       inset: auto;
       block-size: auto;
-      inline-size: min(80vw, 31rem);
+      inline-size: min(80vw, 31rem, calc(40svh * 1132 / 1389));
       margin-inline: auto;
+    }
+
+    .hero__actions {
+      padding-inline-end: 4.5rem;
     }
 
     .hero__copy {

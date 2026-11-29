@@ -5,10 +5,12 @@
     inline-size: 2.75rem;
     block-size: 2.75rem;
     padding: 0;
-    border: 1px solid var(--hero-ring);
+    border: 1px solid
+      color-mix(in srgb, var(--color-accent-text) 30%, transparent);
     border-radius: 50%;
-    color: var(--color-text-secondary);
-    background: transparent;
+    color: var(--color-text-primary);
+    background: color-mix(in srgb, var(--color-background) 55%, transparent);
+    backdrop-filter: blur(8px);
     cursor: pointer;
     transition:
       color var(--duration-normal) var(--ease-standard),

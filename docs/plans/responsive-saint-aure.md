@@ -40,7 +40,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Archivos**: `Hero.css`, `HeroPause.css`, `tests/e2e/hero.spec.ts`.
 - **Verificación**: lo habitual más `npx playwright test hero`. Mirar el hero recién cargado a 390×844 y 360×640: "Explore my art" tiene que verse entero. Comprobar que el texto no se monta sobre la foto a 820 px.
 - **Modelo sugerido**: Opus (medidas con `--u` y composición).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Hasta 40 rem de ancho la foto se limita a 40 svh de alto y las acciones dejan libre el carril del botón flotante (`padding-inline-end: 4.5rem`), así que "Explore my art" baja debajo de "Book your glam" en vez de quedar tapado. A 390×844 las dos acciones se ven al cargar; a 360×640 quedan justo debajo de la primera pantalla (empiezan en 647 px) porque el texto solo ya ocupa unos 450 px, y se ven enteras al bajar. El botón de pausa lleva el borde de los botones del header y un velo translúcido. A 820 px el texto no se monta sobre la foto y a 1280×593 no se corta nada (el hero mide 640 px por el mínimo de 40 rem, D1), así que no se tocaron. Tests nuevos en `hero.spec`: el flotante no tapa las acciones a 360, 390, 820 y 1280×593, y las dos acciones entran a 390×844.
 
 ### Etapa 3: Botón flotante y header en todos los anchos
 
@@ -79,5 +79,3 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Estado**: Pendiente.
 
 ## Retoques
-
-- El botón flotante de WhatsApp tapa parte de "Explore my art" con el hero recién cargado en móvil (se resuelve en las etapas 2 y 3; anotado aquí por si se corta antes).
