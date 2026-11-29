@@ -11,6 +11,7 @@ export interface GalleryItem {
 
 export interface GalleryLabels {
   open: string;
+  view: string;
   close: string;
   previous: string;
   next: string;

@@ -39,7 +39,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/galeria-mo
 - **Archivos**: `src/scripts/lightbox.ts` (reescrito), `Gallery.astro` (markup del `dialog`), `Gallery.css` (estilos `lightbox__*`), `GalleryLabels` en `src/types/gallery.ts` y `src/config/site.ts` si hace falta una etiqueta nueva (por ejemplo «Ver trabajo»).
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`. Probar en el navegador a 375 y 1280 px, claro y oscuro: abrir, flechas, teclado, Esc, foco que vuelve a la miniatura, swipe, lupa solo con mouse, y que no aparezca el signo más en ningún lado. `npm run test:e2e -- interactions` (el test existente de lightbox debe seguir pasando; ajustar selectores si cambian).
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: `GalleryLabels` ganó `view` («Ver») para el `aria-label` de los segmentos. El dorado de la ampliación sale de `--color-brand-300` (igual en ambos temas). La lupa se posiciona con un desplazamiento de 18 px respecto del cursor y solo se muestra con `(hover:hover) and (pointer:fine)`. Verificado con capturas a 1280×720 y 390 px y `interactions.spec`; falta una pasada manual en tema claro y con swipe real.
 
 ### Etapa 3: Limpieza de portfolio y tests
 

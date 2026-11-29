@@ -158,6 +158,7 @@ export const site: SiteConfig = {
     },
     gallery: {
       open: "Ampliar imagen",
+      view: "Ver",
       close: "Cerrar",
       previous: "Imagen anterior",
       next: "Imagen siguiente",
