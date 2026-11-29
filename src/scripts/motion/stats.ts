@@ -2,10 +2,9 @@ import { gsap } from "gsap";
 import { duration, ease, stagger } from "./config";
 
 /**
- * Stats: los filetes se dibujan (`drawRules` sobre cada ítem), las cifras
- * cuentan (`countNumbers`) y el texto de cada ítem sube escalonado. La cifra de
- * texto (`kind: "text"`) no cuenta, solo se revela. El CSS deja ocultos los
- * textos bajo `has-motion`; el failsafe de motion-init.js los muestra.
+ * Stats: las cifras cuentan (`countNumbers`) y el texto de cada placa sube
+ * escalonado. El CSS deja ocultos los textos bajo `has-motion`; el failsafe de
+ * motion-init.js los muestra.
  */
 export function initStats(): void {
   document.querySelectorAll<HTMLElement>(".stats__item").forEach((item) => {

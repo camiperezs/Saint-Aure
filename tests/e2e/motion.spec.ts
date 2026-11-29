@@ -19,8 +19,6 @@ const REVEALED = [
   ".hero__photo",
 ];
 
-const PLACES = "Rosario, Roldán y Baigorria";
-
 /** Elementos del contenido que quedan invisibles (opacidad, visibilidad o clip-path). */
 async function hiddenContent(page: Page) {
   // La entrada del hero es CSS y corre también sin JS: se mide al terminar.
@@ -82,7 +80,7 @@ test.describe("sin JavaScript", () => {
     await expect(page.locator("html")).not.toHaveClass(/has-motion/);
     expect(await hiddenContent(page)).toEqual([]);
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", PLACES]),
+      expect.arrayContaining(["16+", "5", "3"]),
     );
   });
 });
@@ -99,7 +97,7 @@ test.describe("movimiento reducido", () => {
     await expect(page.locator("html")).not.toHaveClass(/has-motion/);
     expect(await hiddenContent(page)).toEqual([]);
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", PLACES]),
+      expect.arrayContaining(["16+", "5", "3"]),
     );
 
     // Sin pin ni scrub: ningún ScrollTrigger deja un espaciador en el DOM.
@@ -168,7 +166,7 @@ test.describe("movimiento normal", () => {
     await page.waitForTimeout(3000);
 
     expect((await stats(page)).map((value) => value.trim())).toEqual(
-      expect.arrayContaining(["16+", "5", PLACES]),
+      expect.arrayContaining(["16+", "5", "3"]),
     );
   });
 

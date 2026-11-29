@@ -1,49 +1,43 @@
 ---
 import type { Stats } from "@/types/stats";
-import SectionShell from "../SectionShell.astro";
+import Container from "@/components/ui/Container/Container.astro";
+import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./Stats.css";
 
 type Props = Stats & { id?: string };
 
-const {
-  id = "stats",
-  variant,
-  eyebrow,
-  title,
-  description,
-  items,
-  action,
-} = Astro.props;
+const { id = "stats", eyebrow, title, titleAccent, items } = Astro.props;
+
+const titleId = `${id}-title`;
 ---
 
-<SectionShell
+<section
   id={id}
-  class={`stats stats--${variant}`}
-  eyebrow={eyebrow}
-  title={title}
-  description={description}
-  action={action}
+  aria-labelledby={titleId}
+  class="section stats"
+  data-theme="dark"
 >
-  <ul class="stats__items" role="list">
-    {items.map((item) => (
-      <li
-        class="stats__item"
-        data-reveal-rule={variant === "ruled" ? "" : undefined}
-      >
-        <p
-          class:list={[
-            "stats__value",
-            item.kind === "text" && "stats__value--text",
-          ]}
-          data-count={item.kind === "text" ? undefined : ""}
-        >
-          {item.value}
-        </p>
-        <p class="stats__label">{item.label}</p>
-        {item.description && (
-          <p class="stats__description">{item.description}</p>
-        )}
-      </li>
-    ))}
-  </ul>
-</SectionShell>
+  <Container size="wide" class="stats__inner">
+    <SectionTitle
+      id={titleId}
+      eyebrow={eyebrow}
+      title={title}
+      titleAccent={titleAccent}
+      align="center"
+    />
+    <ul class="stats__items" role="list">
+      {items.map((item) => (
+        <li class="stats__item">
+          <p class="stats__value" data-count="">
+            {item.value}
+          </p>
+          <span class="stats__separator" aria-hidden="true"></span>
+          <p class="stats__label">{item.label}</p>
+          {item.description && (
+            <p class="stats__description">{item.description}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

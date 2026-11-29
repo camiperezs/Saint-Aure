@@ -60,7 +60,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/textos-y-s
 - **Archivos**: `src/types/stats.ts`, `Stats.astro`, `Stats.css`, `src/content/page.ts`, `src/dev/catalog.ts`, `README.md` (mención de variantes), `tests/e2e/viewport-fit.spec.ts` (suma Stats con el límite de D2), `src/scripts/motion/stats.ts` (quitar lo que dependía de `ruled` y de `kind: "text"`).
 - **Verificación**: `check`, `lint`, `format:check`, `build`, `npx playwright test viewport-fit motion`, `npm run check:contrast`. Capturas a 1366×768, 1440×900, 1920×1080 y 390 px, claro y oscuro, una al lado del boceto. Leer el `font-size` calculado de titular y texto. Aplicar el plan B de D2 solo si la altura no cumple.
 - **Modelo sugerido**: Opus (diseño visual fiel a boceto, medición).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Se quitó el uso de `SectionShell` (no pasa `align` ni `titleAccent`) y Stats usa `Container` + `SectionTitle` directamente; el tipo ganó `titleAccent?`. La cifra usa `--text-display` (no el heading) como en el boceto. Alto medido: 55 % de la pantalla a 1366×768, 52 % a 1440×900 y 47 % a 1920×1080 (tope 60 %, test en `viewport-fit`); a 390 px apila a una columna sin desborde. El plan B de D2 no hizo falta. Sin destello ni degradé de cifras (etapa 4).
 
 ### Etapa 4: Stats, detalle premium y cierre
 

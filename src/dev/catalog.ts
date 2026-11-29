@@ -27,7 +27,7 @@ export const catalog: CatalogEntry[] = [
   ...sectionsOf("about").map((section) => ({ label: "about", section })),
   ...variants("logos", ["row", "grid"]),
   ...sectionsOf("services").map((section) => ({ label: "services", section })),
-  ...variants("stats", ["row", "cards", "ruled"]),
+  ...sectionsOf("stats").map((section) => ({ label: "stats", section })),
   ...sectionsOf("pricing").map((section) => ({ label: "pricing", section })),
   ...variants("benefits", ["grid", "horizontal"]),
   ...variants("process", ["steps", "timeline"]),

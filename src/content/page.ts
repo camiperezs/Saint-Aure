@@ -163,25 +163,24 @@ export const page = {
     },
     {
       type: "stats",
-      variant: "ruled",
       eyebrow: "Saint Aure en números",
       title: "Una trayectoria que respalda cada servicio",
+      titleAccent: "cada servicio",
       items: [
         {
           value: "16+",
-          label: "años de experiencia",
+          label: "Años creando belleza",
           description: "Perfeccionamiento continuo desde 2008",
         },
         {
           value: "5",
-          label: "servicios",
-          description: "Peinado, color, tratamientos y más",
+          label: "Servicios",
+          description: "Cada uno pensado a medida de tu cabello",
         },
         {
-          value: "Rosario, Roldán y Baigorria",
-          kind: "text",
-          label: "Presencial y a domicilio",
-          description: "En tu espacio o en el nuestro",
+          value: "3",
+          label: "Zonas de atención",
+          description: "Rosario, Roldán y Baigorria, presencial y a domicilio",
         },
       ],
     },
