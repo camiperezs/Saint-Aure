@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MOTION_OK } from "./config";
 import { initAbout } from "./about";
-import { initMagnetic } from "./cta";
 import { initHeader } from "./header";
 import { initStats } from "./stats";
 import {
@@ -55,7 +54,3 @@ mm.add(MOTION_OK, () => {
     root.classList.remove("has-motion");
   };
 });
-
-mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () =>
-  initMagnetic(),
-);

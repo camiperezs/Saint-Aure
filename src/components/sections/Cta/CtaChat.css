@@ -76,8 +76,13 @@
     border-radius: var(--radius-xl);
   }
 
+  /* El botón de enviar queda quieto: sin el escalado al presionar. */
   .cta-chat__send {
     inline-size: 100%;
+  }
+
+  .cta-chat__send:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
   }
 
   @keyframes cta-online {

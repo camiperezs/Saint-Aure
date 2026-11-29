@@ -91,3 +91,5 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/cta-chat.m
 Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
 
 Aplicados (sesión de retoques): el fundido de la burbuja saliente se reemplazó por una entrada que sube desde abajo a la derecha y se asienta (320 ms, Web Animations API en `cta-prompts.ts`; con reduced-motion el texto cambia sin animación, y ya no existe la clase `is-fading`). Para darle vida: resplandor dorado detrás del teléfono, teléfono más grande (27 rem), hilo con fondo punteado y burbujas con el tamaño de texto del cuerpo, avatar de 3,25 rem con punto «en línea» pulsante, atajos más grandes y más aire entre texto y atajos.
+
+El botón de enviar quedó fijo: se eliminó el efecto magnético (`src/scripts/motion/cta.ts`, `initMagnetic` y el `translate` de `.button[data-magnetic]`) y el escalado al presionar. Esto reemplaza lo que decían D1 y D10 sobre conservar `initMagnetic`.
