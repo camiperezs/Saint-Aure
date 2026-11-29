@@ -56,7 +56,6 @@ export function getAppearanceStyles(appearance: SiteAppearance): string {
     }
   };
 
-  // Brand colors
   addScale("brand", colors.primary);
   addScale("secondary", colors.secondary);
   addScale("neutral", colors.neutral);

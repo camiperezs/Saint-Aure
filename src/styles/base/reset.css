@@ -1,16 +1,13 @@
-/* Box sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Default margins */
 * {
   margin: 0;
 }
 
-/* Document */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -23,7 +20,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Media */
 img,
 picture,
 video,
@@ -33,7 +29,6 @@ svg {
   max-width: 100%;
 }
 
-/* Form controls inherit typography */
 input,
 button,
 textarea,
@@ -42,7 +37,6 @@ select {
   color: inherit;
 }
 
-/* Avoid text overflow */
 p,
 h1,
 h2,

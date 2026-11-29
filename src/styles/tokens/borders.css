@@ -1,10 +1,8 @@
 :root {
-  /* Border widths */
   --border-width-subtle: 0.03125rem;
   --border-width-default: 0.0625rem;
   --border-width-strong: 0.125rem;
 
-  /* Border radius */
   --radius-none: 0;
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
@@ -13,7 +11,6 @@
   --radius-2xl: 1.5rem;
   --radius-pill: 9999px;
 
-  /* Shadows */
   --shadow-none: none;
 
   --shadow-subtle:
@@ -25,14 +22,12 @@
   --shadow-elevated:
     0 0.125rem 0.25rem rgb(0 0 0 / 6%), 0 0.75rem 2rem rgb(0 0 0 / 12%);
 
-  /* Semantic elevation */
   --elevation-base: 0;
   --elevation-raised: 1;
   --elevation-overlay: 2;
   --elevation-modal: 3;
   --elevation-toast: 4;
 
-  /* Preset defaults */
   --preset-section-spacing: var(--section-spacing-normal);
   --preset-grid-gap: var(--grid-gap-normal);
 

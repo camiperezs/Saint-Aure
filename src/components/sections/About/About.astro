@@ -26,7 +26,6 @@ const {
 
 const titleId = `${id}-title`;
 
-// Parte la cita en tres tramos si el énfasis existe; si no, se ignora.
 const accentAt = quoteAccent ? quote.indexOf(quoteAccent) : -1;
 const quoteBefore = accentAt >= 0 ? quote.slice(0, accentAt) : quote;
 const quoteEmphasis = accentAt >= 0 ? quoteAccent : undefined;

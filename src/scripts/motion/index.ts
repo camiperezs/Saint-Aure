@@ -1,7 +1,7 @@
 /**
  * Entrada del movimiento de Saint Aure (GSAP). Solo se carga en la home.
  * Todo vive dentro de `gsap.matchMedia()`: con movimiento reducido no se
- * registra nada y la página queda en su estado final. Ver docs/plans/motion-moderno.md.
+ * registra nada y la página queda en su estado final.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -57,7 +57,6 @@ mm.add(MOTION_OK, () => {
   };
 });
 
-// Efecto magnético: solo con puntero fino que soporta hover.
 mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () =>
   initMagnetic(),
 );

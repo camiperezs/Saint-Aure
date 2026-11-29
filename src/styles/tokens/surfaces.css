@@ -6,7 +6,6 @@
   --surface-panel-border: var(--color-border-default);
   --surface-panel-border-hover: var(--color-link);
 
-  /* Filete dorado: mismo trazo que el eyebrow del hero. */
   --surface-rule-color: var(--color-link);
   --surface-rule-size: 2rem;
 }

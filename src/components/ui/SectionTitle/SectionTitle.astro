@@ -27,7 +27,6 @@ const {
 
 const Heading = `h${level}` as const;
 
-// Parte el título en tres tramos si la subcadena existe; si no, se ignora.
 const accentAt = titleAccent ? title.indexOf(titleAccent) : -1;
 const before = accentAt >= 0 ? title.slice(0, accentAt) : title;
 const emphasis = accentAt >= 0 ? titleAccent : undefined;

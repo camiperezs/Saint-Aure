@@ -35,8 +35,6 @@
     text-wrap: pretty;
   }
 
-  /* Editorial accent: eyebrow flanked by hairlines, hairline under the heading.
-     The lines are decorative pseudo-elements, hidden from assistive tech. */
   .section-title--accent {
     --section-title-line: color-mix(
       in srgb,
@@ -67,7 +65,6 @@
     color: var(--color-accent-text);
   }
 
-  /* Título protagonista: liviano, mismo tamaño que el heading base. */
   .section-title--accent .section-title__heading {
     font-size: var(--text-heading);
     font-weight: 300;
@@ -110,6 +107,8 @@
   .motion-line-mask {
     padding-block-end: 0.14em;
     margin-block-end: -0.14em;
+    padding-inline: 0.12em;
+    margin-inline: -0.12em;
   }
 
   .has-motion .section-title[data-reveal-rule] {

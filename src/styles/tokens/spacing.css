@@ -1,5 +1,4 @@
 :root {
-  /* Base spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -14,14 +13,12 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* Fluid spacing */
   --space-fluid-sm: clamp(var(--space-4), 2vw, var(--space-8));
 
   --space-fluid-md: clamp(var(--space-6), 4vw, var(--space-12));
 
   --space-fluid-lg: clamp(var(--space-8), 6vw, var(--space-24));
 
-  /* Density: section spacing and grid gaps */
   --section-spacing-compact: clamp(2.5rem, min(6vw, 6svh), 5rem);
   --section-spacing-normal: clamp(3rem, min(7vw, 8svh), 7rem);
   --section-spacing-airy: clamp(3.5rem, min(10vw, 11svh), 9rem);

@@ -1,5 +1,4 @@
 :root {
-  /* Durations */
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-slow: 300ms;
@@ -9,7 +8,6 @@
   --duration-intent: 220ms;
   --duration-sheen: 1600ms;
 
-  /* Easing */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -18,7 +16,6 @@
   --ease-linear: linear;
   --ease-accordion: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Transitions */
   --transition-colors:
     color var(--duration-normal) var(--ease-standard),
     background-color var(--duration-normal) var(--ease-standard),
@@ -29,7 +26,6 @@
   --transition-opacity: opacity var(--duration-normal) var(--ease-standard);
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;

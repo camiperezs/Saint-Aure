@@ -1,14 +1,13 @@
 import type { SiteConfig } from "@/types/site";
 
 const description =
-  "Peinados para novias, balayage, colorimetría y alisados en Rosario, Roldán y Baigorria. 16 años de experiencia, atención presencial y a domicilio.";
+  "Peinados para novias, balayage, colorimetría y alisados en Rosario, Roldán y Baigorria. 16 años creando belleza, atención presencial y a domicilio.";
 
 export const site: SiteConfig = {
   name: "Saint Aure",
   url: "https://saintaure.com.ar",
   locale: "es-AR",
 
-  // Logo opcional (Header, Footer y JSON-LD). Sin logo se muestra el nombre.
   logo: {
     src: "/brand/logo.webp",
     alt: "Saint Aure",

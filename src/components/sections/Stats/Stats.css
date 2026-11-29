@@ -24,8 +24,6 @@
     list-style: none;
   }
 
-  /* Placa: marco exterior de 1px, marco interior a 8px (::before) y filete
-     dorado de 2px centrado arriba (::after). */
   .stats__item {
     position: relative;
     display: flex;

@@ -69,7 +69,6 @@ export function initLightbox(root: HTMLElement): void {
       );
     });
 
-  // Textos, contador, fondo y lupa de la foto `index`.
   const fill = (index: number) => {
     const position = (index + triggers.length) % triggers.length;
     const trigger = photoAt(position);
@@ -87,13 +86,11 @@ export function initLightbox(root: HTMLElement): void {
       segment.setAttribute("aria-current", String(at === position)),
     );
 
-    // Deja listas las vecinas para el próximo cambio.
     [position - 1, position + 1].forEach((neighbour) => {
       void preload(photoAt(neighbour)?.href);
     });
   };
 
-  // Carga la foto en la capa de atrás y devuelve esa capa ya decodificada.
   const load = async (layer: HTMLImageElement, index: number) => {
     const trigger = photoAt(index);
 
@@ -106,7 +103,6 @@ export function initLightbox(root: HTMLElement): void {
     await layer.decode().catch(() => undefined);
   };
 
-  // Primera foto: entrada escalonada.
   const open = async (index: number) => {
     const token = ++pending;
     busy = false;
@@ -163,7 +159,6 @@ export function initLightbox(root: HTMLElement): void {
     }
 
     shown = target;
-    // El contador solo cambia de número, sin desvanecerse.
     count.textContent = String(target + 1).padStart(2, "0");
     stage.classList.remove("is-entering");
     stage.classList.add("is-text-out");
@@ -214,7 +209,6 @@ export function initLightbox(root: HTMLElement): void {
     }
   });
 
-  // Un clic fuera de la foto y de la información cierra la ampliación.
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog || event.target === stage) {
       dialog.close();

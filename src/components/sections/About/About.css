@@ -1,8 +1,4 @@
 @layer components {
-  /* Tres zonas: texto | retrato | pasos. Desde 64rem las tres columnas
-     comparten borde superior e inferior (la altura la marca la columna más
-     alta; el retrato la rellena sin aportar altura propia). La foto va
-     recta, sin marco ni sombra, como en el boceto. */
   /* Botón liso: sin gradiente metálico ni glow (solo dentro de About). */
   .about .button--primary,
   [data-theme="dark"] .about .button--primary {
@@ -141,7 +137,6 @@
     padding-block-end: 0;
   }
 
-  /* Hilo que une un paso con el siguiente. */
   .about__step:not(:last-child)::after {
     content: "";
     position: absolute;
@@ -181,7 +176,6 @@
     text-wrap: pretty;
   }
 
-  /* Cita ancha, centrada, con la firma debajo. */
   .about__slogan {
     display: flex;
     flex-wrap: wrap;

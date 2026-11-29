@@ -16,7 +16,6 @@
     position: sticky;
     inset-block-start: 0;
     z-index: var(--elevation-overlay);
-    /* Fondo translúcido con desenfoque: se ve lo que hay debajo. */
     background-color: color-mix(
       in srgb,
       var(--color-background) 55%,
@@ -25,7 +24,6 @@
     backdrop-filter: blur(14px);
   }
 
-  /* Línea inferior que se desvanece en los extremos, con un rombo dorado. */
   .header::after {
     content: "";
     position: absolute;
@@ -179,7 +177,6 @@
     gap: var(--space-3);
   }
 
-  /* Contacto como texto subrayado, sin ícono ni caja. */
   .header .button.header__action,
   .header .header__menu-action .button {
     min-block-size: 0;
@@ -214,7 +211,6 @@
     display: none;
   }
 
-  /* Botones redondos: tema y menú. */
   .header .theme-toggle,
   .header__menu-button {
     display: inline-flex;

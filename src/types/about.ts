@@ -11,10 +11,6 @@ export interface AboutSpecialty {
   href: string;
 }
 
-/**
- * Sobre el profesional en tres zonas (texto, retrato alto, pasos) con una
- * cita ancha y su firma debajo.
- */
 export interface About {
   type: "about";
   eyebrow?: string;
