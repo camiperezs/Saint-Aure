@@ -50,16 +50,16 @@ const services: Service[] = [
     id: "events-glam",
     title: "Events Glam",
     description:
-      "Recogidos, semirrecogidos y ondas para fiestas, egresos y celebraciones.",
+      "Peinados para esas ocasiones donde querés verte divina y sentirte inolvidable. Porque si hay evento, hay momento protagónico.",
     image: {
       src: eventsGlam,
       alt: "Peinado semirrecogido de fiesta",
     },
-    category: "Gala",
-    duration: "60–90 min",
+    category: "Eventos",
+    duration: "60–120 min",
     modality: "Presencial o a domicilio",
-    includes: "recogidos y ondas",
-    actionLabel: "I do! Darling",
+    includes: "asesoramiento previo y peinado personalizado según tu estilo.",
+    actionLabel: "Steal the Show!",
   },
   {
     id: "color-glow",
