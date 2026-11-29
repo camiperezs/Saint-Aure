@@ -2,7 +2,7 @@
   .cta-chat {
     justify-self: center;
     position: relative;
-    inline-size: min(100%, 27rem);
+    inline-size: min(100%, 22rem);
     padding: var(--space-5);
     background-color: var(--color-background-alt);
     border: 1px solid var(--color-border-default);
