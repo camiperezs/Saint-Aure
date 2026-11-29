@@ -101,6 +101,14 @@
     font-size: max(2.5rem, calc(80 * var(--u)));
   }
 
+  .hero__subtitle {
+    margin: 0 0 0.75rem;
+    font-size: max(1.0625rem, calc(21 * var(--u)));
+    font-weight: var(--font-semibold);
+    line-height: 1.4;
+    color: var(--color-text-primary);
+  }
+
   .hero__lead {
     max-inline-size: 34ch;
     margin: 0 0 2.1rem;
@@ -184,6 +192,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .hero__eyebrow,
+    .hero__subtitle,
     .hero__lead,
     .hero__actions,
     .hero__pause {
@@ -194,8 +203,12 @@
       animation-delay: 0.05s;
     }
 
+    .hero__subtitle {
+      animation-delay: 0.8s;
+    }
+
     .hero__lead {
-      animation-delay: 0.85s;
+      animation-delay: 0.9s;
     }
 
     .hero__actions {

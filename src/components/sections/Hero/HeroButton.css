@@ -57,27 +57,22 @@
     transform: translateX(120%);
   }
 
-  .hero-button--underline {
+  .hero-button--arrow {
     gap: 0.7rem;
     padding-block: 0.5rem;
     color: var(--color-text-primary);
-    background: linear-gradient(
-        var(--color-accent-text),
-        var(--color-accent-text)
-      )
-      0 100% / 100% 1px no-repeat;
     transition: color var(--duration-normal) var(--ease-standard);
   }
 
-  .hero-button--underline:hover {
+  .hero-button--arrow:hover {
     color: var(--color-accent-text);
   }
 
-  .hero-button--underline .icon {
+  .hero-button--arrow .icon {
     transition: transform var(--duration-slow) var(--ease-out-strong);
   }
 
-  .hero-button--underline:hover .icon {
+  .hero-button--arrow:hover .icon {
     transform: translateX(4px);
   }
 }

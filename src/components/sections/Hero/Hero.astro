@@ -41,10 +41,11 @@ const titleId = "hero-title";
     <div class="hero__copy">
       <HeroEyebrow class="hero__eyebrow">{content.eyebrow}</HeroEyebrow>
       <HeroTitle class="hero__title" id={titleId} lines={content.titleLines} />
+      <p class="hero__subtitle">{content.subtitle}</p>
       <p class="hero__lead">{content.description}</p>
       <div class="hero__actions">
         <HeroButton action={content.primaryAction} variant="satin" />
-        <HeroButton action={content.secondaryAction} variant="underline" />
+        <HeroButton action={content.secondaryAction} variant="arrow" />
       </div>
     </div>
   </div>

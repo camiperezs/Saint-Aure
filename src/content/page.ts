@@ -97,7 +97,9 @@ export const page = {
         { text: "." },
       ],
     ],
-    description: "Good hair. Big energy. Main character vibes.",
+    subtitle: "Good hair. Big energy. Main character vibes.",
+    description:
+      "Quiero que te enamores de tu reflejo, que disfrutes tu glow up y que hagas de cada día tu momento de protagonista.",
     image: {
       src: heroPhoto,
       alt: "Mujer de espaldas con cabello largo ondulado y reflejos caramelo",

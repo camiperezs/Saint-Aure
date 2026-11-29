@@ -7,7 +7,7 @@ import "./HeroButton.css";
 
 interface Props {
   action: Action;
-  variant?: "satin" | "underline";
+  variant?: "satin" | "arrow";
   class?: string;
 }
 
@@ -17,7 +17,7 @@ const rel =
   resolved.rel ??
   (resolved.target === "_blank" ? "noopener noreferrer" : undefined);
 const trailingIcon =
-  variant === "underline" ? (resolved.icon ?? "arrow-right") : undefined;
+  variant === "arrow" ? (resolved.icon ?? "arrow-right") : undefined;
 const leadingIcon = variant === "satin" ? resolved.icon : undefined;
 ---
 
