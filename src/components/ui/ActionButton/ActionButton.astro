@@ -20,6 +20,7 @@ const resolved = resolveAction(action);
   variant={resolved.variant ?? variant}
   target={resolved.target}
   rel={resolved.rel}
+  ariaLabel={resolved.ariaLabel}
 >
   {resolved.icon && resolved.iconPosition !== "end" && (
     <Icon name={resolved.icon} />

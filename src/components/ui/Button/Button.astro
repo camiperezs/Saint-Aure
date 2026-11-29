@@ -4,6 +4,7 @@ import "./Button.css";
 
 interface CommonProps {
   variant?: ActionVariant;
+  ariaLabel?: string;
   class?: string;
 }
 
@@ -27,7 +28,12 @@ interface NativeProps extends CommonProps {
 
 type Props = LinkProps | NativeProps;
 
-const { variant = "primary", class: className, ...props } = Astro.props;
+const {
+  variant = "primary",
+  class: className,
+  ariaLabel,
+  ...props
+} = Astro.props;
 const classes = ["button", `button--${variant}`, className];
 
 function linkRel(rel: string | undefined, target: string | undefined) {
@@ -43,6 +49,7 @@ function linkRel(rel: string | undefined, target: string | undefined) {
   <a
     class:list={classes}
     href={props.href}
+    aria-label={ariaLabel}
     target={props.target}
     rel={linkRel(props.rel, props.target)}
   >
@@ -52,6 +59,7 @@ function linkRel(rel: string | undefined, target: string | undefined) {
   <button
     class:list={classes}
     type={props.type ?? "button"}
+    aria-label={ariaLabel}
     disabled={props.disabled && !props.loading}
     aria-disabled={props.loading ? "true" : undefined}
     aria-busy={props.loading ? "true" : undefined}

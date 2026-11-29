@@ -170,6 +170,7 @@
     background: transparent;
     border: 0;
     border-radius: 0;
+    box-shadow: none;
     font-weight: var(--font-medium);
     text-decoration: underline;
     text-decoration-color: var(--color-accent-text);
@@ -191,6 +192,11 @@
     transform: none;
   }
 
+  .header .button.header__action::after,
+  .header .header__menu-action .button::after {
+    display: none;
+  }
+
   .header .button.header__action .icon,
   .header .header__menu-action .button .icon {
     display: none;
@@ -201,10 +207,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 2.6rem;
-    min-inline-size: 2.6rem;
-    block-size: 2.6rem;
-    min-block-size: 2.6rem;
+    inline-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    block-size: 2.75rem;
+    min-block-size: 2.75rem;
     padding: 0;
     border: 1px solid var(--header-rule);
     border-radius: 50%;

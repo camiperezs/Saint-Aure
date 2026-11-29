@@ -15,6 +15,7 @@ export interface ResolvedAction {
   rel?: string;
   icon?: IconName;
   iconPosition?: ActionIconPosition;
+  ariaLabel?: string;
 }
 
 export function resolveAction(action: Action): ResolvedAction {
@@ -26,6 +27,7 @@ export function resolveAction(action: Action): ResolvedAction {
       target: "_blank",
       icon: action.icon ?? "whatsapp",
       iconPosition: action.iconPosition,
+      ariaLabel: action.ariaLabel,
     };
   }
 

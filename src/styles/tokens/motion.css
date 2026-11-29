@@ -4,6 +4,7 @@
   --duration-slow: 300ms;
   --duration-reveal: 600ms;
   --duration-spin: 800ms;
+  --duration-cinematic: 900ms;
   --duration-accordion: 900ms;
   --duration-intent: 220ms;
   --duration-sheen: 1600ms;
@@ -32,6 +33,7 @@
     --duration-normal: 0ms;
     --duration-slow: 0ms;
     --duration-reveal: 0ms;
+    --duration-cinematic: 0ms;
     --duration-accordion: 0ms;
     --duration-sheen: 0ms;
   }

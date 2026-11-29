@@ -56,7 +56,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/visual-sys
 - **Archivos**: `Button.css` (primaria satinada, secundaria, enlace, estados), `HeroButton.css` (usa los tokens de `finish.css`, radio por `--preset-button-radius`), `WhatsAppButton.css` (flotante satinado), `Header.css` (toggle y menú de 2,75 rem), `ContactForm.css` (foco sin `--color-primary-*`), `ActionButton.astro` y `Services.astro` (flecha en el botón de cada servicio, nombre accesible).
 - **Verificación**: lo común de arriba. Mirar cada botón en reposo, hover, presionado y foco, en claro y oscuro, y con `prefers-reduced-motion`. `npm run build` y `npm run test:e2e -- tests/e2e/interactions.spec.ts tests/e2e/hero.spec.ts tests/e2e/services.spec.ts tests/e2e/conversions.spec.ts`.
 - **Modelo sugerido**: Opus (acabado visual y accesibilidad).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: `secondary` y `outline` comparten el contorno; `ghost` solo cambia a dorado en hover. Se agregó `ariaLabel` a `Action` y `Button`, y `labels.consult` en `ServiceLabels`/`site.ts` para el nombre accesible de Servicios. `--duration-cinematic` ya existe en `motion.css`. Se quitaron `--hero-cta-*` y `--hero-radius` de `hero-tokens.css` (sin uso). Los botones del hero, el flotante y los de Servicios no se miraron en el navegador (solo tests): revisar reposo, hover, presionado y foco en claro y oscuro al abrir la etapa 3.
 
 ### Etapa 3: Formas, superficies y sombras
 

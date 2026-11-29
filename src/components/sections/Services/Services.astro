@@ -89,9 +89,12 @@ const titleId = `${id}-title`;
                   <b>{labels.includes}</b> {service.includes}
                 </p>
                 <ActionButton
-                  variant="primary"
+                  variant="outline"
                   action={{
                     label: service.actionLabel,
+                    icon: "arrow-right",
+                    iconPosition: "end",
+                    ariaLabel: labels.consult.replace("{title}", service.title),
                     whatsapp: {
                       message: `Hola, quiero consultar por ${service.title}.`,
                     },

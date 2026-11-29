@@ -7,19 +7,48 @@
 
     display: inline-grid;
     place-items: center;
+    overflow: hidden;
     inline-size: 3.5rem;
     block-size: 3.5rem;
 
     font-size: var(--icon-size-lg);
-    color: var(--color-text-on-primary);
-    background-color: var(--color-action-primary);
+    color: var(--color-finish-primary-fg);
+    background: var(--finish-primary-bg);
+    border: var(--border-width-default) solid var(--finish-primary-border);
     border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-elevated);
-    transition: var(--transition-colors);
+    box-shadow: var(--finish-primary-shadow);
+    transition:
+      transform var(--duration-slow) var(--ease-out-strong),
+      box-shadow var(--duration-slow) var(--ease-out-strong);
   }
 
   .whatsapp-floating:hover {
-    color: var(--color-text-on-primary);
-    background-color: var(--color-action-primary-hover);
+    color: var(--color-finish-primary-fg);
+  }
+
+  .whatsapp-floating::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--finish-sheen-bg);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .whatsapp-floating:active {
+    transform: translateY(var(--finish-press));
+    box-shadow: var(--finish-primary-shadow-press);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .whatsapp-floating:hover {
+      transform: translateY(var(--finish-lift));
+      box-shadow: var(--finish-primary-shadow-hover);
+    }
+
+    .whatsapp-floating:hover::after {
+      transform: translateX(120%);
+      transition: transform var(--duration-cinematic) var(--ease-out-strong);
+    }
   }
 }

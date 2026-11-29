@@ -46,6 +46,7 @@ export interface ServiceLabels {
   next: string;
   toConfirm: string;
   view: string;
+  consult: string;
   duration: string;
   modality: string;
   includes: string;

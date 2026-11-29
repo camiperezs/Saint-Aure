@@ -176,6 +176,7 @@ export const site: SiteConfig = {
       next: "Servicio siguiente",
       toConfirm: "A confirmar",
       view: "Ver {title}",
+      consult: "Consultar {title} por WhatsApp",
       duration: "Duración",
       modality: "Modalidad",
       includes: "Incluye",

@@ -2,38 +2,15 @@
   :root {
     --hero-gold-hi: var(--color-brand-200);
     --hero-ring: color-mix(in srgb, var(--color-brand-400) 16%, transparent);
-    --hero-cta-bg: linear-gradient(
-      180deg,
-      var(--color-brand-200),
-      var(--color-brand-400)
-    );
-    --hero-cta-fg: var(--color-neutral-900);
-    --hero-cta-bd: color-mix(in srgb, var(--color-brand-100) 35%, transparent);
-    --hero-cta-hi: color-mix(in srgb, var(--color-brand-50) 55%, transparent);
-    --hero-cta-sh: color-mix(in srgb, var(--color-brand-400) 50%, transparent);
     --hero-photo-fx: none;
     --hero-dust: var(--color-brand-200);
     --hero-dust-k: 1;
     --hero-dust-r: 1;
-    --hero-radius: 0.95rem;
   }
 
   :root[data-theme="light"] {
     --hero-gold-hi: var(--color-brand-600);
     --hero-ring: color-mix(in srgb, var(--color-brand-600) 40%, transparent);
-    --hero-cta-bg: linear-gradient(
-      180deg,
-      var(--color-brand-200),
-      var(--color-secondary-500)
-    );
-    --hero-cta-fg: var(--color-secondary-950);
-    --hero-cta-bd: color-mix(in srgb, var(--color-brand-600) 55%, transparent);
-    --hero-cta-hi: color-mix(in srgb, var(--color-brand-50) 70%, transparent);
-    --hero-cta-sh: color-mix(
-      in srgb,
-      var(--color-secondary-700) 55%,
-      transparent
-    );
     --hero-photo-fx: drop-shadow(
       0 28px 38px
         color-mix(in srgb, var(--color-secondary-800) 34%, transparent)

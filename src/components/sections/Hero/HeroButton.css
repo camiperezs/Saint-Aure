@@ -12,49 +12,38 @@
     flex: none;
   }
 
-  .hero-button:focus-visible {
-    outline: 2px solid var(--color-accent-text);
-    outline-offset: 3px;
-  }
-
   .hero-button--satin {
     position: relative;
     overflow: hidden;
     gap: 0.8rem;
     padding: 1.02rem 1.45rem 1.02rem 1.3rem;
-    border-radius: var(--hero-radius);
+    border-radius: var(--preset-button-radius);
     letter-spacing: 0.01em;
-    color: var(--hero-cta-fg);
-    background: var(--hero-cta-bg);
-    border: 1px solid var(--hero-cta-bd);
-    box-shadow:
-      inset 0 1px 0 var(--hero-cta-hi),
-      0 14px 26px -18px var(--hero-cta-sh);
+    color: var(--color-finish-primary-fg);
+    background: var(--finish-primary-bg);
+    border: var(--border-width-default) solid var(--finish-primary-border);
+    box-shadow: var(--finish-primary-shadow);
     transition:
       transform var(--duration-slow) var(--ease-out-strong),
       box-shadow var(--duration-slow) var(--ease-out-strong);
+  }
+
+  .hero-button--satin:hover {
+    color: var(--color-finish-primary-fg);
   }
 
   .hero-button--satin::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      color-mix(in srgb, var(--color-neutral-0) 28%, transparent) 50%,
-      transparent 65%
-    );
+    background: var(--finish-sheen-bg);
     transform: translateX(-120%);
-    transition: transform 900ms var(--ease-out-strong);
+    pointer-events: none;
   }
 
-  .hero-button--satin:hover {
-    transform: translateY(-2px);
-  }
-
-  .hero-button--satin:hover::after {
-    transform: translateX(120%);
+  .hero-button--satin:active {
+    transform: translateY(var(--finish-press));
+    box-shadow: var(--finish-primary-shadow-press);
   }
 
   .hero-button--arrow {
@@ -64,15 +53,29 @@
     transition: color var(--duration-normal) var(--ease-standard);
   }
 
-  .hero-button--arrow:hover {
-    color: var(--color-accent-text);
-  }
-
   .hero-button--arrow .icon {
     transition: transform var(--duration-slow) var(--ease-out-strong);
   }
 
-  .hero-button--arrow:hover .icon {
-    transform: translateX(4px);
+  @media (hover: hover) and (pointer: fine) {
+    .hero-button--arrow:hover {
+      color: var(--color-accent-text);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-button--satin:hover {
+      transform: translateY(var(--finish-lift));
+      box-shadow: var(--finish-primary-shadow-hover);
+    }
+
+    .hero-button--satin:hover::after {
+      transform: translateX(120%);
+      transition: transform var(--duration-cinematic) var(--ease-out-strong);
+    }
+
+    .hero-button--arrow:hover .icon {
+      transform: translateX(0.25rem);
+    }
   }
 }

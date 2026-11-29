@@ -10,6 +10,7 @@ interface ActionBase {
   variant?: ActionVariant;
   icon?: IconName;
   iconPosition?: ActionIconPosition;
+  ariaLabel?: string;
 }
 
 export interface LinkAction extends ActionBase {
