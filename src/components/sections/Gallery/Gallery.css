@@ -172,7 +172,7 @@
     transform: translateX(0.25rem);
   }
 
-  @media (max-width: 43.75rem) {
+  @media (max-width: 63.9375rem) {
     .gallery__more {
       padding: var(--space-4);
     }
@@ -183,8 +183,11 @@
 
     .gallery__handle {
       font-size: var(--text-small);
+      overflow-wrap: normal;
     }
+  }
 
+  @media (max-width: 43.75rem) {
     .gallery--mosaic .gallery__items {
       flex: none;
       grid-template-columns: 1fr 1fr;

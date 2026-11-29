@@ -58,7 +58,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Archivos**: los CSS de las tres secciones y sus tests.
 - **Verificación**: lo habitual más `npx playwright test viewport-fit layout`. Capturas de cada sección en los siete tamaños.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Se midió a los siete tamaños en claro y oscuro: ninguna de las tres secciones desborda ni corta contenido. Stats no se tocó. About entre 40 y 64 rem pone la foto al lado de los pasos (columnas 2fr y 3fr, la foto se estira al alto de los pasos), y a 820 px pasa de 1468 a 1027 px. Los pasos solo igualan su alto desde 64 rem, así que en móvil ya no quedan huecos (a 360 px About pasa de 1792 a 1699 px). La foto de About se encuadra en `object-position: 40% 35%` (cambio de Camila). En Gallery la tarjeta de Instagram usa la versión compacta hasta 64 rem y el usuario ya no se parte en dos líneas a 820 px. Tests nuevos en `layout.spec`: foto al lado de los pasos a 640 y 820 px, y el usuario de Instagram en una línea a 360, 820, 1024 y 1280 px.
 
 ### Etapa 5: Contacto, pie de página y distancias entre secciones
 

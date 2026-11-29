@@ -33,6 +33,49 @@ for (const width of [320, 360, 768, 1024, 1440]) {
   });
 }
 
+for (const width of [640, 820]) {
+  test(`About puts the photo beside the steps at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1180 });
+    await page.goto("/");
+
+    const layout = await page.evaluate(() => {
+      const photo = document.querySelector(".about__photo");
+      const steps = document.querySelector(".about__steps");
+      if (!photo || !steps) return null;
+      const a = photo.getBoundingClientRect();
+      const b = steps.getBoundingClientRect();
+      return { beside: a.right <= b.left, sameRow: a.top === b.top };
+    });
+
+    expect(layout).toEqual({ beside: true, sameRow: true });
+  });
+}
+
+for (const width of [360, 820, 1024, 1280]) {
+  test(`Gallery Instagram handle stays on one line at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+
+    const fit = await page.locator(".gallery__more").evaluate((card) => {
+      const handle = card.querySelector(".gallery__handle");
+      if (!handle) return null;
+      const lineHeight = parseFloat(getComputedStyle(handle).lineHeight);
+      const box = handle.getBoundingClientRect();
+      const limit = card.getBoundingClientRect();
+      return {
+        oneLine: box.height < lineHeight * 1.6,
+        inside: box.right <= limit.right + 1,
+      };
+    });
+
+    expect(fit).toEqual({ oneLine: true, inside: true });
+  });
+}
+
 for (const width of [320, 390, 768, 900, 1024, 1280]) {
   test(`floating button leaves the footer links clear at ${width}px`, async ({
     page,
