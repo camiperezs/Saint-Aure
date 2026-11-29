@@ -33,6 +33,71 @@ for (const width of [320, 360, 768, 1024, 1440]) {
   });
 }
 
+for (const width of [320, 390, 768, 900, 1024, 1280]) {
+  test(`floating button leaves the footer links clear at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(300);
+
+    const covered = await page.evaluate(() => {
+      const button = document
+        .querySelector(".whatsapp-floating")
+        ?.getBoundingClientRect();
+      if (!button) return ["no floating button"];
+      return [...document.querySelectorAll("footer a, footer button")]
+        .filter((element) => {
+          const box = element.getBoundingClientRect();
+          return (
+            box.left < button.right &&
+            box.right > button.left &&
+            box.top < button.bottom &&
+            box.bottom > button.top
+          );
+        })
+        .map((element) => element.textContent?.trim());
+    });
+
+    expect(covered).toEqual([]);
+  });
+
+  test(`header items stay on one row without overlapping at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)?.getBoundingClientRect();
+      const header = box(".header");
+      if (!header) return null;
+      const parts = [".header__brand", ".header__nav", ".header__actions"]
+        .map((selector) => box(selector))
+        .filter((part) => part && part.width > 0) as DOMRect[];
+      const overlaps = parts.some((part, index) =>
+        parts
+          .slice(index + 1)
+          .some((next) => part.right > next.left && next.right > part.left),
+      );
+      return {
+        height: header.height,
+        overlaps,
+        overflow: parts.some((part) => part.right > header.right),
+      };
+    });
+
+    expect(layout).toEqual({
+      height: expect.any(Number),
+      overlaps: false,
+      overflow: false,
+    });
+    expect(layout?.height).toBeLessThanOrEqual(80);
+  });
+}
+
 test("skip link moves focus to the main content", async ({
   page,
   isMobile,

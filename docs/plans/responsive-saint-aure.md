@@ -49,7 +49,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Archivos**: `WhatsAppButton.css`, `Header.css`, `layout.spec.ts`.
 - **Verificación**: lo habitual más `npx playwright test layout interactions`. Capturas a 320, 390, 768, 900, 1024 y 1280 px con el menú abierto y cerrado.
 - **Modelo sugerido**: Sonnet.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. El header no se tocó: a 320, 390, 640, 700, 768, 900, 1024 y 1280 px queda en una fila de 72 px sin montarse ni desbordar, y el menú móvil abierto no llega al botón flotante. El problema estaba en el pie: desde 768 px el flotante tapaba "Términos y condiciones". `Footer.css` suma abajo el carril del flotante (4,5 rem, el mismo que usa el hero, más el área segura), así la última fila queda por encima del botón al llegar al final. El flotante suma `env(safe-area-inset-*)` a su distancia del borde (hoy vale 0 porque el viewport no usa `viewport-fit=cover`). Tests nuevos en `layout.spec`: al final de la página el flotante no tapa enlaces del pie, y el header queda en una fila sin solaparse, a 320, 390, 768, 900, 1024 y 1280 px.
 
 ### Etapa 4: About, Gallery y Stats en móvil y tablet
 

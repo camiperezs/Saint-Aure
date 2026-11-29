@@ -1,8 +1,8 @@
 @layer components {
   .whatsapp-floating {
     position: fixed;
-    inset-block-end: var(--space-6);
-    inset-inline-end: var(--space-6);
+    inset-block-end: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: calc(var(--space-6) + env(safe-area-inset-right, 0px));
     z-index: var(--elevation-overlay);
 
     display: inline-grid;
