@@ -1,6 +1,6 @@
 @layer components {
   .services {
-    padding-block: var(--section-spacing-compact);
+    padding-block: clamp(1rem, 2.5svh, 2rem);
     background: var(--color-background-alt);
   }
 
@@ -10,11 +10,11 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-4) var(--space-12);
-    margin-block-end: clamp(1rem, 3svh, 2.75rem);
+    margin-block-end: clamp(0.75rem, 2svh, 1.5rem);
   }
 
   .services__list {
-    --services-height: clamp(20rem, min(42vw, 79svh - 11rem), 60rem);
+    --services-height: clamp(20rem, min(42vw, 87svh - 11rem), 60rem);
     --services-photo: calc(var(--services-height) * 0.8);
     --services-text: 21rem;
 
