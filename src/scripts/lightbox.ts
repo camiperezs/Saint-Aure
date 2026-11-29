@@ -40,11 +40,15 @@ export function initLightbox(root: HTMLElement): void {
   }
 
   let current = 0;
+  let shown = 0;
+  let busy = false;
   let opener: HTMLElement | null = null;
   let touchStart = 0;
 
   let pending = 0;
   let front = 0;
+  const FADE_MS = 750;
+  const TEXT_OUT_MS = 280;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const photoAt = (index: number) =>
@@ -67,9 +71,8 @@ export function initLightbox(root: HTMLElement): void {
 
   // Textos, contador, fondo y lupa de la foto `index`.
   const fill = (index: number) => {
-    current = (index + triggers.length) % triggers.length;
-
-    const trigger = photoAt(current);
+    const position = (index + triggers.length) % triggers.length;
+    const trigger = photoAt(position);
 
     if (!trigger) {
       return;
@@ -79,13 +82,13 @@ export function initLightbox(root: HTMLElement): void {
     lens.style.backgroundImage = `url("${trigger.href}")`;
     category.textContent = trigger.dataset.category ?? "";
     title.textContent = trigger.dataset.title ?? "";
-    count.textContent = String(current + 1).padStart(2, "0");
-    segments.forEach((segment, position) =>
-      segment.setAttribute("aria-current", String(position === current)),
+    count.textContent = String(position + 1).padStart(2, "0");
+    segments.forEach((segment, at) =>
+      segment.setAttribute("aria-current", String(at === position)),
     );
 
     // Deja listas las vecinas para el próximo cambio.
-    [current - 1, current + 1].forEach((neighbour) => {
+    [position - 1, position + 1].forEach((neighbour) => {
       void preload(photoAt(neighbour)?.href);
     });
   };
@@ -106,8 +109,10 @@ export function initLightbox(root: HTMLElement): void {
   // Primera foto: entrada escalonada.
   const open = async (index: number) => {
     const token = ++pending;
+    busy = false;
     front = 0;
     layers.forEach((layer, position) => {
+      layer.classList.remove("is-leaving");
       layer.classList.toggle("is-active", position === 0);
     });
     await load(layers[0] as HTMLImageElement, index);
@@ -116,38 +121,71 @@ export function initLightbox(root: HTMLElement): void {
       return;
     }
 
+    current = (index + triggers.length) % triggers.length;
+    shown = current;
     fill(index);
-    stage.classList.remove("is-changing", "is-entering");
+    stage.classList.remove("is-text-out", "is-entering");
     void stage.offsetWidth;
     stage.classList.add("is-entering");
   };
 
   // Cambio: la foto actual no se toca hasta que la nueva está lista; después
-  // las dos capas se funden y los textos reaparecen a la vez.
+  // la nueva se funde por encima y la anterior queda opaca debajo hasta que
+  // termina, así nunca se transparenta el fondo. Los textos viejos salen rápido
+  // y los nuevos entran suave a la vez, sin superponerse.
+  // Si llegan clics mientras dura el cambio, se junta el último pedido y se
+  // hace cuando termina: nada se corta a la mitad.
   const show = async (index: number) => {
+    const target = (index + triggers.length) % triggers.length;
+
     if (!dialog.open || calm.matches) {
-      await open(index);
+      shown = target;
+      await open(target);
       return;
     }
 
-    const token = ++pending;
+    current = target;
+
+    if (busy) {
+      return;
+    }
+
+    busy = true;
+    const token = pending;
     const incoming = layers[1 - front] as HTMLImageElement;
     const outgoing = layers[front] as HTMLImageElement;
 
-    await load(incoming, (index + triggers.length) % triggers.length);
+    await load(incoming, target);
 
     if (token !== pending) {
+      busy = false;
       return;
     }
 
-    fill(index);
+    shown = target;
+    stage.classList.remove("is-entering");
+    stage.classList.add("is-text-out");
+    window.setTimeout(() => {
+      if (token === pending) {
+        fill(target);
+        stage.classList.remove("is-text-out");
+      }
+    }, TEXT_OUT_MS);
+
+    incoming.classList.remove("is-leaving");
     incoming.classList.add("is-active");
     outgoing.classList.remove("is-active");
+    outgoing.classList.add("is-leaving");
     front = 1 - front;
-    // Textos y foto cambian en el mismo instante y con la misma duración.
-    stage.classList.remove("is-entering", "is-changing");
-    void stage.offsetWidth;
-    stage.classList.add("is-changing");
+
+    window.setTimeout(() => {
+      outgoing.classList.remove("is-leaving");
+      busy = false;
+
+      if (token === pending && current !== shown) {
+        void show(current);
+      }
+    }, FADE_MS);
   };
 
   triggers.forEach((trigger, index) => {
@@ -230,6 +268,7 @@ export function initLightbox(root: HTMLElement): void {
 
   dialog.addEventListener("close", () => {
     pending += 1;
+    busy = false;
     layers.forEach((layer) => layer.removeAttribute("src"));
     opener?.focus();
   });
