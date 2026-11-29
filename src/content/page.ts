@@ -7,8 +7,8 @@ import balayageArt from "@/assets/images/services/balayage-art.webp";
 import eventsGlam from "@/assets/images/services/events-glam.webp";
 import colorGlow from "@/assets/images/services/color-glow.webp";
 import sleekHair from "@/assets/images/services/sleek-hair.jpg";
-import balayageRubioOndas from "@/assets/images/gallery/balayage-rubio-ondas.webp";
-import recogidoOndasSueltas from "@/assets/images/gallery/recogido-ondas-sueltas.webp";
+import balayageCaramel from "@/assets/images/gallery/balayage-caramel.webp";
+import balayageBlond from "@/assets/images/gallery/balayage-blond.webp";
 import ojoDeTigre from "@/assets/images/gallery/ojo-de-tigre.webp";
 import corteCapasOndasLargas from "@/assets/images/gallery/corte-capas-ondas-largas.webp";
 import balayageDorado from "@/assets/images/gallery/balayage-dorado.webp";
@@ -203,19 +203,19 @@ export const page = {
       images: [
         {
           image: {
-            src: balayageRubioOndas,
-            alt: "Balayage rubio con ondas, visto desde atrás",
+            src: balayageCaramel,
+            alt: "Cabello largo castaño con ondas y reflejos caramelo, visto desde atrás",
           },
-          category: "Balayage Art",
-          title: "Balayage rubio con ondas",
+          category: "Balayage Caramel",
+          title: "Color Tridimensional",
         },
         {
           image: {
-            src: recogidoOndasSueltas,
-            alt: "Recogido con ondas sueltas visto desde atrás",
+            src: balayageBlond,
+            alt: "Cabello largo rubio con balayage y ondas suaves, visto desde atrás",
           },
-          category: "Events Glam",
-          title: "Recogido con ondas sueltas",
+          category: "Balayage Blond",
+          title: "Expensive Blonde",
         },
         {
           image: {

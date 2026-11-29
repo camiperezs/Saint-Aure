@@ -8,7 +8,7 @@
   .stats__inner {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 5svh, 3rem);
+    gap: clamp(1rem, 2.5svh, 2rem);
   }
 
   .stats .section-title__eyebrow {
@@ -39,7 +39,7 @@
     flex-direction: column;
     align-items: center;
     gap: var(--space-2);
-    padding: clamp(1.25rem, 4svh, 2.5rem) var(--space-6);
+    padding: clamp(0.875rem, 2.2svh, 1.75rem) var(--space-6);
     text-align: center;
     background: var(--surface-panel-bg);
     border: 1px solid var(--color-border-default);
@@ -65,6 +65,10 @@
   }
 
   .stats__value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--text-display);
     font-family: var(--font-heading);
     font-size: var(--text-display);
     font-weight: var(--font-bold);
@@ -74,7 +78,8 @@
   }
 
   .stats__value[data-symbol] {
-    font-size: calc(var(--text-display) * 1.5);
+    font-size: calc(var(--text-display) * 1.15);
+    line-height: 0.9;
     -webkit-text-stroke: 0.04em var(--color-accent-text);
   }
 
