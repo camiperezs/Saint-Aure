@@ -24,7 +24,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
   | Orden | Sección  | Alto                                                     |
   | ----- | -------- | -------------------------------------------------------- |
-  | 1     | Hero     | Propio, `clamp(40rem, 100svh, 62rem)`: es la apertura    |
+  | 1     | Hero     | Pantalla completa, mínimo 40rem (`max(40rem, 100svh)`)    |
   | 2     | About    | Pantalla completa desde 64rem                            |
   | 3     | Services | Pantalla completa                                        |
   | 4     | Stats    | Lo que mida, banner bajo: como máximo 60 % de la pantalla |
@@ -68,7 +68,7 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
 ### 7. Imágenes
 
-- Los originales de la clienta quedan en `design/originals/` (no se publican); la imagen que usa la página va en `src/assets/images/<seccion>/` con un nombre que diga qué es (`about/about-portrait.png`, `hero/hero-photo.webp`), nunca el nombre original (`WhatsApp Image…`, `foto-prueba…`).
+- Los originales de la clienta quedan en `design/originals/` (no se publican); la imagen que usa la página va en `src/assets/images/<seccion>/` con un nombre que diga qué es (`about/about-portrait.webp`, `hero/hero-photo.webp`), nunca el nombre original (`WhatsApp Image…`, `foto-prueba…`).
 - Al reemplazar una foto de prueba por la definitiva se mantiene la ruta y el nombre.
 - Las fotos de prueba de baja resolución se recortan con `object-fit: cover` y se avisa que se verán blandas. No se disimula con efectos.
 

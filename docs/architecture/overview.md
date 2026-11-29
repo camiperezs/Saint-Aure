@@ -401,7 +401,7 @@ The agreed layout foundation is:
 - The spacing scale is based on multiples of 4 CSS pixels, represented in `rem` (for a 16px reference root: 4px = 0.25rem, 8px = 0.5rem, 12px = 0.75rem, 16px = 1rem, and so on).
 - Use a 12-column page grid on desktop, 8 columns on tablet and 4 columns on mobile.
 - Use fluid gutters and outer margins, with `clamp()` where appropriate.
-- Provide Narrow, Standard and Wide containers with reference maximum widths of 720px (45rem), 1120px (70rem) and 1280px (80rem), respectively. Treat these as design reference values; express CSS dimensions in `rem` where appropriate.
+- Provide Narrow, Standard and Wide containers with reference maximum widths of 720px (45rem), 1120px (70rem) and a fluid Wide of `clamp(80rem, 88vw, 112rem)`, respectively (Saint Aure: header and every section use Wide, so large screens are used). Treat these as design reference values; express CSS dimensions in `rem` where appropriate.
 - Breakpoint reference values are 640px (40rem), 768px (48rem), 1024px (64rem) and 1280px (80rem). Use these as media-query thresholds, with CSS implementation values expressed in `rem` where appropriate.
 - Use fluid vertical section padding that adapts to viewport and composition.
 - Distinguish the shared Page Grid, which aligns page-level content, from Component Grids, which organize content within individual sections.
@@ -487,17 +487,17 @@ Use `.panel` instead of `Card` when the section belongs to this language (Testim
 
 The landing reads as one page, not as stacked templates:
 
-- **Continuous backdrop.** `<main class="backdrop">` (`src/styles/utilities/backdrop.css`) paints a single `::before` with the shared glows of `surfaces.css` (`--glow-warm`, `--glow-soft`, `--glow-core`, `--glow-band`, `--glow-ambient`, defined per theme). The glows sit at fixed `svh` offsets and fade towards the bottom; the last one is anchored to the end of `<main>` behind the Cta phone. The Hero paints no background and its `.hero__bg` fades out with `mask-image`. Sections never paint a flat background of their own and there is no `background` / `background-alt` alternation; a section that needs separation uses a fine border or a translucent veil.
+- **Continuous backdrop.** `<main class="backdrop">` (`src/styles/utilities/backdrop.css`) paints a single `::before` with the shared glows of `surfaces.css` (`--glow-warm`, `--glow-soft`, `--glow-core`, `--glow-band`, `--glow-ambient`, defined per theme). The glows are placed at percentages of `<main>` and alternate sides down the whole page, so every section gets warmth; one is anchored to the end of `<main>` behind the Cta phone. Two thin gold arcs (`--backdrop-ring`, from `--color-accent-border`) echo the Hero orbit behind Services and Gallery. The Hero paints no background and its `.hero__bg` fades out with `mask-image`. Sections never paint a flat background of their own and there is no `background` / `background-alt` alternation; a section that needs separation uses a fine border or a translucent veil.
 - **Section heights.**
 
-  | Order | Section  | Height                                                                 |
-  | ----- | -------- | ---------------------------------------------------------------------- |
-  | 1     | Hero     | Its own: `clamp(40rem, 100svh, 62rem)` (the opening, capped at 992 px) |
-  | 2     | About    | Full screen from 64rem                                                 |
-  | 3     | Services | Full screen                                                            |
-  | 4     | Stats    | Its content, at most 60% of the screen                                 |
-  | 5     | Gallery  | Full screen                                                            |
-  | 6     | Cta      | Full screen from 52rem                                                 |
+  | Order | Section  | Height                                                               |
+  | ----- | -------- | -------------------------------------------------------------------- |
+  | 1     | Hero     | Full screen, at least 40rem (`max(40rem, 100svh)`), under the header |
+  | 2     | About    | Full screen from 64rem                                               |
+  | 3     | Services | Full screen                                                          |
+  | 4     | Stats    | Its content, at most 60% of the screen                               |
+  | 5     | Gallery  | Full screen                                                          |
+  | 6     | Cta      | Full screen from 52rem                                               |
 
 - **One vertical rhythm.** Every section uses `padding-block: var(--section-padding)`, so the distance between the content of two consecutive sections is always the same (54 px from each edge at 1366×768, 63 at 1440×900, 76 at 1920×1080). Full-screen sections use `min-block-size: var(--section-screen-min)` (`100svh` minus `--header-height`, because the header is always visible) and stretch their content to fill it instead of centring it, so no section leaves extra slack. The tokens live in `src/styles/tokens/spacing.css`, next to `--header-height` in `layout.css`; `scroll-padding-block-start` uses `--header-height`, so an anchor lands each section right under the header. Sections do not declare their own `clamp()` padding.
 - **Measured, not estimated.** `tests/e2e/viewport-fit.spec.ts` checks every section at 1366×768, 1440×900 and 1920×1080: no section is taller than the screen minus the header, and About, Services, Gallery and Cta (`fill: true`) also fill it.

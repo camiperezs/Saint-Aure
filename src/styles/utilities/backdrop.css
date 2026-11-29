@@ -1,4 +1,10 @@
 .backdrop {
+  --backdrop-ring: color-mix(
+    in srgb,
+    var(--color-accent-border) 70%,
+    transparent
+  );
+
   position: relative;
   isolation: isolate;
 }
@@ -11,33 +17,31 @@
   pointer-events: none;
   background:
     radial-gradient(
-      64rem 44rem at 78% 96svh,
-      color-mix(in srgb, var(--glow-core) 70%, transparent),
-      transparent 70%
+      circle at 104% 30%,
+      transparent 0 calc(34rem - 1px),
+      var(--backdrop-ring) 34rem,
+      transparent calc(34rem + 1px)
     ),
     radial-gradient(
-      52rem 40rem at 6% 150svh,
-      var(--glow-ambient),
-      transparent 70%
+      circle at -6% 64%,
+      transparent 0 calc(30rem - 1px),
+      var(--backdrop-ring) 30rem,
+      transparent calc(30rem + 1px)
     ),
-    radial-gradient(
-      58rem 42rem at 92% 235svh,
-      color-mix(in srgb, var(--glow-warm) 55%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      48rem 38rem at 10% 330svh,
-      color-mix(in srgb, var(--glow-ambient) 70%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      56rem 40rem at 70% 430svh,
-      color-mix(in srgb, var(--glow-soft) 60%, transparent),
-      transparent 70%
-    ),
+    radial-gradient(64rem 44rem at 78% 16%, var(--glow-core), transparent 70%),
+    radial-gradient(52rem 42rem at 4% 26%, var(--glow-warm), transparent 70%),
+    radial-gradient(60rem 44rem at 96% 38%, var(--glow-core), transparent 70%),
+    radial-gradient(70rem 30rem at 50% 50%, var(--glow-band), transparent 70%),
+    radial-gradient(56rem 44rem at 6% 62%, var(--glow-warm), transparent 70%),
+    radial-gradient(52rem 40rem at 90% 72%, var(--glow-soft), transparent 70%),
     radial-gradient(
       60rem 46rem at 82% calc(100% - 50svh),
-      color-mix(in srgb, var(--glow-core) 60%, transparent),
+      var(--glow-core),
+      transparent 70%
+    ),
+    radial-gradient(
+      48rem 40rem at 10% 94%,
+      var(--glow-ambient),
       transparent 70%
     );
 }

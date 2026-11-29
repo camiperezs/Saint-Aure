@@ -1,6 +1,6 @@
 @layer components {
   .hero {
-    --hh: clamp(40rem, 100svh, 62rem);
+    --hh: max(40rem, 100svh);
     --u: min(0.06944vw, calc(var(--hh) / 900));
 
     position: relative;

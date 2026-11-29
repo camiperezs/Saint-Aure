@@ -1,7 +1,7 @@
 import type { Page } from "@/types/page";
 import type { Service } from "@/types/services";
 import heroPhoto from "@/assets/images/hero/hero-photo.webp";
-import aboutPortrait from "@/assets/images/about/about-portrait.png";
+import aboutPortrait from "@/assets/images/about/about-portrait.webp";
 import bridalGlam from "@/assets/images/services/bridal-glam.webp";
 import balayageArt from "@/assets/images/services/balayage-art.webp";
 import eventsGlam from "@/assets/images/services/events-glam.webp";
