@@ -60,6 +60,8 @@
         )
         100% 0 / 260% 100%;
       background-clip: text;
+      padding-inline-end: 0.12em;
+      margin-inline-end: -0.12em;
       animation: hero-shine 7s ease-in-out 2s infinite;
     }
 
