@@ -33,7 +33,7 @@
     background-color: var(--color-success-400);
     border: 2px solid var(--color-background-alt);
     border-radius: 50%;
-    animation: cta-online 2.4s ease-out infinite;
+    animation: cta-online var(--duration-pulse) var(--ease-enter) infinite;
   }
 
   .cta-chat__avatar {

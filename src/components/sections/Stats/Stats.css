@@ -86,7 +86,7 @@
 
     .stats__item:hover .stats__sheen::before {
       transform: translateX(110%);
-      transition: transform 1100ms var(--ease-out-strong);
+      transition: transform var(--duration-sweep) var(--ease-out-strong);
     }
   }
 

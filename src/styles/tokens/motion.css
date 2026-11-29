@@ -8,6 +8,9 @@
   --duration-accordion: 900ms;
   --duration-intent: 220ms;
   --duration-sheen: 1600ms;
+  --duration-sweep: 1100ms;
+  --duration-pulse: 2400ms;
+  --duration-stagger: 70ms;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
@@ -36,5 +39,8 @@
     --duration-cinematic: 0ms;
     --duration-accordion: 0ms;
     --duration-sheen: 0ms;
+    --duration-sweep: 0ms;
+    --duration-pulse: 0ms;
+    --duration-stagger: 0ms;
   }
 }

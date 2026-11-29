@@ -106,7 +106,7 @@
     align-items: center;
     border-radius: 50%;
     font-size: var(--text-body);
-    font-weight: var(--font-bold);
+    font-weight: var(--font-semibold);
     color: var(--header-ink);
     text-decoration: none;
   }

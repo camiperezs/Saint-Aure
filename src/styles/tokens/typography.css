@@ -31,6 +31,8 @@
 
   --eyebrow-transform: uppercase;
   --eyebrow-tracking: 0.08em;
+  --tracking-label: 0.2em;
+  --tracking-micro: 0.3em;
 
   --text-small: 0.875rem;
   --text-caption: 0.75rem;
