@@ -23,7 +23,7 @@
   }
 
   .cta-prompts__item[aria-pressed="true"] {
-    color: var(--color-accent-text);
+    color: var(--color-text-primary);
     background-color: color-mix(
       in srgb,
       var(--color-accent-text) 10%,
@@ -39,7 +39,7 @@
     }
 
     .cta-prompts__item[aria-pressed="true"]:hover {
-      color: var(--color-accent-text);
+      color: var(--color-text-primary);
     }
   }
 

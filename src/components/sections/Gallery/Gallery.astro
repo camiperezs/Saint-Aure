@@ -8,10 +8,15 @@ import { imageSizes } from "@/utils/image-sizes";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./Gallery.css";
 
-type Props = Gallery & { id?: string; labels: GalleryLabels };
+type Props = Gallery & {
+  id?: string;
+  alt?: boolean;
+  labels: GalleryLabels;
+};
 
 const {
   id = "gallery",
+  alt,
   variant,
   eyebrow,
   title,
@@ -39,6 +44,7 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
   id={id}
   aria-labelledby={titleId}
   class={`section gallery gallery--${variant}`}
+  data-alt={String(alt)}
 >
   <Container size={mosaic ? "wide" : "standard"} class="gallery__inner">
     <div class="gallery__head">

@@ -45,7 +45,6 @@ export interface SiteAppearance {
 export interface SiteLabels {
   skipToContent: string;
   mainNavigation: string;
-  footerNavigation: string;
   socialLinks: string;
   menu: string;
   themeToggle: string;

@@ -21,6 +21,7 @@ interface Props {
   description?: string;
   headerOverlay?: boolean;
   motion?: boolean;
+  footerAlt?: boolean;
   robots?: SiteSEO["robots"];
 }
 
@@ -29,6 +30,7 @@ const {
   description = site.seo.description,
   headerOverlay = false,
   motion = false,
+  footerAlt = true,
   robots = site.seo.robots,
 } = Astro.props;
 
@@ -79,7 +81,6 @@ if (site.analytics) {
       brand={site.name}
       logo={site.logo}
       links={site.navigation}
-      action={site.header.action}
       navigationLabel={labels.mainNavigation}
       menuLabel={labels.menu}
     >
@@ -90,17 +91,16 @@ if (site.analytics) {
       />
     </Header>
 
-    <main id="main" class="backdrop" tabindex="-1">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
     <Footer
       {...site.footer}
+      alt={footerAlt}
       brand={site.name}
       logo={site.logo}
-      links={site.navigation}
       social={site.social}
-      navigationLabel={labels.footerNavigation}
       socialLabel={labels.socialLinks}
       legalLabel={labels.legal.navigation}
     >
@@ -131,8 +131,5 @@ if (site.analytics) {
     {motion && <script>
       import "@/scripts/motion";
     </script>}
-    <script>
-      import "@/scripts/spotlight";
-    </script>
   </body>
 </html>

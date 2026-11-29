@@ -1,9 +1,7 @@
 ---
-import type { Action } from "@/types/action";
 import type { Image } from "@/types/image";
 import type { HeaderConfig, NavigationLink } from "@/types/navigation";
 import BrandLogo from "@/components/layout/BrandLogo/BrandLogo.astro";
-import ActionButton from "@/components/ui/ActionButton/ActionButton.astro";
 import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import "./Header.css";
@@ -14,7 +12,6 @@ interface Props {
   logo?: Image;
   brandHref?: string;
   links?: NavigationLink[];
-  action?: Action;
   navigationLabel: string;
   menuLabel: string;
   overlay?: boolean;
@@ -27,7 +24,6 @@ const {
   logo,
   brandHref = "/",
   links = [],
-  action,
   navigationLabel,
   menuLabel,
 } = Astro.props;
@@ -59,23 +55,11 @@ const hasNavigation = variant === "standard" && links.length > 0;
               </a>
             </li>
           ))}
-          {action && (
-            <li class="header__menu-action">
-              <ActionButton action={action} />
-            </li>
-          )}
         </ul>
       </nav>
     )}
 
     <div class="header__actions">
-      {action && (
-        <ActionButton
-          class={hasNavigation ? "header__action" : undefined}
-          action={action}
-        />
-      )}
-
       <slot name="actions" />
 
       {hasNavigation && (

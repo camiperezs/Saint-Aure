@@ -1,0 +1,7 @@
+[data-alt="false"] {
+  background-color: var(--color-background);
+}
+
+[data-alt="true"] {
+  background-color: var(--color-background-alt);
+}

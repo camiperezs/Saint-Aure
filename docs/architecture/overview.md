@@ -72,9 +72,9 @@ Header decisions carried into the architecture:
 - Overlay header is reserved for the Hero. It is `position: fixed` and always visible (it does not hide on scroll); its background fades in with a scroll-driven animation. `Header.css` is the only source of header styling (rule, gold diamond, underlined contact text, round theme and menu buttons).
 - Every WhatsApp button, floating one included, uses the `whatsapp` icon, which is the default in `resolveAction` and `WhatsAppButton`.
 - Navigation uses native anchor links for sections.
-- Header CTA is optional. On mobile it remains visible when space permits; otherwise it moves into the menu.
+- Saint Aure's header has no text action: brand, navigation and theme toggle only.
 
-The Footer has Compact and Expanded variants. Detailed content contracts and exact visual rules remain to be specified during the layout implementation phase.
+Saint Aure's Footer is a single reduced layout: logo, location line, social links (opened in a new tab) and the legal row. It continues the alternating section backgrounds through `footerAlt`.
 
 ### 4.2 Main sections
 
@@ -486,7 +486,7 @@ Use `.panel` instead of `Card` when the section belongs to this language (Testim
 
 The landing reads as one page, not as stacked templates:
 
-- **Continuous backdrop.** `<main class="backdrop">` (`src/styles/utilities/backdrop.css`) paints a single `::before` with the shared glows of `surfaces.css` (`--glow-warm`, `--glow-soft`, `--glow-core`, `--glow-band`, `--glow-ambient`, defined per theme). The glows are placed at percentages of `<main>` and alternate sides down the whole page, so every section gets warmth; one is anchored to the end of `<main>` behind the Cta phone. The Hero paints no background and its `.hero__bg` fades out with `mask-image`. Sections never paint a flat background of their own and there is no `background` / `background-alt` alternation; a section that needs separation uses a fine border or a translucent veil.
+- **Alternating flat backgrounds.** Sections have no glows or lines between them. `PageSections.astro` sets `data-alt` by order of appearance (the first section after the Hero is `false`, the next `true`, and so on) and `src/styles/utilities/surface.css` paints `--color-background` or `--color-background-alt`. The Footer continues the sequence (`footerAlt` in `BaseLayout`). The Hero keeps its own background.
 - **Section heights.**
 
   | Order | Section  | Height                                                               |

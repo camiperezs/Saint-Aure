@@ -4,14 +4,19 @@ import Container from "@/components/ui/Container/Container.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./Stats.css";
 
-type Props = Stats & { id?: string };
+type Props = Stats & { id?: string; alt?: boolean };
 
-const { id = "stats", eyebrow, title, titleAccent, items } = Astro.props;
+const { id = "stats", alt, eyebrow, title, titleAccent, items } = Astro.props;
 
 const titleId = `${id}-title`;
 ---
 
-<section id={id} aria-labelledby={titleId} class="section stats">
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class="section stats"
+  data-alt={String(alt)}
+>
   <Container size="wide" class="stats__inner">
     <SectionTitle
       id={titleId}

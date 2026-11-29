@@ -9,11 +9,13 @@ import "./Services.css";
 
 type Props = Services & {
   id?: string;
+  alt?: boolean;
   labels: ServiceLabels;
 };
 
 const {
   id = "services",
+  alt,
   eyebrow,
   title,
   titleAccent,
@@ -25,7 +27,12 @@ const {
 const titleId = `${id}-title`;
 ---
 
-<section id={id} aria-labelledby={titleId} class="section services">
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class="section services"
+  data-alt={String(alt)}
+>
   <Container size="wide" class="services__inner">
     <div class="services__head">
       <SectionTitle

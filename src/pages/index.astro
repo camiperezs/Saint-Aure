@@ -7,7 +7,7 @@ import { page } from "@/content/page";
 import { getBusinessStructuredData } from "@/utils/structured-data";
 ---
 
-<BaseLayout headerOverlay motion>
+<BaseLayout headerOverlay motion footerAlt={page.sections.length % 2 === 1}>
   <script
     slot="head"
     type="application/ld+json"

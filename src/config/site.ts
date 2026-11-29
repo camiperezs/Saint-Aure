@@ -164,7 +164,6 @@ export const site: SiteConfig = {
   labels: {
     skipToContent: "Ir al contenido",
     mainNavigation: "Navegación principal",
-    footerNavigation: "Navegación del pie de página",
     socialLinks: "Redes sociales",
     menu: "Menú",
     themeToggle: "Tema oscuro",
@@ -245,23 +244,22 @@ export const site: SiteConfig = {
 
   header: {
     variant: "standard",
-    action: {
-      label: "Consultar por WhatsApp",
-      whatsapp: { message: "Hola, quiero consultar un turno." },
-    },
   },
 
   footer: {
-    variant: "expanded",
-    description:
-      "Peinados, color y alisados con 16 años de experiencia. Atención presencial y a domicilio en Rosario, Roldán y Baigorria.",
+    location: "Rosario, Roldán y Baigorria",
     legal: [
       { label: "Política de privacidad", href: "/legal/privacy" },
       { label: "Términos y condiciones", href: "/legal/terms" },
     ],
   },
 
-  social: [],
+  social: [
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/saintaure.ros/?hl=es",
+    },
+  ],
 
   floatingWhatsApp: {
     message: "Hola, quiero consultar un turno.",

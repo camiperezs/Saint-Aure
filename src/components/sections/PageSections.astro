@@ -42,14 +42,17 @@ const sectionId = (type: string) => {
 };
 ---
 
-{sections.map((section) => {
+{sections.map((section, index) => {
   const id = sectionId(section.type);
+  const alt = index % 2 === 1;
 
   switch (section.type) {
     case "about":
-      return <About {...section} id={id} />;
+      return <About {...section} id={id} alt={alt} />;
     case "services":
-      return <Services {...section} id={id} labels={labels.services} />;
+      return (
+        <Services {...section} id={id} alt={alt} labels={labels.services} />
+      );
     case "benefits":
       return <Benefits {...section} id={id} />;
     case "process":
@@ -64,7 +67,7 @@ const sectionId = (type: string) => {
         />
       );
     case "gallery":
-      return <Gallery {...section} id={id} labels={labels.gallery} />;
+      return <Gallery {...section} id={id} alt={alt} labels={labels.gallery} />;
     case "location":
       return <Location {...section} id={id} labels={labels.location} />;
     case "faq":
@@ -74,7 +77,7 @@ const sectionId = (type: string) => {
     case "logos":
       return <Logos {...section} id={id} />;
     case "stats":
-      return <Stats {...section} id={id} />;
+      return <Stats {...section} id={id} alt={alt} />;
     case "pricing":
       return (
         <Pricing
@@ -88,7 +91,7 @@ const sectionId = (type: string) => {
     case "video":
       return <Video {...section} id={id} labels={labels.video} />;
     case "cta":
-      return <Cta {...section} id={id} logo={site.logo} />;
+      return <Cta {...section} id={id} alt={alt} logo={site.logo} />;
     default:
       return null;
   }

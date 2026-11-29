@@ -15,7 +15,12 @@ const { links, label, class: className } = Astro.props;
   <ul class:list={["social-links", className]} aria-label={label}>
     {links.map((link) => (
       <li>
-        <a class="social-links__link" href={link.href}>
+        <a
+          class="social-links__link"
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {link.label}
         </a>
       </li>

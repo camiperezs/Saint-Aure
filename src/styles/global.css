@@ -25,7 +25,7 @@
 @import "./utilities/overlay.css" layer(utilities);
 @import "./utilities/prose.css" layer(utilities);
 @import "./utilities/panel.css" layer(utilities);
-@import "./utilities/backdrop.css" layer(utilities);
+@import "./utilities/surface.css" layer(utilities);
 
 @import "./presets/editorial.css" layer(presets);
 @import "./presets/modern.css" layer(presets);

@@ -74,7 +74,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/visual-sys
 - **Archivos**: borrar `backdrop.css` y `spotlight.ts` y quitar su uso; `PageSections.astro` y `Footer.astro` (`data-alt`); CSS global del fondo por `[data-alt]`; `Stats.css` (sin `border-block`); `site.ts` (sin `header.action`, footer reducido con Instagram en pestaña nueva); `Footer.astro` y `Footer.css` (logo solo, sin descripción ni navegación). README y la sección 9.11 de `docs/architecture/overview.md` ya no pueden decir que no hay alternancia: actualizarlos acá.
 - **Verificación**: lo común y `viewport-fit.spec`, `layout.spec`, `hero.spec` y `motion.spec` (los estados ocultos de `has-motion` no cambian). Adaptar los tests que miden el header o el footer a lo quitado.
 - **Modelo sugerido**: Opus (toca composición, tests y documentación).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: `data-alt` lo reciben About, Services, Stats, Gallery y Cta por la prop `alt`; el footer por `footerAlt` en `BaseLayout` (`index.astro` lo calcula con la cantidad de secciones) y el fondo sale de `src/styles/utilities/surface.css`. Se quitaron `header.action`, `footer.variant/description/channels` y `labels.footerNavigation`; el footer toma `location` y `social` (Instagram, que ahora abre siempre en pestaña nueva desde `SocialLinks`). Para pasar `accessibility.spec` se dejó el texto de la pregunta seleccionada de Cta en `--color-text-primary` (el dorado funcional con tinte no llegaba a 4,5:1 sobre el chat); la etapa 6 la reemplaza por la primaria satinada. Se miraron capturas del pie a 1440 px en claro y oscuro; no se compararon las demás uniones ni 375 px.
 
 ### Etapa 5: About, Services y Stats
 

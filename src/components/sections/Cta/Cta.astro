@@ -8,10 +8,11 @@ import CtaChat from "./CtaChat.astro";
 import CtaPrompts from "./CtaPrompts.astro";
 import "./Cta.css";
 
-type Props = CTA & { id?: string; logo?: Image };
+type Props = CTA & { id?: string; alt?: boolean; logo?: Image };
 
 const {
   id = "cta",
+  alt,
   eyebrow,
   title,
   description,
@@ -29,7 +30,12 @@ const items = prompts.map((prompt) => ({
 const [first] = items;
 ---
 
-<section id={id} aria-labelledby={titleId} class="section cta">
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class="section cta"
+  data-alt={String(alt)}
+>
   <Container size="wide" class="cta__grid">
     <div class="cta__copy">
       <SectionTitle
