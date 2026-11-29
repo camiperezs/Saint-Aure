@@ -67,7 +67,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/responsive
 - **Archivos**: los CSS de Cta y Footer, `tests/e2e/layout.spec.ts`.
 - **Verificación**: lo habitual más `npx playwright test layout viewport-fit`. Medir con Playwright el espacio vacío entre el contenido de cada sección y el de la siguiente, y comprobar que coincide en los siete tamaños.
 - **Modelo sugerido**: Sonnet.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Se midió el espacio vacío entre secciones a 1280×593, 1366×768, 1024×600, 820×1180, 390×844 y 360×640: Gallery, Cta y las demás ya estaban a `--section-padding` de cada borde, y el chat de Cta no se aprieta a 1024 px ni a 360 px. Lo único distinto era el pie, con `--space-fluid-md` arriba (25 a 49 px contra 40 a 57 px): ahora usa `--section-padding` arriba y abajo (más el carril del flotante). Test nuevo en `layout.spec`: el relleno vertical de About, Services, Stats, Gallery, Cta y el relleno superior del pie coinciden en los seis tamaños.
 
 ### Etapa 6: Test de responsive general y documentación
 

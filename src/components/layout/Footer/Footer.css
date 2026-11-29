@@ -1,7 +1,7 @@
 @layer components {
   .footer {
-    padding-block: var(--space-fluid-md)
-      calc(var(--space-fluid-md) + 4.5rem + env(safe-area-inset-bottom, 0px));
+    padding-block: var(--section-padding)
+      calc(var(--section-padding) + 4.5rem + env(safe-area-inset-bottom, 0px));
     font-size: var(--text-ui);
     color: var(--color-text-secondary);
     background-color: var(--color-background-alt);

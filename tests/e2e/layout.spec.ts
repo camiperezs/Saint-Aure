@@ -191,3 +191,40 @@ test("desktop navigation is visible without a menu button", async ({
   await expect(page.locator(".header__nav")).toBeVisible();
   await expect(page.locator("[data-menu-button]")).toBeHidden();
 });
+
+for (const [width, height] of [
+  [1280, 593],
+  [1366, 768],
+  [1920, 1080],
+  [1024, 600],
+  [820, 1180],
+  [390, 844],
+  [360, 640],
+]) {
+  test(`sections keep the same distance between them at ${width}×${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+
+    const paddings = await page.evaluate(() => {
+      const read = (selector: string, side: "Top" | "Bottom") => {
+        const element = document.querySelector(selector);
+        if (!element) return -1;
+        const style = getComputedStyle(element);
+        return parseFloat(style[`padding${side}`]);
+      };
+      const sections = ["#about", "#services", "#stats", "#gallery", "#cta"];
+      return [
+        ...sections.flatMap((selector) => [
+          read(selector, "Top"),
+          read(selector, "Bottom"),
+        ]),
+        read("footer", "Top"),
+      ];
+    });
+
+    expect(paddings.every((value) => value > 0)).toBe(true);
+    expect(new Set(paddings.map((value) => Math.round(value))).size).toBe(1);
+  });
+}
