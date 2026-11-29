@@ -31,6 +31,10 @@
     color: var(--button-color);
   }
 
+  .button > .icon {
+    font-size: 1.3em;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .button:hover:not(:disabled, [aria-disabled="true"]) {
       background-color: var(--button-background-hover);
