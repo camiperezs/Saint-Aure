@@ -6,7 +6,7 @@ import bridalGlam from "@/assets/images/services/bridal-glam.webp";
 import balayageArt from "@/assets/images/services/balayage-art.webp";
 import eventsGlam from "@/assets/images/services/events-glam.webp";
 import colorGlow from "@/assets/images/services/color-glow.webp";
-import sleekHair from "@/assets/images/services/sleek-hair.webp";
+import sleekHair from "@/assets/images/services/sleek-hair.jpg";
 import balayageRubioOndas from "@/assets/images/gallery/balayage-rubio-ondas.webp";
 import recogidoOndasSueltas from "@/assets/images/gallery/recogido-ondas-sueltas.webp";
 import ojoDeTigre from "@/assets/images/gallery/ojo-de-tigre.webp";
@@ -77,7 +77,7 @@ const services: Service[] = [
       "Tratamientos de alisado que reducen el frizz y dejan el cabello dócil por meses.",
     image: {
       src: sleekHair,
-      alt: "Cabello largo, lacio y con brillo",
+      alt: "Cabello largo, lacio, rubio miel y con brillo, visto de espaldas",
     },
     category: "Textura",
     duration: "2–4 hs según largo",
