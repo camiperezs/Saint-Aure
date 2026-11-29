@@ -63,17 +63,19 @@ const services: Service[] = [
   },
   {
     id: "color-glow",
-    title: "Color & Glow",
+    title: "Color Tono & Brillo",
     description:
-      "Diagnóstico del tono ideal para tu piel y coloración pareja de raíz a puntas.",
+      "Color personalizado para darle nueva vida a tu cabello. Más brillo, más intención y un resultado que hable de vos.",
     image: {
       src: colorGlow,
-      alt: "Coloración castaño profundo y brillante",
+      alt: "Cabello largo en capas, color cobrizo intenso y brillante, visto de espaldas",
     },
-    category: "Tono & brillo",
+    category: "Tono & Brillo",
+    duration: "Desde 60 min",
     modality: "Presencial",
-    includes: "diagnóstico de tono",
-    actionLabel: "I do! Darling",
+    includes:
+      "diagnóstico, elección del tono ideal y asesoramiento de mantenimiento.",
+    actionLabel: "Color Me Iconic",
   },
   {
     id: "sleek-hair",
