@@ -185,7 +185,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 | Component        | Responsibility                                                     |
 | ---------------- | ------------------------------------------------------------------ |
-| `CallToAction`   | Standalone conversion block                                        |
+| `Cta`            | Conversion section: shortcuts and a WhatsApp chat preview          |
 | `WhatsAppButton` | Reusable WhatsApp action, including optional floating presentation |
 | `SocialLinks`    | Social profile links                                               |
 | `Button`         | Shared link/button presentation                                    |
@@ -195,15 +195,13 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 | `Card`           | Generic visual card where a domain-specific card is unnecessary    |
 | `Badge`          | Small status or category label where appropriate                   |
 
-**CallToAction**
+**Cta**
 
-- Variants: Simple, Split and Badge (dark translucent panel with a circular logo `image` above the title, forced `data-theme="dark"`).
-- Image is optional.
-- One primary action and one optional secondary action.
-- Supported action types: internal link, external link, WhatsApp, email and phone.
-- Visual styling is controlled by the design system rather than hardcoded per client.
-- Action links should use a shared URL/action resolution strategy where possible.
-- Actions support a `link` variant (no border, uppercase) and `iconPosition: "start" | "end"`; the trailing arrow shifts slightly on hover and focus.
+- One component, `Cta.astro`, with no variants. Pieces in the same folder: `CtaPrompts` (shortcut buttons), `CtaChat` (phone with the brand logo, greeting and send button) and `CtaBubble`.
+- Contract (`src/types/cta.ts`): `eyebrow`, `title` (segments, `accent` in gold italics), `description`, `prompts` (`label` + `message`), `promptsLabel` and `chat` (`name`, `caption`, `greeting`, `sendLabel`). The logo comes from `site.logo`.
+- Each shortcut is a `<button aria-pressed>` with `data-message` and `data-href` (WhatsApp URL built on the server). `cta-prompts.ts` swaps the outgoing bubble text (180 ms fade, instant with `prefers-reduced-motion`) and the send link. Without JS the button already carries the first message.
+- Full-screen section from 52rem, covered by `viewport-fit.spec`.
+- Actions elsewhere support a `link` variant (no border, uppercase) and `iconPosition: "start" | "end"`; the trailing arrow shifts slightly on hover and focus.
 - `--color-accent-text` is the semantic token for decorative gold text (quotes, display numerals); `check:contrast` validates it at 4.5:1 in both themes.
 
 **WhatsApp**
@@ -591,7 +589,7 @@ Recommended order:
 7. Build the three main sections: About, Services and Contact.
 8. Build reusable WhatsApp, social and form integration foundations.
 9. Build complementary sections: Benefits, Gallery, Testimonials, Process, FAQ and Location.
-10. Build CallToAction and optional Floating WhatsApp.
+10. Build Cta and optional Floating WhatsApp.
 11. Implement SEO metadata, sitemap, robots directives and structured data rules.
 12. Test, optimize and document the deployment workflow.
 

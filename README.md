@@ -22,7 +22,7 @@ Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar
 
 ## Saint Aure: movimiento
 
-La home usa GSAP (`ScrollTrigger` y `SplitText`) empaquetado en un único módulo, `src/scripts/motion/index.ts`, que solo se carga en la home (unos 49 kB gzip; presupuesto: 60 kB). Es una excepción de Saint Aure: hero, About, Stats, Gallery, catálogo de Services, CTA, Header y Button se reescribieron para esto y van a dar conflicto al traer cambios de la plantilla (se resuelven a favor de Saint Aure).
+La home usa GSAP (`ScrollTrigger` y `SplitText`) empaquetado en un único módulo, `src/scripts/motion/index.ts`, que solo se carga en la home (unos 49 kB gzip; presupuesto: 60 kB). Es una excepción de Saint Aure: hero, About, Stats, Gallery, catálogo de Services, Cta, Header y Button se reescribieron para esto y van a dar conflicto al traer cambios de la plantilla (se resuelven a favor de Saint Aure).
 
 - `has-motion` en `<html>` lo agrega `src/scripts/inline/motion-init.js` solo con `prefers-reduced-motion: no-preference`; los estados iniciales ocultos viven en CSS bajo esa clase. Sin JS, con movimiento reducido o si el módulo no arranca en 3 s, la página se ve completa y estática.
 - La galería (`mosaic`) no usa movimiento de scroll: solo el revelado común y la ampliación con lupa (`src/scripts/lightbox.ts`).
@@ -85,7 +85,7 @@ Para crear la landing de un cliente, seguí la guía [Crear una landing nueva](d
 | FAQ          | Accordion, Grid                         |
 | Location     | Map, Information                        |
 | Contact      | Split, Centered, Form                   |
-| CTA Banner   | Simple, Split, Badge                    |
+| Cta          | Única (atajos de chat de WhatsApp)      |
 | Logos        | Row, Grid                               |
 | Stats        | Banner de placas doradas (una variante) |
 | Pricing      | Planes con plan destacado               |

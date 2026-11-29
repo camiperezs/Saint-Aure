@@ -23,6 +23,20 @@
     border-end-end-radius: var(--radius-sm);
   }
 
+  .cta-bubble--out {
+    transition: opacity 180ms ease;
+  }
+
+  .cta-bubble--out.is-fading {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-bubble--out {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .cta-bubble {
       border: 1px solid CanvasText;

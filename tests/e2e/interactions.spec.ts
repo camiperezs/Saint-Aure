@@ -113,3 +113,31 @@ test("external WhatsApp links open safely in a new tab", async ({ page }) => {
     await expect(link).toHaveAttribute("rel", /noopener/);
   }
 });
+
+test("cta shortcuts change the chat message and the WhatsApp link", async ({
+  page,
+}) => {
+  const prompts = page.locator(".cta-prompts__item");
+  test.skip((await prompts.count()) < 3, "No CTA shortcuts on this page");
+
+  const bubble = page.locator(".cta-bubble--out");
+  const send = page.locator(".cta-chat__send");
+  const firstMessage =
+    (await prompts.first().getAttribute("data-message")) ?? "";
+
+  const sentText = async () =>
+    new URL((await send.getAttribute("href")) ?? "").searchParams.get("text");
+
+  await expect(bubble).toHaveText(firstMessage);
+  expect(await sentText()).toBe(firstMessage);
+
+  const third = prompts.nth(2);
+  const message = (await third.getAttribute("data-message")) ?? "";
+  await third.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(third).toHaveAttribute("aria-pressed", "true");
+  await expect(prompts.first()).toHaveAttribute("aria-pressed", "false");
+  await expect(bubble).toHaveText(message);
+  expect(await sentText()).toBe(message);
+});

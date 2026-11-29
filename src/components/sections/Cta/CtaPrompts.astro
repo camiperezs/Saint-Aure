@@ -9,7 +9,7 @@ interface Props {
 const { label, prompts } = Astro.props;
 ---
 
-<div class="cta-prompts" role="group" aria-label={label}>
+<div class="cta-prompts" data-cta-prompts role="group" aria-label={label}>
   {prompts.map((prompt, index) => (
     <button
       class="cta-prompts__item"
@@ -22,3 +22,7 @@ const { label, prompts } = Astro.props;
     </button>
   ))}
 </div>
+
+<script>
+  import "./cta-prompts";
+</script>

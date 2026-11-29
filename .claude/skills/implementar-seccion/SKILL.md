@@ -88,7 +88,7 @@ Orden de trabajo (cada una es una etapa propia, la siguiente solo cuando la ante
 | Services (acordeón)    | Hecha                                                      |
 | Gallery                | Sin plan                                                   |
 | Stats                  | Hecha                                                      |
-| CTA                    | Sin plan                                                   |
+| CTA                    | Hecha                                                      |
 | Footer                 | Sin plan                                                   |
 
 Al abrir cada una: limpiar sus variantes sin uso, los tipos y los scripts asociados, y sumar la sección al test `viewport-fit`.

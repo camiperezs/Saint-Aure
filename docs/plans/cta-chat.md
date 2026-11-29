@@ -84,7 +84,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/cta-chat.m
 - **Archivos**: crear `src/components/sections/Cta/cta-prompts.ts` (junto al componente, como `hero-pause.ts`) y cargarlo desde `Cta.astro`; `tests/e2e/interactions.spec.ts` (atajo 3 → `aria-pressed="true"` solo en él, la burbuja muestra su mensaje y el `href` del botón contiene el mensaje codificado; sin tocar nada, el `href` lleva el primer mensaje); `README.md`, `docs/architecture/overview.md` (`Cta`, contrato con `prompts` y `chat`); `.claude/skills/implementar-seccion/SKILL.md` (CTA → Hecha).
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test interactions conversions viewport-fit`. En el navegador a 375 y 1280 px, claro y oscuro: cambiar de atajo con mouse y con teclado (Tab + Enter/Espacio), foco visible, fundido de la burbuja y que con reduced-motion no haya fundido. Abrir el enlace y confirmar que WhatsApp recibe el mensaje elegido.
 - **Modelo sugerido**: Sonnet (script chico siguiendo el patrón de `hero-pause.ts`, tests y docs).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Notas: el fundido es la clase `is-fading` (opacidad, 180 ms) en `CtaBubble.css`; con `prefers-reduced-motion` el script cambia el texto sin fundido. El test compara el parámetro `text` del `href` (la URL usa `+` y no `%20`). Verificado con tests e2e; no se hizo la pasada manual en navegador.
 
 ## Retoques
 
