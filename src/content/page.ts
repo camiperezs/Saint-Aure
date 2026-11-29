@@ -44,6 +44,7 @@ const services: Service[] = [
     category: "Iluminación",
     modality: "Presencial",
     includes: "diagnóstico previo y diseño personalizado de color.",
+    actionLabel: "Glow me, babe",
   },
   {
     id: "events-glam",
@@ -58,6 +59,7 @@ const services: Service[] = [
     duration: "60–90 min",
     modality: "Presencial o a domicilio",
     includes: "recogidos y ondas",
+    actionLabel: "I do! Darling",
   },
   {
     id: "color-glow",
@@ -71,6 +73,7 @@ const services: Service[] = [
     category: "Tono & brillo",
     modality: "Presencial",
     includes: "diagnóstico de tono",
+    actionLabel: "I do! Darling",
   },
   {
     id: "sleek-hair",
@@ -85,6 +88,7 @@ const services: Service[] = [
     duration: "2–4 hs según largo",
     modality: "Presencial",
     includes: "control de frizz",
+    actionLabel: "I do! Darling",
   },
 ];
 

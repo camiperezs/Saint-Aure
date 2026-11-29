@@ -35,7 +35,7 @@ export interface Service {
   duration?: string;
   modality: string;
   includes: string;
-  actionLabel?: string;
+  actionLabel: string;
 }
 
 export interface ServiceLabels {
