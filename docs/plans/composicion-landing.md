@@ -103,7 +103,11 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: `tests/e2e/viewport-fit.spec.ts` (pantalla completa para Services, Gallery y Cta; "no más de una pantalla" para About y Stats), documentación de arquitectura y README, tabla de secciones de la skill.
 - **Verificación**: `npm run check`, `lint`, `format:check`, `build`, `npx playwright test` completo, `npm run check:launch`. Capturas de página completa a 1366×768, 1440×900, 1920×1080 y 390 px, en claro y oscuro, miradas de punta a punta.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así:
+  - `viewport-fit.spec.ts` nombra el contrato en cada test ("ocupa" para Services, Gallery y Cta; "entra en" para hero, About y Stats). El hero no lleva `fill`: su alto tiene tope en 62rem (992 px a 1920×1080) por D3, así que no ocupa la pantalla en pantallas altas, y eso es a propósito.
+  - Alturas medidas (1366 / 1440 / 1920): hero 768 / 900 / 992, About 679 / 785 / 839, Stats 436 / 488 / 528, y Services, Gallery y Cta igual a la pantalla. Sin scroll horizontal a 390 px.
+  - La tabla de altos y las reglas de fondo continuo y relleno pasaron a la regla 2 de `implementar-seccion` (ya no remite a este plan) y a la sección 9.11 de `docs/architecture/overview.md`. El README tiene un resumen y la tabla de secciones corregida (Hero único).
+  - Para cerrar el plan faltan los retoques.
 
 ## Retoques
 
@@ -111,3 +115,4 @@ Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
 
 - En claro, la sombra (`--hero-photo-fx`) y la base de la foto del hero se cortan en línea recta en el borde inferior del hero (`overflow: hidden`). Ya pasaba antes de la etapa 1; ahora que el fondo es continuo se nota un poco más. Ver si conviene desvanecer la base de la foto.
 - Al llegar a una sección de pantalla completa por ancla (`#services`), `scroll-padding-block-start: 5rem` de `global.css` la deja 80 px más abajo, el header se oculta al bajar y quedan 80 px de About arriba y la navegación de Services cortada abajo. Ver si las secciones de pantalla completa llevan `scroll-margin-block-start` negativo para quedar alineadas al borde superior. Ya pasaba antes de la etapa 2.
+- A 1920×1080 queda un hueco de unos 350 px entre el final de la grilla de Gallery y el contenido del Cta (relleno inferior de Gallery más el centrado vertical del Cta, cuyo contenido es más bajo que la pantalla). A 1366 casi no se nota. Ver si Gallery centra su contenido o si el Cta se alinea más arriba.

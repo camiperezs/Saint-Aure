@@ -17,7 +17,8 @@ const SECTIONS = [
 
 for (const screen of SCREENS) {
   for (const section of SECTIONS) {
-    test(`${section.name} entra en una pantalla a ${screen.width}×${screen.height}`, async ({
+    const contract = section.fill ? "ocupa" : "entra en";
+    test(`${section.name} ${contract} una pantalla a ${screen.width}×${screen.height}`, async ({
       page,
       isMobile,
     }) => {

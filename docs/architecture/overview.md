@@ -90,7 +90,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - Required: `title`, `paragraphs`, `image`, `steps`, `quote`, `quoteAuthor`. Optional: `eyebrow`, `specialties` (`{ label; href }[]`, links that open the matching service), `quoteAccent`, `quoteRole`, `action`. `titleAccent` and `quoteAccent` are exact substrings wrapped in `<em>` by string splitting (no HTML in content).
 - The portrait is straight, with no radius, frame or shadow, and fills its column through an absolutely positioned frame, so the photo never sets the row height. Its `object-fit: cover` crop is centred on the hair.
 - The CTA is a flat primary button; the metallic gradient and glow are disabled only inside `.about`.
-- The section uses `--section-spacing-compact` so it fits one screen (height at most `100svh` minus the header at 1366×768); `tests/e2e/viewport-fit.spec.ts` measures it.
+- The section measures its content, with `--section-padding-content`, and fits one screen (height at most `100svh` minus the header at 1366×768); `tests/e2e/viewport-fit.spec.ts` measures it.
 - The section is labelled by its heading (`aria-labelledby`). Motion: the photo reveals with `clip-path` and has a scrubbed inner parallax (`src/scripts/motion/about.ts`).
 - ImageBackground supports overlay, opacity, content position and image focal point.
 - Uses semantic section markup and a heading hierarchy consistent with the page.
@@ -99,7 +99,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 
 - Receives a collection of services. Single accordion component (`Services.astro`, `src/scripts/services.ts`), no variants.
 - Each service has `title`, `description`, `image`, `category`, optional `duration` (shown as the `toConfirm` label when missing), `modality` and `includes`; the section has an optional `note` shown under the title (Saint Aure: "Presupuesto a medida"); the CTA is WhatsApp with `Hola, quiero consultar por {title}.`. `ServiceLabels` supplies `previous`, `next`, `toConfirm`, `view`, `duration`, `modality` and `includes`.
-- Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fits one screen (`viewport-fit` test).
+- Accordion semantics: the first item is open in the server HTML (works without JS); each photo is a `button` with `aria-expanded`/`aria-controls`, closed panels are `inert`, segments are buttons with `aria-pressed`, and ← → move between items from a segment. Click opens an item; hover opens it after an intent delay (`--duration-intent`) only above 1120 px. The script is bundled by Astro (no CSP hash) and `prefers-reduced-motion` disables transitions. The section fills one screen (`--section-screen-min`, `--section-padding-screen`; `viewport-fit` test). The accordion cards keep `--color-background`; the section itself paints no background.
 - Price formats: fixed, starting-at and on-request.
 - Both individual service CTAs and a general section CTA are optional.
 - Featured item is selected explicitly with a `featured` property, not implicitly by array order.
@@ -200,7 +200,7 @@ The Footer has Compact and Expanded variants. Detailed content contracts and exa
 - One component, `Cta.astro`, with no variants. Pieces in the same folder: `CtaPrompts` (shortcut buttons), `CtaChat` (phone with the brand logo, greeting and send button) and `CtaBubble`.
 - Contract (`src/types/cta.ts`): `eyebrow`, `title` (segments, `accent` in gold italics), `description`, `prompts` (`label` + `message`), `promptsLabel` and `chat` (`name`, `caption`, `greeting`, `sendLabel`). The logo comes from `site.logo`.
 - Each shortcut is a `<button aria-pressed>` with `data-message` and `data-href` (WhatsApp URL built on the server). `cta-prompts.ts` swaps the outgoing bubble text and the send link; the bubble settles in from the bottom right (320 ms Web Animations API, no animation with `prefers-reduced-motion`). The send button is static: no magnetic effect and no press scale. Without JS the button already carries the first message.
-- Full-screen section from 52rem, covered by `viewport-fit.spec`.
+- Full-screen section from 52rem (`--section-padding-screen`), content height with `--section-padding-content` below it, covered by `viewport-fit.spec`. The glow behind the phone is the last glow of `.backdrop`, not a pseudo-element of the section.
 - Actions elsewhere support a `link` variant (no border, uppercase) and `iconPosition: "start" | "end"`; the trailing arrow shifts slightly on hover and focus.
 - `--color-accent-text` is the semantic token for decorative gold text (quotes, display numerals); `check:contrast` validates it at 4.5:1 in both themes.
 
@@ -369,7 +369,7 @@ Use CSS custom properties for:
 
 Components consume semantic tokens and must not hardcode client brand colors. Client theme configuration remains separate from component markup.
 
-No `#hex` or `rgba()` value is written outside `tokens/`, `themes/`, `presets/` and the palette in `site.ts`. Accent halos, borders and glows use the semantic tokens in `src/styles/tokens/surfaces.css` (`--color-accent-soft`, `--color-accent-border`, `--color-accent-border-strong`, `--color-accent-highlight`, `--shadow-glow`, `--color-scrim`) or `color-mix()` over existing tokens. Unused scale tokens (spacing, elevation, easing, radius) are kept as template scale on purpose.
+No `#hex`, `rgb()` or `rgba()` value is written outside the palette in `site.ts` and the global status scales in `src/styles/tokens/colors.css`. Themes, component tokens (`hero-tokens.css`, the Gallery lightbox) and scripts (`hero-dust.ts` reads `--hero-dust`) derive every color from `--color-*` tokens with `color-mix()`. Accent halos, borders and glows use the semantic tokens in `src/styles/tokens/surfaces.css` (`--color-accent-soft`, `--color-accent-border`, `--color-accent-border-strong`, `--color-accent-highlight`, `--shadow-glow`, `--color-scrim`) or `color-mix()` over existing tokens. Unused scale tokens (spacing, elevation, easing, radius) are kept as template scale on purpose.
 
 #### Client appearance configuration
 
@@ -478,10 +478,30 @@ Sections share one vocabulary, defined once as tokens and a utility instead of p
 - **Surface tokens** (`src/styles/tokens/surfaces.css`): `--surface-panel-bg`, `--surface-panel-border`, `--surface-panel-border-hover`, `--surface-rule-color` and `--surface-rule-size`. They derive from semantic tokens, never from hex values. They are declared on `:root, [data-theme]` so sections with their own theme recompute them; declaring them on `:root` alone resolves them with the page theme and breaks contrast.
 - **`.panel`** (`src/styles/utilities/panel.css`): translucent background, 1px border, `--preset-card-radius`, no shadow. The border turns gold on hover only with `(hover: hover) and (pointer: fine)`; no zoom or shadow. `.panel--ruled` adds the 2rem gold rule on top, the same stroke as the Hero eyebrow.
 - **Eyebrow**: uppercase with wide tracking (`--eyebrow-transform`, `--eyebrow-tracking`), gold (`--color-link`), always paired with the rule.
-- **Stats** (Saint Aure): a single variant, a dark band (`data-theme="dark"` in both themes) with gold plaques: 1px outer frame, inner frame 8px in, 2px gold rule on top, gradient serif figure. The contract is `eyebrow?`, `title`, `titleAccent?` and `items` (`value`, `label`, `description?`); the `row`, `cards` and `ruled` variants and `kind: "text"` were removed. A one-time specular sheen runs along the inner frame on entering view and on hover (`@property --sheen-angle`, `--duration-sheen`), static with reduced motion or without JS. On desktop the band stays at or under 60% of the viewport height (`viewport-fit` test).
+- **Stats** (Saint Aure): a single variant, a band that follows the page theme, with no background of its own: `--color-accent-border` rules above and below, and plaques on `--surface-panel-bg` with a 1px outer frame, inner frame 8px in, 2px gold rule on top and a serif figure in a `--color-accent-text` gradient. The contract is `eyebrow?`, `title`, `titleAccent?` and `items` (`value`, `label`, `description?`); the `row`, `cards` and `ruled` variants and `kind: "text"` were removed. A one-time specular sheen runs along the inner frame on entering view and on hover (`@property --sheen-angle`, `--duration-sheen`), static with reduced motion or without JS. On desktop the band stays at or under 60% of the viewport height (`viewport-fit` test).
 - **About hashtags** (Saint Aure): built from `services` (`label` = service title, `href` = `#services-<id>`), so they cannot drift from the service names. `src/scripts/services.ts` opens the matching service on load, on `hashchange` and on click.
 
 Use `.panel` instead of `Card` when the section belongs to this language (Testimonials cards now do). `Card` remains the generic surface driven by the preset (`border`, `shadow`, `flat`). Sections without a justified visual change (Services grid/list, Process, FAQ) keep their current styling; migrate them only when a client needs it, and as an opt-in variant.
+
+### 9.11 Page composition (Saint Aure)
+
+The landing reads as one page, not as stacked templates:
+
+- **Continuous backdrop.** `<main class="backdrop">` (`src/styles/utilities/backdrop.css`) paints a single `::before` with the shared glows of `surfaces.css` (`--glow-warm`, `--glow-soft`, `--glow-core`, `--glow-band`, `--glow-ambient`, defined per theme). The glows sit at fixed `svh` offsets and fade towards the bottom; the last one is anchored to the end of `<main>` behind the Cta phone. The Hero paints no background and its `.hero__bg` fades out with `mask-image`. Sections never paint a flat background of their own and there is no `background` / `background-alt` alternation; a section that needs separation uses a fine border or a translucent veil.
+- **Section heights.**
+
+  | Order | Section  | Height                                                                 |
+  | ----- | -------- | ---------------------------------------------------------------------- |
+  | 1     | Hero     | Its own: `clamp(40rem, 100svh, 62rem)` (the opening, capped at 992 px) |
+  | 2     | About    | Its content, at most one screen minus the header                       |
+  | 3     | Services | Full screen                                                            |
+  | 4     | Stats    | Its content, at most 60% of the screen                                 |
+  | 5     | Gallery  | Full screen                                                            |
+  | 6     | Cta      | Full screen from 52rem                                                 |
+
+- **One vertical rhythm.** Full-screen sections use `min-block-size: var(--section-screen-min)` (`100svh`) with `padding-block: var(--section-padding-screen)` and centred content; content sections use `--section-padding-content`. Both live in `src/styles/tokens/spacing.css`, next to `--header-height` in `layout.css`. Sections do not declare their own `clamp()` padding.
+- **Measured, not estimated.** `tests/e2e/viewport-fit.spec.ts` checks every section at 1366×768, 1440×900 and 1920×1080: no section is taller than the screen, and Services, Gallery and Cta (`fill: true`) also fill it.
+- **Code hygiene.** No comments anywhere in the code or configuration, no `style=""` attributes, and scripts only set CSS custom properties through `style.setProperty` (the lightbox lens), never layout properties.
 
 ## 10. Responsive behavior and accessibility
 

@@ -14,7 +14,7 @@ Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar
 - [ ] **Dominio**: `url` en `site.ts` (hoy `https://saintaure.com.ar`, sin confirmar).
 - [ ] **Texto y foto de About**: la cita, los pasos, el nombre del profesional ("Tomas Mooney") y la foto `about-portrait.png` son provisorios. Confirmarlos con la clienta.
 - [ ] **Servicios**: la categoría, el «incluye» y la modalidad de cada servicio salen del mockup y no están confirmados; faltan las duraciones de Balayage y Colorimetría (hoy muestran «A confirmar»). Se editan en `src/content/page.ts`.
-- [ ] **Fotos**: la galería (hoy `/placeholders/`). Van en `src/assets/images/`, con `alt` descriptivo. El hero ya usa `hero-photo.webp` (ver abajo).
+- [ ] **Fotos**: Services y la galería ya usan fotos de trabajos en `src/assets/images/services/` y `gallery/`; confirmar con la clienta la selección y los `alt`. Cada imagen va en la carpeta de su sección con un nombre que diga qué es; los originales sin usar quedan en `design/originals/` (no se publican). El hero ya usa `hero-photo.webp` (ver abajo).
 - [ ] **Testimonios reales**: reemplazar los 3 "Clienta de ejemplo", con permiso de cada clienta.
 - [ ] **Logo**: SVG cuadrado para `public/favicon.svg`.
 - [ ] **Textos legales**: `privacy.md` y `terms.md` tienen los datos de Saint Aure, pero no los revisó un profesional. Hacerlos revisar antes de publicar.
@@ -39,6 +39,10 @@ El hero vive en `src/components/sections/Hero/` y el header en `src/components/l
 - **Movimiento**: todo en CSS dentro de `prefers-reduced-motion: no-preference`, sin `data-hero` ni GSAP, así que la entrada también corre sin JS. Las motas son un canvas (`hero-dust.ts`, script bundleado, sin hash de CSP) que se detiene fuera de pantalla y con la pestaña oculta. Como la órbita, el brillo y las motas duran más de 5 s, hay un botón de pausa (WCAG 2.2.2) que pone `data-paused` en el ancestro `[data-motion-scope]` y guarda la elección en `localStorage` (`saint-aure:hero-motion`). Con movimiento reducido o sin JS el botón no aparece. Lo cubre `tests/e2e/hero.spec.ts`.
 - **Header**: solo el isotipo, navegación centrada, contacto como texto subrayado (sin ícono ni caja) y una línea inferior con rombo dorado, todo en `Header.css`. Toma el color del texto de `--hero-header-ink` si el hero lo define. El botón flotante y todos los botones de WhatsApp usan el ícono `whatsapp` (es el valor por defecto de `resolveAction` y `WhatsAppButton`).
 - **Imágenes**: la foto del hero es `src/assets/images/hero/hero-photo.webp`, hecha a partir de `design/originals/works/hero-v2.png` con un fundido en el borde inferior. El logo es `public/brand/logo.webp` (256 px, con alfa, recortado del PNG con fondo blanco que mandó la clienta). Está en `public/` y no en `src/assets/` porque los scripts `check:contrast` y `check:launch` importan `site.ts` con node plano, y node no puede importar una imagen. Si llega un PNG con transparencia real, conviene volver a generarlo desde ahí.
+
+## Saint Aure: composición de la página
+
+Las secciones comparten un fondo continuo (`.backdrop` en `<main>`, con los glows `--glow-*` de `surfaces.css`) y no pintan fondo propio. Services, Gallery y Cta ocupan la pantalla (`--section-screen-min`, `--section-padding-screen`); About y Stats miden su contenido (`--section-padding-content`). Lo mide `tests/e2e/viewport-fit.spec.ts`. El detalle está en la sección 9.11 de [Arquitectura](docs/architecture/overview.md).
 
 ## Requisitos
 
@@ -75,7 +79,7 @@ Para crear la landing de un cliente, seguí la guía [Crear una landing nueva](d
 
 | Sección      | Variantes                               |
 | ------------ | --------------------------------------- |
-| Hero         | FullScreen, Compact, Split              |
+| Hero         | Único (Saint Aure, sin variantes)       |
 | About        | Única (sin variantes)                   |
 | Services     | Única (acordeón, sin variantes)         |
 | Benefits     | Grid, Horizontal                        |

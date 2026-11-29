@@ -20,7 +20,20 @@ La regla de fondo: **una sección no está terminada hasta que se vio, medida y 
 
 ### 2. La sección entra en una pantalla
 
-- Qué secciones ocupan la pantalla completa y cuáles miden lo que su contenido necesita lo define `docs/plans/composicion-landing.md`. Pantalla completa es `min-block-size: 100svh` con el contenido centrado y con márgenes propios; nunca una sección pegada a los bordes. Ninguna sección pinta un fondo plano propio: el fondo es continuo (D1 del plan).
+- Qué secciones ocupan la pantalla completa y cuáles miden lo que su contenido necesita:
+
+  | Orden | Sección  | Alto                                                     |
+  | ----- | -------- | -------------------------------------------------------- |
+  | 1     | Hero     | Propio, `clamp(40rem, 100svh, 62rem)`: es la apertura    |
+  | 2     | About    | Lo que mida, como máximo una pantalla menos el header    |
+  | 3     | Services | Pantalla completa                                        |
+  | 4     | Stats    | Lo que mida, banner bajo: como máximo 60 % de la pantalla |
+  | 5     | Gallery  | Pantalla completa                                        |
+  | 6     | Cta      | Pantalla completa desde 52rem                            |
+
+- Pantalla completa es `min-block-size: var(--section-screen-min)` con `padding-block: var(--section-padding-screen)` y el contenido centrado; nunca una sección pegada a los bordes. "Lo que mida" es sin `min-block-size`, con `--section-padding-content`. Ninguna sección declara su propio `clamp()` de relleno.
+- Ninguna sección pinta un fondo plano propio: el fondo es continuo (`.backdrop` en `<main>`, con los glows `--glow-*`). Si una sección necesita separarse, usa un borde fino o un velo traslúcido. Un resplandor detrás de una pieza se suma como glow de `.backdrop`, no como `::before` de la sección.
+- Se revisa la página entera, no solo la sección: captura de página completa a 1366×768, 1440×900 y 1920×1080, en claro y oscuro, mirando las uniones con las secciones vecinas.
 - Alto de la sección menor o igual a `100svh` menos el alto del header, medido a **1366×768** (el piso). Tiene que cumplirse también a 1440×900 y 1920×1080, en claro y oscuro, con zoom al 100 %.
 - Se logra con el relleno vertical y los tamaños de la escala compartida (regla 3), no con textos más chicos solo en esa sección ni con `overflow: hidden`.
 - Se mide, no se estima. Con Playwright: `section.getBoundingClientRect().height` contra `innerHeight - header`. Cada sección corregida se suma a `tests/e2e/viewport-fit.spec.ts`.
