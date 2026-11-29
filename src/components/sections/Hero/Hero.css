@@ -99,20 +99,12 @@
   }
 
   .hero__lead {
-    max-inline-size: 38ch;
+    max-inline-size: 34ch;
     margin: 0 0 2.1rem;
     font-size: max(1rem, calc(19 * var(--u)));
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--color-text-secondary);
     text-wrap: pretty;
-  }
-
-  .hero__lead p {
-    margin: 0 0 0.8em;
-  }
-
-  .hero__lead p:last-child {
-    margin-block-end: 0;
   }
 
   .hero__actions {

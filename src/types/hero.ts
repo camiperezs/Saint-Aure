@@ -11,7 +11,7 @@ export type TitleLine = TitleSegment[];
 export interface Hero {
   eyebrow: string;
   titleLines: TitleLine[];
-  paragraphs: string[];
+  description: string;
   image: { src: ImageMetadata; alt: string };
   primaryAction: Action;
   secondaryAction: Action;
