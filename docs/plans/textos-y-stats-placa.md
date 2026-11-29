@@ -19,14 +19,14 @@ Se implementa en este orden: textos del Hero, textos de About y Services, y reci
   3. `3` · "Zonas de atención" · "Rosario, Roldán y Baigorria, presencial y a domicilio".
      Se cambió "Rosario, Roldán y Baigorria" como cifra por "3" porque el texto largo no entra en una placa a tamaño de cifra.
 - **D7 — Hero.** El texto de la izquierda queda así (el titular y los párrafos reemplazan a los de hoy; los botones no cambian):
-  - eyebrow: `THE ARTIST BEHIND THE MAGIC`
+  - eyebrow: queda `Saint Aure` (corrección de Camila: "THE ARTIST BEHIND THE MAGIC" no es del Hero sino de About Me; ver D8)
   - titular: `Hola, soy Tomás.`
   - párrafos (tres, en este orden):
     1. "16 años creando belleza, rompiendo reglas y haciendo de mi locura una forma de arte."
     2. "No hago simplemente pelo. Creo versiones de vos que todavía no conocés, pero que vas a amar."
     3. "Mucho talento. Mucha pasión. Cada creación, una declaración de identidad."
   - Contrato: `Hero.description: string` pasa a `Hero.paragraphs: string[]` y `Hero.titleLines` queda con una línea. Hay que medir que el bloque con tres párrafos siga entrando en una pantalla a 1366×768 (regla 2); si no entra, el recurso es el relleno y la medida del texto, no un tamaño propio.
-- **D8 — About.** `eyebrow`: `About Me`. Los tres pasos se reemplazan por los de abajo (título / descripción):
+- **D8 — About.** `eyebrow`: `About Me`. **Pendiente de confirmar con Camila en la etapa 2:** el texto `THE ARTIST BEHIND THE MAGIC` pertenece a About Me (¿reemplaza al eyebrow, o va como subtítulo bajo "About Me"?). Los tres pasos se reemplazan por los de abajo (título / descripción):
   1. **Let's talk, babe** / "Me contás qué soñás, analizamos tu cabello y encontramos esa versión de vos que merece salir a la luz. Acá no improvisamos, creamos."
   2. **Luxury, no surprises** / "Cada cabello es un universo y cada servicio una experiencia personalizada. Presupuestos claros, asesoramiento real y cero letra chica."
   3. **Your moment** / "En mi espacio, en tu casa o en ese evento. Me encargo de que te sientas tan espectacular como te vas a ver."
@@ -45,7 +45,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/textos-y-s
 - **Archivos**: `src/types/hero.ts`, `src/components/sections/Hero/Hero.astro`, `Hero.css` (y `HeroTitle.css` si hace falta), `src/content/page.ts`, `tests/e2e/viewport-fit.spec.ts` (si el hero ya está, solo se confirma que pasa), `src/dev/catalog.ts` si arma un Hero.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test viewport-fit`. Capturas a 1366×768, 1440×900, 1920×1080 y 390 px, claro y oscuro: leerlas. Medir el alto del Hero a 1366×768.
 - **Modelo sugerido**: Opus (ajuste visual y de altura con tres párrafos).
-- **Estado**: Pendiente.
+- **Estado**: Implementada.
 
 ### Etapa 2: About y Services (nombres, pasos y hashtags con link)
 

@@ -11,9 +11,10 @@ test("el hero tiene un único h1 con el acento y sus dos acciones", async ({
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(hero.locator("h1")).toHaveId("hero-title");
   await expect(hero).toHaveAttribute("aria-labelledby", "hero-title");
-  await expect(hero.locator("h1 em")).toHaveText("imaginaste,");
+  await expect(hero.locator("h1 em")).toHaveText("Tomás.");
+  await expect(hero.locator(".hero__lead p")).toHaveCount(3);
   await expect(hero.locator(".hero__lead")).toContainText(
-    "Rosario, Roldán y Baigorria",
+    "16 años creando belleza",
   );
 
   const whatsapp = hero.getByRole("link", { name: "Consultar por WhatsApp" });

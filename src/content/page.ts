@@ -84,14 +84,12 @@ const services: Service[] = [
 export const page = {
   hero: {
     eyebrow: "Saint Aure",
-    titleLines: [
-      [{ text: "El cabello que" }],
-      [{ text: "imaginaste,", accent: true }, { text: " en" }],
-      [{ text: "las manos que lo" }],
-      [{ text: "hacen realidad" }],
+    titleLines: [[{ text: "Hola, soy " }, { text: "Tomás.", accent: true }]],
+    paragraphs: [
+      "16 años creando belleza, rompiendo reglas y haciendo de mi locura una forma de arte.",
+      "No hago simplemente pelo. Creo versiones de vos que todavía no conocés, pero que vas a amar.",
+      "Mucho talento. Mucha pasión. Cada creación, una declaración de identidad.",
     ],
-    description:
-      "16 años de experiencia. Atención presencial y a domicilio en Rosario, Roldán y Baigorria.",
     image: {
       src: heroPhoto,
       alt: "Mujer de espaldas con cabello largo ondulado y reflejos caramelo",
