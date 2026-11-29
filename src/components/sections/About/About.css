@@ -1,5 +1,4 @@
 @layer components {
-  /* Botón liso: sin gradiente metálico ni glow (solo dentro de About). */
   .about .button--primary,
   [data-theme="dark"] .about .button--primary {
     background-image: none;
@@ -14,9 +13,8 @@
     }
   }
 
-  /* Sección densa: usa el relleno compacto para entrar en una pantalla. */
   .about {
-    padding-block: var(--section-spacing-compact);
+    padding-block: var(--section-padding-content);
   }
 
   .about__image {
@@ -27,9 +25,6 @@
     display: block;
   }
 
-  /* Movimiento (src/scripts/motion/about.ts): solo con `has-motion`. El marco
-     recorta la foto (revelado y parallax interno); el `scale` individual deja
-     margen para que el desplazamiento no muestre los bordes. */
   .about__frame {
     overflow: hidden;
   }
@@ -107,7 +102,6 @@
     max-inline-size: 26rem;
   }
 
-  /* El marco rellena la caja: la foto no aporta altura propia. */
   .about__photo .about__frame {
     position: absolute;
     inset: 0;

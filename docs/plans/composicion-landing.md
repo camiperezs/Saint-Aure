@@ -51,7 +51,11 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 - **Archivos**: los CSS de About y Services (quitar `background`, `min-block-size` propio y `clamp()` de relleno; usar los tokens de la etapa 1), `viewport-fit.spec.ts`.
 - **Verificación**: lo de siempre más `npx playwright test viewport-fit services` (rehacer la build antes). Capturas de página completa de hero → About → Services.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Quedó así, para las etapas siguientes:
+  - Services: `min-block-size: var(--section-screen-min)` y `padding-block: var(--section-padding-screen)` (69 px a 1366×768, 81 px a 1440×900, 96 px a 1920×1080), sin fondo propio. Mide justo `100svh`. Las tarjetas del acordeón conservan su `--color-background` (son tarjetas, no fondo de sección).
+  - About: `padding-block: var(--section-padding-content)` (mismo valor que antes, 46–65 px). Mide 679 / 785 / 839 px. Sin comentarios en `About.css`.
+  - `viewport-fit.spec.ts` acepta `fill: true` en una sección para exigir también que ocupe la pantalla. Por ahora solo lo tiene Services; la etapa 3 se lo suma a Gallery y Cta.
+  - Los espacios internos con `clamp()` (márgenes del eslogan de About, cabecera y navegación de Services) no son relleno de sección y quedaron como estaban.
 
 ### Etapa 3: Stats, Gallery y Cta
 
@@ -94,3 +98,4 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/composicio
 Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
 
 - En claro, la sombra (`--hero-photo-fx`) y la base de la foto del hero se cortan en línea recta en el borde inferior del hero (`overflow: hidden`). Ya pasaba antes de la etapa 1; ahora que el fondo es continuo se nota un poco más. Ver si conviene desvanecer la base de la foto.
+- Al llegar a una sección de pantalla completa por ancla (`#services`), `scroll-padding-block-start: 5rem` de `global.css` la deja 80 px más abajo, el header se oculta al bajar y quedan 80 px de About arriba y la navegación de Services cortada abajo. Ver si las secciones de pantalla completa llevan `scroll-margin-block-start` negativo para quedar alineadas al borde superior. Ya pasaba antes de la etapa 2.

@@ -6,14 +6,10 @@ const SCREENS = [
   { width: 1920, height: 1080 },
 ];
 
-// El hero va debajo del header (overlay): ocupa toda la pantalla.
-// Secciones corregidas: cada una entra en `100svh` menos el alto del header.
-// Stats es un banner: `maxViewport` fija su tope como fracción de la pantalla.
-// Se suma una por una cuando se trabaja (docs/plans/componentes-unicos.md D10).
 const SECTIONS = [
   { name: "hero", selector: ".hero", underHeader: true },
   { name: "About", selector: "#about" },
-  { name: "Services", selector: "#services", underHeader: true },
+  { name: "Services", selector: "#services", underHeader: true, fill: true },
   { name: "Gallery", selector: "#gallery", underHeader: true },
   { name: "Stats", selector: "#stats", maxViewport: 0.6 },
   { name: "Cta", selector: "#cta", underHeader: true },
@@ -49,6 +45,7 @@ for (const screen of SCREENS) {
       );
 
       expect(height).toBeLessThanOrEqual(available + 1);
+      if (section.fill) expect(height).toBeGreaterThanOrEqual(available - 1);
     });
   }
 }

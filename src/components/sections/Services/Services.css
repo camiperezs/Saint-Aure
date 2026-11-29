@@ -2,9 +2,8 @@
   .services {
     display: flex;
     flex-direction: column;
-    min-block-size: 100svh;
-    padding-block: clamp(1rem, 2.5svh, 2rem);
-    background: var(--color-background-alt);
+    min-block-size: var(--section-screen-min);
+    padding-block: var(--section-padding-screen);
   }
 
   .services__inner,
