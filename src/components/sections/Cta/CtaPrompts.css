@@ -144,11 +144,10 @@
     }
 
     .cta-prompts__bar {
-      inline-size: calc(var(--cta-prompts-size, 0.3) * 100%);
+      inline-size: calc(var(--scroll-size, 0.3) * 100%);
       block-size: 100%;
       margin-inline-start: calc(
-        var(--cta-prompts-position, 0) * (1 - var(--cta-prompts-size, 0.3)) *
-          100%
+        var(--scroll-position, 0) * (1 - var(--scroll-size, 0.3)) * 100%
       );
       background-color: var(--color-accent-text);
       border-radius: inherit;

@@ -68,6 +68,10 @@
     list-style: none;
   }
 
+  .about__track {
+    display: none;
+  }
+
   .about__text {
     display: flex;
     flex-direction: column;
@@ -336,8 +340,14 @@
       grid-row: 2;
     }
 
-    .about__specialties {
+    .about__tags {
       grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .about__specialties {
       flex-wrap: nowrap;
       margin-inline: calc(50% - 50vw);
       padding-inline: calc(50vw - 50%);
@@ -357,6 +367,24 @@
     .about__specialties a {
       padding-inline: var(--space-3);
       white-space: nowrap;
+    }
+
+    .about__track {
+      display: block;
+      block-size: 2px;
+      overflow: hidden;
+      background-color: var(--color-border-subtle);
+      border-radius: 2px;
+    }
+
+    .about__bar {
+      inline-size: calc(var(--scroll-size, 0.3) * 100%);
+      block-size: 100%;
+      margin-inline-start: calc(
+        var(--scroll-position, 0) * (1 - var(--scroll-size, 0.3)) * 100%
+      );
+      background-color: var(--color-accent-text);
+      border-radius: inherit;
     }
 
     .about__steps {
