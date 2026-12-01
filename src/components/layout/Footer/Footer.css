@@ -87,4 +87,28 @@
     border-block-start: var(--border-width-subtle) solid
       var(--color-border-default);
   }
+
+  @media (max-width: 39.9375rem) {
+    .footer__top {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .footer__copyright,
+    .footer__legal {
+      margin: 0;
+    }
+
+    .footer__legal {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
 }

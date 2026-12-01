@@ -662,6 +662,12 @@
       padding-block-start: 0.7rem;
     }
 
+    .lightbox__count,
+    .lightbox__segments,
+    .lightbox__arrows {
+      justify-content: center;
+    }
+
     .lightbox__segment {
       inline-size: 1.6rem;
     }
