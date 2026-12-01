@@ -18,8 +18,19 @@
     border-radius: var(--radius-pill);
     box-shadow: var(--finish-primary-shadow);
     transition:
+      opacity var(--duration-slow) var(--ease-out-strong),
+      visibility var(--duration-slow) var(--ease-out-strong),
       transform var(--duration-slow) var(--ease-out-strong),
       box-shadow var(--duration-slow) var(--ease-out-strong);
+  }
+
+  @media (width < 40rem) {
+    .whatsapp-floating:not([data-floating-visible]) {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(var(--space-4));
+      pointer-events: none;
+    }
   }
 
   .whatsapp-floating:hover {

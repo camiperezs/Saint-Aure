@@ -21,6 +21,7 @@ const text = whatsapp.label ?? label;
     href={getWhatsAppUrl(whatsapp.message)}
     target="_blank"
     rel="noopener noreferrer"
+    data-floating-whatsapp
   >
     <Icon name="whatsapp" />
     <span class="visually-hidden">{text}</span>
@@ -30,3 +31,11 @@ const text = whatsapp.label ?? label;
     action={{ label: text, whatsapp: { message: whatsapp.message } }}
   />
 )}
+
+<script>
+  import { initFloatingWhatsApp } from "@/scripts/floating-whatsapp";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-floating-whatsapp]")
+    .forEach((button) => initFloatingWhatsApp(button));
+</script>

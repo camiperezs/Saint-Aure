@@ -128,3 +128,40 @@ test("cta shortcuts change the chat message and the WhatsApp link", async ({
   await expect(bubble).toHaveText(message);
   expect(await sentText()).toBe(message);
 });
+
+test("a 390 px el botón flotante se oculta en el hero y en el contacto", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const floating = page.locator(".whatsapp-floating");
+  test.skip((await floating.count()) === 0, "No floating WhatsApp button");
+
+  await expect(floating).toBeHidden();
+
+  await page
+    .locator(".about")
+    .evaluate((section) => section.scrollIntoView({ block: "start" }));
+  await expect(floating).toBeVisible();
+
+  await page
+    .locator(".cta")
+    .evaluate((section) => section.scrollIntoView({ block: "start" }));
+  await expect(floating).toBeHidden();
+});
+
+test("a 1280 px el botón flotante se ve siempre", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  const floating = page.locator(".whatsapp-floating");
+  test.skip((await floating.count()) === 0, "No floating WhatsApp button");
+
+  await expect(floating).toBeVisible();
+
+  await page
+    .locator(".cta")
+    .evaluate((section) => section.scrollIntoView({ block: "start" }));
+  await expect(floating).toBeVisible();
+});

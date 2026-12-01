@@ -43,7 +43,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/vista-mobi
 - **Archivos**: `WhatsAppButton.astro` y `.css`, un script nuevo en `src/scripts/` (por ejemplo `floating-whatsapp.ts`) y un test en `tests/e2e/interactions.spec.ts` (oculto en el hero, visible en About, oculto en `#cta`, a 390 px; siempre visible a 1280 px). Reemplaza los casos de 360 y 390 px que la etapa 1 sacó del test "el botón flotante no tapa las acciones del hero" en `hero.spec.ts`.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test interactions.spec`. Probarlo a mano con scroll a 390 px y con movimiento reducido.
 - **Modelo sugerido**: Sonnet (script chico con patrón conocido).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. `src/scripts/floating-whatsapp.ts` observa `.hero` y `.cta` con un `IntersectionObserver` que solo mira el cuarto de abajo de la pantalla (`rootMargin: -75% 0 0 0`), donde está el botón, y marca `data-floating-visible` cuando ninguna de las dos lo ocupa. Así reaparece en el footer aunque Contacto siga asomando arriba. Debajo de 40rem, sin ese atributo el botón queda con `visibility: hidden`, opacidad 0 y desplazado `--space-4`: eso ya lo saca del foco y del árbol de accesibilidad, así que no hizo falta `inert`. Las duraciones salen de los tokens, que valen 0 con movimiento reducido. Arranca oculto desde el HTML para que no parpadee sobre el hero al cargar; sin JS no aparece en mobile (los enlaces de WhatsApp del hero y de Contacto siguen ahí).
 
 ### Etapa 3: About mobile
 
