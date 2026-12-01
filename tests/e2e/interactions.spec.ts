@@ -165,3 +165,42 @@ test("a 1280 px el botón flotante se ve siempre", async ({ page }) => {
     .evaluate((section) => section.scrollIntoView({ block: "start" }));
   await expect(floating).toBeVisible();
 });
+
+test("a 390 px los pasos de About se abren y se cierran", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const toggles = page.locator("#about .about__step-toggle");
+  const first = toggles.nth(0);
+  const second = toggles.nth(1);
+  const secondPanel = page.locator("#about-step-2");
+
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+  await expect(secondPanel).toBeHidden();
+
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(secondPanel).toBeVisible();
+
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+  await expect(secondPanel).toBeHidden();
+});
+
+test("a 1280 px los pasos de About se ven abiertos y sin botones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  await expect(page.locator("#about .about__step-panel:visible")).toHaveCount(
+    3,
+  );
+  await expect(
+    page.locator("#about").getByRole("button", { name: "Let's talk, babe" }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator("#about").getByRole("heading", { name: "Let's talk, babe" }),
+  ).toBeVisible();
+});

@@ -24,7 +24,18 @@ for (const width of [320, 360, 768, 1024, 1440]) {
 
     const overflow = await page.locator("#about").evaluate((section) => {
       const limit = section.getBoundingClientRect().right;
+      const clipped = (element: Element) => {
+        for (
+          let parent = element.parentElement;
+          parent && parent !== section;
+          parent = parent.parentElement
+        ) {
+          if (getComputedStyle(parent).overflowX !== "visible") return true;
+        }
+        return false;
+      };
       return [...section.querySelectorAll("*")]
+        .filter((element) => !clipped(element))
         .filter((element) => element.getBoundingClientRect().right > limit + 1)
         .map((element) => element.className || element.tagName);
     });

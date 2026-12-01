@@ -44,7 +44,13 @@ const quoteAfter =
     <div class="about__grid">
       <div class="about__content">
         <div class="about__intro">
-          <SectionTitle id={titleId} eyebrow={eyebrow} title={title} accent />
+          <SectionTitle
+            id={titleId}
+            eyebrow={eyebrow}
+            title={title}
+            accent
+            class="about__title"
+          />
           <div class="about__text">
             {paragraphs.map((paragraph) => (
               <p>{paragraph}</p>
@@ -75,14 +81,24 @@ const quoteAfter =
         </div>
       </div>
 
-      <ol class="about__steps">
+      <ol class="about__steps" data-about-steps>
         {steps.map((step, index) => (
           <li class="about__step">
-            <span class="about__number" aria-hidden="true">
-              {index + 1}
-            </span>
-            <div>
-              <h3 class="about__step-title">{step.title}</h3>
+            <h3 class="about__step-heading">
+              <button
+                type="button"
+                class="about__step-toggle"
+                aria-expanded="true"
+                aria-controls={`${id}-step-${index + 1}`}
+              >
+                <span class="about__number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span class="about__step-title">{step.title}</span>
+                <span class="about__step-sign" aria-hidden="true" />
+              </button>
+            </h3>
+            <div id={`${id}-step-${index + 1}`} class="about__step-panel">
               <p class="about__step-text">{step.description}</p>
             </div>
           </li>
@@ -103,3 +119,11 @@ const quoteAfter =
     </figure>
   </Container>
 </section>
+
+<script>
+  import { initAboutSteps } from "@/scripts/about-steps";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-about-steps]")
+    .forEach((root) => initAboutSteps(root));
+</script>
