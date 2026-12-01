@@ -305,7 +305,7 @@ export const page = {
       ],
       chat: {
         name: "Saint Aure",
-        caption: "Good hair start with a little conversation",
+        caption: "Good hair starts with a little conversation",
         sendLabel: "Do your magic",
       },
     },
