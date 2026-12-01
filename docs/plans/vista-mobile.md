@@ -34,13 +34,13 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/vista-mobi
 - **Archivos**: `src/components/sections/Hero/Hero.css`, y `HeroButton.css` solo si la variante `arrow` necesita el borde en mobile.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test hero.spec viewport-fit.spec`. Capturas a 390 × 844 y 375 × 667, en claro y oscuro, al lado del boceto. Una captura de escritorio a 1366 × 768 para confirmar que no cambió.
 - **Modelo sugerido**: Opus (diseño visual).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. Foto a `min(63vw, 31rem, 34svh × proporción)` con órbita al 106 %, eyebrow a `--space-5` debajo de la foto, acciones en grilla a todo el ancho y "Explore my art" con borde `--hero-line` (token nuevo en `hero-tokens.css`) debajo de 64rem. A 390 × 844 el hero mide 843 px. Hasta la etapa 2 el flotante pisa "Explore my art" en mobile: el test de `hero.spec` que lo comprobaba quedó solo para 820 y 1280 px.
 
 ### Etapa 2: Botón flotante oculto en hero y Contacto
 
 - **Objetivo**: debajo de 40rem el flotante no aparece mientras se ve el hero o `#cta`, y aparece con una transición suave en el resto de la página.
 - **Leer antes**: D1 y D4; `src/components/ui/WhatsAppButton/WhatsAppButton.astro` y `.css`; `src/layouts/BaseLayout.astro` (dónde se monta el flotante); la skill `landing-motion`.
-- **Archivos**: `WhatsAppButton.astro` y `.css`, un script nuevo en `src/scripts/` (por ejemplo `floating-whatsapp.ts`) y un test en `tests/e2e/interactions.spec.ts` (oculto en el hero, visible en About, oculto en `#cta`, a 390 px; siempre visible a 1280 px).
+- **Archivos**: `WhatsAppButton.astro` y `.css`, un script nuevo en `src/scripts/` (por ejemplo `floating-whatsapp.ts`) y un test en `tests/e2e/interactions.spec.ts` (oculto en el hero, visible en About, oculto en `#cta`, a 390 px; siempre visible a 1280 px). Reemplaza los casos de 360 y 390 px que la etapa 1 sacó del test "el botón flotante no tapa las acciones del hero" en `hero.spec.ts`.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test interactions.spec`. Probarlo a mano con scroll a 390 px y con movimiento reducido.
 - **Modelo sugerido**: Sonnet (script chico con patrón conocido).
 - **Estado**: Pendiente.

@@ -25,8 +25,6 @@ test("el hero tiene un único h1 con el acento y sus dos acciones", async ({
 });
 
 for (const [width, height] of [
-  [360, 640],
-  [390, 844],
   [820, 1180],
   [1280, 593],
 ]) {

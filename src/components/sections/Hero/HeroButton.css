@@ -57,6 +57,15 @@
     transition: transform var(--duration-slow) var(--ease-out-strong);
   }
 
+  @media (width < 64rem) {
+    .hero-button--arrow {
+      padding: 1.02rem 1.3rem;
+      border: var(--border-width-default) solid var(--hero-line);
+      border-radius: var(--preset-button-radius);
+      background: color-mix(in srgb, var(--color-text-primary) 3%, transparent);
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .hero-button--arrow:hover {
       color: var(--color-accent-text);
