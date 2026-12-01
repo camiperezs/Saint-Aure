@@ -1,8 +1,12 @@
 @layer components {
-  .cta-prompts {
+  .cta-prompts__list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .cta-prompts__track {
+    display: none;
   }
 
   .cta-prompts__item {
@@ -85,6 +89,69 @@
   @media (prefers-reduced-motion: reduce) {
     .cta-prompts__item:active {
       transform: none;
+    }
+  }
+
+  @media (max-width: 39.9375rem) {
+    .cta-prompts {
+      --cta-prompts-fade-start: 0rem;
+      --cta-prompts-fade-end: 4rem;
+
+      container-type: inline-size;
+    }
+
+    .cta-prompts[data-scrolled] {
+      --cta-prompts-fade-start: 2rem;
+    }
+
+    .cta-prompts[data-at-end] {
+      --cta-prompts-fade-end: 0rem;
+    }
+
+    .cta-prompts__list {
+      flex-wrap: nowrap;
+      margin-inline: calc(50cqi - 50vw);
+      padding: var(--space-2) calc(50vw - 50cqi) var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: calc(50vw - 50cqi);
+      scrollbar-width: none;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 var(--cta-prompts-fade-start),
+        #000 calc(100% - var(--cta-prompts-fade-end)),
+        transparent
+      );
+    }
+
+    .cta-prompts__list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cta-prompts__item {
+      flex: none;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .cta-prompts__track {
+      display: block;
+      block-size: 2px;
+      overflow: hidden;
+      background-color: var(--color-border-subtle);
+      border-radius: 2px;
+    }
+
+    .cta-prompts__bar {
+      inline-size: calc(var(--cta-prompts-size, 0.3) * 100%);
+      block-size: 100%;
+      margin-inline-start: calc(
+        var(--cta-prompts-position, 0) * (1 - var(--cta-prompts-size, 0.3)) *
+          100%
+      );
+      background-color: var(--color-accent-text);
+      border-radius: inherit;
     }
   }
 

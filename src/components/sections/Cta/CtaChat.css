@@ -85,6 +85,22 @@
     transform: none;
   }
 
+  @media (max-width: 39.9375rem) {
+    .cta-chat {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      inline-size: 100%;
+      padding: var(--space-4);
+    }
+
+    .cta-chat__thread {
+      flex: 1;
+      block-size: auto;
+      min-block-size: 7rem;
+    }
+  }
+
   @keyframes cta-online {
     0% {
       box-shadow: 0 0 0 0

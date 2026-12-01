@@ -50,3 +50,22 @@ for (const screen of SCREENS) {
     });
   }
 }
+
+test("Cta ocupa la pantalla en mobile a 390×844", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const { height, available, scrollWidth } = await page.evaluate(() => {
+    const section = document.querySelector("#cta");
+    const header = document.querySelector("header");
+    return {
+      height: section?.getBoundingClientRect().height ?? Infinity,
+      available: window.innerHeight - (header?.offsetHeight ?? 0),
+      scrollWidth: document.documentElement.scrollWidth,
+    };
+  });
+
+  expect(height).toBeLessThanOrEqual(available + 1);
+  expect(height).toBeGreaterThanOrEqual(available - 1);
+  expect(scrollWidth).toBeLessThanOrEqual(390);
+});

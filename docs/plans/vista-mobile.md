@@ -61,7 +61,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/vista-mobi
 - **Archivos**: `Cta.css`, `CtaPrompts.astro`, `CtaPrompts.css` y `cta-prompts.ts` (la línea de progreso), y `CtaChat.css`. Ajustar `tests/e2e/interactions.spec.ts` si cubre los chips.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, `npx playwright test interactions.spec viewport-fit.spec conversions.spec`. Capturas a 390 × 844 y 375 × 667, con el carril al inicio y deslizado hasta el final, al lado del boceto. Medir que la sección entra en `100svh` menos el header en mobile. Escritorio sin cambios.
 - **Modelo sugerido**: Opus (composición y alto a pantalla completa).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. La descripción ya salía completa (4 líneas a 390 px); no había nada cortado en `SectionTitle`. El carril sangra con unidades `cqi` (`.cta-prompts` es contenedor) para que el padding, el `scroll-padding` del snap y el texto queden alineados; la línea de progreso y los degradés se manejan con `--cta-prompts-size`, `--cta-prompts-position`, `data-scrolled` y `data-at-end` desde `cta-prompts.ts`. Medido: 772 px de 772 a 390 × 844 (test nuevo en `viewport-fit.spec.ts`). A 375 × 667 mide 738 px de 595: con los textos completos (D2) no entra; el chat queda abajo y se llega con scroll.
 
 ## Retoques
 

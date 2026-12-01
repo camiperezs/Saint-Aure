@@ -10,17 +10,22 @@ const { label, prompts } = Astro.props;
 ---
 
 <div class="cta-prompts" data-cta-prompts role="group" aria-label={label}>
-  {prompts.map((prompt, index) => (
-    <button
-      class="cta-prompts__item"
-      type="button"
-      aria-pressed={index === 0 ? "true" : "false"}
-      data-message={prompt.message}
-      data-href={prompt.href}
-    >
-      {prompt.label}
-    </button>
-  ))}
+  <div class="cta-prompts__list">
+    {prompts.map((prompt, index) => (
+      <button
+        class="cta-prompts__item"
+        type="button"
+        aria-pressed={index === 0 ? "true" : "false"}
+        data-message={prompt.message}
+        data-href={prompt.href}
+      >
+        {prompt.label}
+      </button>
+    ))}
+  </div>
+  <div class="cta-prompts__track" aria-hidden="true">
+    <div class="cta-prompts__bar"></div>
+  </div>
 </div>
 
 <script>
