@@ -76,7 +76,7 @@ La home usa GSAP (`ScrollTrigger` y `SplitText`) empaquetado en `src/scripts/mot
 
 ## Composición de la página
 
-Las secciones alternan fondo por orden de aparición (`data-alt`, calculado en `PageSections.astro`). About, Services, Gallery y Cta ocupan la pantalla menos el header (`--section-screen-min`); Stats es un banner que mide su contenido. Lo mide `tests/e2e/viewport-fit.spec.ts`.
+Las secciones alternan fondo por orden de aparición (`data-alt`, calculado en `PageSections.astro`). About, Services, Gallery y Cta ocupan la pantalla menos el header (`--section-screen-min`); Stats es un banner que mide su contenido. Las opiniones de Google (`Testimonials`, variante `bento`) van entre Gallery y Cta, miden su contenido y entran en una pantalla; la cantidad de opiniones (`summary.count` en `page.ts`) se actualiza a mano. Lo mide `tests/e2e/viewport-fit.spec.ts`.
 
 ## Analítica y privacidad
 
