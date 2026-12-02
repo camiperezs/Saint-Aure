@@ -18,7 +18,7 @@ export const site: SiteConfig = {
   seo: {
     title: "Saint Aure — Peinados y color en Rosario, Roldán y Baigorria",
     description,
-    robots: "noindex, nofollow",
+    robots: "index, follow",
     image: {
       src: "/brand/og-cover.jpg",
       alt: "Cabello castaño con balayage caramelo trabajado en Saint Aure",
