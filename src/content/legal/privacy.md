@@ -52,6 +52,6 @@ La Agencia de Acceso a la Información Pública (AAIP) es el organismo de contro
 
 Para consultas sobre privacidad o para ejercer tus derechos, podés comunicarte a través de nuestro canal oficial:
 
-- WhatsApp: +54 9 341 3463469.
+- WhatsApp: +54 9 341 360-3419.
 
 Cualquier actualización de esta política estará disponible en nuestro sitio web.
