@@ -18,6 +18,20 @@ Hallazgos:
 
 Conclusión: en lugar de skeletons, conviene reducir bytes y diferir lo no crítico. Skeletons solo valdrían para el lightbox, donde la imagen grande tarda en llegar, y ahí alcanza con un fondo y una transición de opacidad.
 
+## Línea base
+
+Medida el 2026-12-01 con Lighthouse CLI 13 (móvil, throttling por defecto, Chrome headless incógnito, solo Performance) sobre `saint-aure.netlify.app`, tres corridas. Los números son más duros que el 100 de escritorio de la investigación, y sirven para comparar solo si se repite el mismo método (`npx lighthouse https://saint-aure.netlify.app --only-categories=performance --chrome-flags="--headless=new --incognito"`).
+
+| Corrida | Perf | FCP | LCP | TBT | CLS | Speed Index |
+| ------- | ---- | --- | --- | --- | --- | ----------- |
+| 1 | 61 | 1,7 s | 2,8 s | 4430 ms | 0,005 | 5,0 s |
+| 2 | 66 | 1,4 s | 2,5 s | 3290 ms | 0,005 | 3,8 s |
+| 3 | 67 | 1,3 s | 2,5 s | 2810 ms | 0,005 | 3,6 s |
+
+Peso total 839 KiB y 21 requests en las tres. TBT varía mucho entre corridas (la máquina local influye): comparar contra el rango 2800 a 4400 ms, no contra un valor.
+
+Forced reflow (corrida 2): casi todo es un solo script, el inline de `src/components/sections/Hero/hero-dust.ts` con **143 ms**, por las lecturas de `getComputedStyle(canvas)` (línea 49) y `area.clientWidth`/`clientHeight` (líneas 59, 140 y 141) justo después de escribir estilos. Los de GSAP suman unos 5 ms, `scroll-progress` 2 ms. Los de `carousel.ts` y `lightbox.ts` que sospechaba la investigación no pesan. La etapa 4 debe apuntar a `hero-dust.ts`.
+
 ## Decisiones
 
 - **D1**: no se agregan skeletons a las secciones. Se mantiene el fondo `media--placeholder` y el `loading="lazy"`.
@@ -35,9 +49,9 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/rendimient
 - **Objetivo**: números antes y después, guardados en este plan, para saber qué mejoró.
 - **Leer antes**: la sección Investigación. Nada más.
 - **Archivos**: este plan (se anotan los resultados).
-- **Verificación**: Lighthouse móvil en modo incógnito sobre `saint-aure.netlify.app` tres veces, anotando LCP, TBT, CLS, peso total y cantidad de requests. Una traza en la pestaña Performance para ver qué dispara los forced reflow.
+- **Verificación**: Lighthouse móvil en modo incógnito sobre `saint-aure.netlify.app` tres veces, anotando LCP, TBT, CLS, peso total y cantidad de requests. Una traza en la pestaña Performance para ver qué dispara los forced reflow (resuelto con el audit de forced reflow de Lighthouse).
 - **Modelo sugerido**: Sonnet.
-- **Estado**: Pendiente.
+- **Estado**: Implementada.
 
 ### Etapa 2: Imágenes
 
