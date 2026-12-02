@@ -1,6 +1,5 @@
 import type { Section } from "@/types/section";
 import { page } from "@/content/page";
-import { testimonialsSample } from "./testimonials-sample";
 
 export interface CatalogEntry {
   label: string;
@@ -11,12 +10,8 @@ function sectionsOf(type: Section["type"]): Section[] {
   return page.sections.filter((section) => section.type === type);
 }
 
-function variants(
-  type: Section["type"],
-  names: string[],
-  fallback?: Section,
-): CatalogEntry[] {
-  const [base = fallback] = sectionsOf(type);
+function variants(type: Section["type"], names: string[]): CatalogEntry[] {
+  const [base] = sectionsOf(type);
 
   if (!base) {
     return [];
@@ -37,11 +32,7 @@ export const catalog: CatalogEntry[] = [
   ...variants("benefits", ["grid", "horizontal"]),
   ...variants("process", ["steps", "timeline"]),
   ...sectionsOf("video").map((section) => ({ label: "video", section })),
-  ...variants(
-    "testimonials",
-    ["cards", "carousel", "bento"],
-    testimonialsSample,
-  ),
+  ...variants("testimonials", ["cards", "carousel", "bento"]),
   ...variants("gallery", ["grid", "masonry", "mosaic"]),
   ...variants("faq", ["accordion", "grid"]),
   ...variants("location", ["map", "information"]),
