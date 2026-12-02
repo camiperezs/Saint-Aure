@@ -1,3 +1,5 @@
+import { sectionName } from "@/scripts/section-name";
+
 export type TrackEvent = (
   name: string,
   params?: Record<string, string>,
@@ -25,11 +27,12 @@ export function initConversionTracking(track: TrackEvent): void {
     const method = CONTACT_METHODS.find(([pattern]) => pattern.test(href))?.[1];
 
     if (method) {
-      track("contact_click", { method });
+      track("contact_click", { method, section: sectionName(link) });
     } else if (link.classList.contains("button")) {
       track("cta_click", {
         link_text: link.textContent?.trim() ?? "",
         link_url: link.href,
+        section: sectionName(link),
       });
     }
   });

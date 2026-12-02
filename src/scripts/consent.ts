@@ -5,6 +5,7 @@ import {
   trackEvent,
 } from "@/integrations/analytics";
 import { initConversionTracking } from "@/scripts/conversions";
+import { initSectionViews } from "@/scripts/section-views";
 
 const CONSENT_KEY = "cookie-consent";
 
@@ -47,9 +48,11 @@ export function initConsent(banner: HTMLElement): void {
 
     if (!tracking) {
       tracking = true;
-      initConversionTracking((name, params) =>
-        trackEvent(config, name, params),
-      );
+      const track = (name: string, params?: Record<string, string>) =>
+        trackEvent(config, name, params);
+
+      initConversionTracking(track);
+      initSectionViews(track);
     }
   };
 
