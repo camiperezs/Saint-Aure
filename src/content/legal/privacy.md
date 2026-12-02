@@ -1,7 +1,7 @@
 ---
 title: Política de privacidad
 description: Cómo trata Saint Aure los datos personales de quienes consultan o contratan sus servicios.
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 
 En Saint Aure respetamos tu privacidad y protegemos la información personal que nos proporcionás al consultar o contratar nuestros servicios.
@@ -34,7 +34,13 @@ Saint Aure adopta medidas razonables de seguridad y confidencialidad. No vende d
 
 Nuestra página y canales de comunicación utilizan servicios externos, como WhatsApp y Netlify, que pueden procesar información personal o técnica, incluso fuera de Argentina.
 
-## 5. Tus derechos
+## 5. Cookies y analítica
+
+Con tu consentimiento, usamos Google Analytics para medir cuántas personas visitan el sitio, desde dónde llegan y qué secciones ven, y así mejorarlo. Google puede almacenar cookies y procesar esa información, incluso fuera de Argentina.
+
+Estas cookies solo se activan si aceptás el aviso que aparece al ingresar. Podés rechazarlas o cambiar tu decisión en cualquier momento desde "Preferencias de cookies", al pie de la página.
+
+## 6. Tus derechos
 
 De acuerdo con la Ley Nacional N.º 25.326, podés solicitar el acceso, actualización, rectificación o supresión de tus datos personales, cuando corresponda, y retirar las autorizaciones otorgadas.
 
@@ -42,7 +48,7 @@ El derecho de acceso puede ejercerse gratuitamente a intervalos no inferiores a 
 
 La Agencia de Acceso a la Información Pública (AAIP) es el organismo de control encargado de atender denuncias y reclamos en materia de protección de datos personales.
 
-## 6. Contacto
+## 7. Contacto
 
 Para consultas sobre privacidad o para ejercer tus derechos, podés comunicarte a través de nuestro canal oficial:
 

@@ -39,6 +39,12 @@ export const site: SiteConfig = {
     },
   },
 
+  analytics: {
+    provider: "google-analytics",
+    measurementId: "G-4V3LZZ831L",
+    privacyPolicyUrl: "/legal/privacy",
+  },
+
   appearance: {
     defaultTheme: "dark",
     preset: "elegant",
