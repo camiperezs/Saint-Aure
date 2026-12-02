@@ -263,6 +263,8 @@ export const page = {
         label: "opiniones",
         action: {
           label: "Ver en Google",
+          icon: "arrow-right",
+          iconPosition: "end",
           href: "https://search.google.com/local/reviews?placeid=ChIJX1wf2Jart5URj7YMBidzhHY",
           target: "_blank",
           rel: "noopener noreferrer",
