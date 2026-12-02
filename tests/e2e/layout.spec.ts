@@ -238,3 +238,38 @@ for (const [width, height] of [
     expect(new Set(paddings.map((value) => Math.round(value))).size).toBe(1);
   });
 }
+
+test("Google reviews link opens in a new tab safely", async ({ page }) => {
+  await page.goto("/");
+
+  const link = page.locator(".testimonials-summary a");
+
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", /noopener/);
+  await expect(link).toHaveAttribute(
+    "href",
+    /^https:\/\/search\.google\.com\/local\/reviews/,
+  );
+});
+
+test("Testimonials stay between Gallery and Cta with alternating backgrounds", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const order = await page.evaluate(() =>
+    [...document.querySelectorAll("main > section[data-alt], footer")].map(
+      (element) => ({
+        id: element.id || element.tagName.toLowerCase(),
+        alt: element.getAttribute("data-alt"),
+      }),
+    ),
+  );
+
+  const ids = order.map((item) => item.id);
+  expect(ids.indexOf("testimonials")).toBe(ids.indexOf("gallery") + 1);
+  expect(ids.indexOf("cta")).toBe(ids.indexOf("testimonials") + 1);
+  order.slice(1).forEach((item, index) => {
+    expect(item.alt).not.toBe(order[index]?.alt);
+  });
+});

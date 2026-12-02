@@ -12,6 +12,7 @@ const SECTIONS = [
   { name: "Services", selector: "#services", fill: true },
   { name: "Gallery", selector: "#gallery", fill: true },
   { name: "Stats", selector: "#stats", maxViewport: 0.6 },
+  { name: "Testimonials", selector: "#testimonials" },
   { name: "Cta", selector: "#cta" },
 ];
 

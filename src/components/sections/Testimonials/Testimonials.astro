@@ -5,9 +5,9 @@ import type {
   Testimonials,
 } from "@/types/testimonials";
 import Container from "@/components/ui/Container/Container.astro";
-import Icon from "@/components/ui/Icon/Icon.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import SectionShell from "../SectionShell.astro";
+import CarouselControls from "./CarouselControls.astro";
 import TestimonialCard from "./TestimonialCard.astro";
 import TestimonialSummary from "./TestimonialSummary.astro";
 import "./Testimonials.css";
@@ -79,17 +79,26 @@ const bentoItems = variant === "bento" ? arrangeBento(items) : [];
         />
         {summary && <TestimonialSummary summary={summary} labels={labels} />}
       </div>
-      <ul class="testimonials__bento" role="list">
-        {bentoItems.map(({ testimonial, emphasis }) => (
-          <TestimonialCard
-            testimonial={testimonial}
-            labels={labels}
-            locale={locale}
-            emphasis={emphasis}
-            bento
-          />
-        ))}
-      </ul>
+      <div class="carousel" data-carousel>
+        <ul
+          class="testimonials__bento"
+          role="list"
+          tabindex="0"
+          aria-label={title}
+          data-carousel-track
+        >
+          {bentoItems.map(({ testimonial, emphasis }) => (
+            <TestimonialCard
+              testimonial={testimonial}
+              labels={labels}
+              locale={locale}
+              emphasis={emphasis}
+              bento
+            />
+          ))}
+        </ul>
+        <CarouselControls labels={labels} />
+      </div>
     </Container>
   </section>
 ) : (
@@ -127,24 +136,7 @@ const bentoItems = variant === "bento" ? arrangeBento(items) : [];
             />
           ))}
         </ul>
-        <div class="carousel__controls" data-carousel-controls hidden>
-          <button
-            class="carousel__button"
-            type="button"
-            aria-label={labels.previous}
-            data-carousel-prev
-          >
-            <Icon name="arrow-left" />
-          </button>
-          <button
-            class="carousel__button"
-            type="button"
-            aria-label={labels.next}
-            data-carousel-next
-          >
-            <Icon name="arrow-right" />
-          </button>
-        </div>
+        <CarouselControls labels={labels} />
       </div>
     )}
   </SectionShell>

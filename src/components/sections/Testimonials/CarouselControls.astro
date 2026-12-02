@@ -1,0 +1,29 @@
+---
+import type { TestimonialLabels } from "@/types/testimonials";
+import Icon from "@/components/ui/Icon/Icon.astro";
+
+interface Props {
+  labels: Pick<TestimonialLabels, "previous" | "next">;
+}
+
+const { labels } = Astro.props;
+---
+
+<div class="carousel__controls" data-carousel-controls hidden>
+  <button
+    class="carousel__button"
+    type="button"
+    aria-label={labels.previous}
+    data-carousel-prev
+  >
+    <Icon name="arrow-left" />
+  </button>
+  <button
+    class="carousel__button"
+    type="button"
+    aria-label={labels.next}
+    data-carousel-next
+  >
+    <Icon name="arrow-right" />
+  </button>
+</div>

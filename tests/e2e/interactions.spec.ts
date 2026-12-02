@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("carousel controls reflect the scroll position", async ({ page }) => {
+test("carousel controls wrap around at both ends", async ({ page }) => {
   const controls = page.locator("[data-carousel-controls]");
   test.skip((await controls.count()) === 0, "No carousel on this page");
   test.skip(await controls.isHidden(), "Carousel items fit without scrolling");
@@ -13,11 +13,17 @@ test("carousel controls reflect the scroll position", async ({ page }) => {
   const previous = page.locator("[data-carousel-prev]");
   const next = page.locator("[data-carousel-next]");
 
-  await expect(previous).toHaveAttribute("aria-disabled", "true");
-  await expect(next).toHaveAttribute("aria-disabled", "false");
+  const track = page.locator("[data-carousel-track]");
+  const position = () => track.evaluate((element) => element.scrollLeft);
+  const end = await track.evaluate(
+    (element) => element.scrollWidth - element.clientWidth,
+  );
+
+  await previous.click();
+  await expect.poll(position).toBeGreaterThan(end - 2);
 
   await next.click();
-  await expect(previous).toHaveAttribute("aria-disabled", "false");
+  await expect.poll(position).toBeLessThan(2);
   await expect(next).toBeFocused();
 });
 

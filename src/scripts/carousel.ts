@@ -17,27 +17,31 @@ export function initCarousel(root: HTMLElement): void {
     return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
   };
 
-  const update = () => {
-    const maxScroll = track.scrollWidth - track.clientWidth;
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
 
-    controls.hidden = maxScroll <= 1;
-    previous.setAttribute("aria-disabled", String(track.scrollLeft <= 1));
-    next.setAttribute(
-      "aria-disabled",
-      String(track.scrollLeft >= maxScroll - 1),
-    );
+  const update = () => {
+    controls.hidden = maxScroll() <= 1;
   };
 
-  const scroll = (button: HTMLButtonElement, direction: 1 | -1) => {
-    if (button.getAttribute("aria-disabled") === "true") {
+  const scroll = (direction: 1 | -1) => {
+    const atStart = track.scrollLeft <= 1;
+    const atEnd = track.scrollLeft >= maxScroll() - 1;
+
+    if (direction === -1 && atStart) {
+      track.scrollTo({ left: maxScroll() });
+      return;
+    }
+
+    if (direction === 1 && atEnd) {
+      track.scrollTo({ left: 0 });
       return;
     }
 
     track.scrollBy({ left: direction * stepSize() });
   };
 
-  previous.addEventListener("click", () => scroll(previous, -1));
-  next.addEventListener("click", () => scroll(next, 1));
+  previous.addEventListener("click", () => scroll(-1));
+  next.addEventListener("click", () => scroll(1));
   track.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
 
