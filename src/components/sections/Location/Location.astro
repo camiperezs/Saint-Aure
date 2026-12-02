@@ -43,8 +43,12 @@ const cityLine = [address.postalCode, address.city, address.region]
           {labels.address}
         </h3>
         <address class="location__address">
-          {address.street}
-          <br />
+          {address.street && (
+            <>
+              {address.street}
+              <br />
+            </>
+          )}
           {cityLine}
           <br />
           {address.country}

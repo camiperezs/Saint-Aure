@@ -2,7 +2,7 @@ import type { Action } from "./action";
 import type { Image } from "./image";
 
 export interface PostalAddress {
-  street: string;
+  street?: string;
   city: string;
   region?: string;
   country: string;

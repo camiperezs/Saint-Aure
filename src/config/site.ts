@@ -5,7 +5,7 @@ const description =
 
 export const site: SiteConfig = {
   name: "Saint Aure",
-  url: "https://saintaure.com.ar",
+  url: "https://saint-aure.com.ar",
   locale: "es-AR",
 
   logo: {
@@ -19,6 +19,10 @@ export const site: SiteConfig = {
     title: "Saint Aure — Peinados y color en Rosario, Roldán y Baigorria",
     description,
     robots: "noindex, nofollow",
+    image: {
+      src: "/brand/og-cover.jpg",
+      alt: "Cabello castaño con balayage caramelo trabajado en Saint Aure",
+    },
   },
 
   business: {
@@ -26,9 +30,10 @@ export const site: SiteConfig = {
     description,
     telephone: "+54 9 341 360-3419",
     whatsapp: "+54 9 341 360-3419",
+    areaServed: ["Rosario", "Roldán", "Baigorria"],
     address: {
-      street: "Rosario, Santa Fe",
       city: "Rosario",
+      region: "Santa Fe",
       postalCode: "S2000",
       country: "AR",
     },

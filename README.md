@@ -9,7 +9,7 @@ Cada proyecto nuevo se crea configurando la identidad visual y el contenido. Los
 Este repositorio es la landing de Saint Aure. `npm run check:launch` va a fallar hasta completar lo siguiente con la clienta:
 
 - [ ] **Dirección**: calle, número y código postal (`business.address`, hoy solo "Rosario, Santa Fe" y `S2000`). Si atiende solo a domicilio, confirmarlo y dejar la ciudad.
-- [ ] **Dominio**: `url` en `site.ts` (hoy `https://saintaure.com.ar`, sin confirmar).
+- [ ] **Dominio**: `url` en `site.ts` (`https://saint-aure.com.ar`, dominio conectado en Netlify, DNS propagando).
 - [ ] **Texto y foto de About**: la cita, los pasos, el nombre del profesional ("Tomas Mooney") son provisorios. Confirmarlos con la clienta. La foto `about-portrait.webp` es la elegida (original en `design/originals/about/`).
 - [ ] **Servicios**: la categoría, el «incluye» y la modalidad de cada servicio salen del mockup y no están confirmados; faltan las duraciones de Balayage y Colorimetría (hoy muestran «A confirmar»). Se editan en `src/content/page.ts`.
 - [ ] **Fotos**: Services y la galería ya usan fotos de trabajos en `src/assets/images/services/` y `gallery/`; confirmar con la clienta la selección y los `alt`. Cada imagen va en la carpeta de su sección con un nombre que diga qué es; los originales sin usar quedan en `design/originals/` (no se publican). El hero ya usa `hero-photo.webp` (ver abajo).
