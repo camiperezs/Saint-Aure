@@ -28,3 +28,8 @@ blob-report/
 
 # Screenshots temp
 .shots.tmp.mjs
+
+# Material de trabajo local
+design/
+docs/
+.claude/

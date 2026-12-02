@@ -1,11 +1,8 @@
 {
-  "name": "chamdev-landing-template",
+  "name": "saint-aure",
   "version": "1.0.0",
-  "description": "Plantilla técnica reutilizable para desarrollar landing pages profesionales para clientes de ChamDev.",
+  "description": "Landing de Saint Aure",
   "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -21,16 +18,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/camiperezs/chamdev-landing-template.git"
+    "url": "git+https://github.com/camiperezs/Saint-Aure.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
-  "bugs": {
-    "url": "https://github.com/camiperezs/chamdev-landing-template/issues"
-  },
-  "homepage": "https://github.com/camiperezs/chamdev-landing-template#readme",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13",
