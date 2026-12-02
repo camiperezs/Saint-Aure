@@ -142,7 +142,7 @@ Saint Aure's Footer is a single reduced layout: logo, location line, social link
 - Lightbox is configurable per project.
 - Lightbox must support keyboard operation, focus management, Escape to close and appropriate background-scroll handling.
 - CTA is optional.
-- Local images should use Astro's image optimization capabilities where applicable. External images may require a different optimization strategy.
+- Local images should use Astro's image optimization capabilities where applicable. External images may require a different optimization strategy. Each image slot is declared in `src/utils/image-sizes.ts` (`imageSlots`: `sizes` plus `maxWidth`), measured in the browser, and passed to `Media`/`HeroPhoto` through the `fit` prop; `srcset` widths stop at the slot's `maxWidth`, default quality is 72, and the lightbox full-size image is generated at up to 1600 px, quality 80 (the unprocessed original is not emitted).
 
 **Testimonials**
 
@@ -469,7 +469,7 @@ Each client can configure one or two font families. Four semantic typography rol
 
 Typography uses a fluid scale based on CSS `clamp()` where appropriate, rather than arbitrary per-component font sizes. The agreed weight set is Regular 400, Medium 500, Semibold 600 and Bold 700. Only the weights actually used should be loaded; a suitable variable font may cover multiple weights with one asset.
 
-Local WOFF2 font files are the preferred source. Use properly licensed client-provided or selected fonts, with system fallback stacks. Preload only fonts critical to the initial viewport and use an appropriate `font-display` strategy. Avoid unnecessary third-party font requests.
+Local WOFF2 font files are the preferred source. Use properly licensed client-provided or selected fonts, with system fallback stacks. Preload only fonts critical to the initial viewport and use an appropriate `font-display` strategy. Avoid unnecessary third-party font requests. `BaseLayout` emits one `preload` per family (the first normal-style source, via `getFontPreloads`), and `build.inlineStylesheets: "always"` inlines the CSS, so there is no render-blocking stylesheet (Astro adds the hashes of the inlined `<style>` to the CSP).
 
 Font roles map to the tokens `--font-body`, `--font-heading` and `--font-ui` (UI defaults to body). Display text (Hero title) and section headings use `--font-heading`; paragraphs, buttons and labels use `--font-body`. Eyebrow style is controlled by `--eyebrow-transform` and `--eyebrow-tracking`; uppercase labels outside the eyebrow use two tracking tokens, `--tracking-label` (0.2em) and `--tracking-micro` (0.3em). Heading tracking and weight are configurable per client through `site.appearance.typography`; `--text-heading-weight` and `--text-display-weight` apply to those elements, and `--text-ui-weight` (semibold) applies to Button and Badge. Saint Aure loads Playfair Display at 400 and 500 and DM Sans at 400, 500 and 600; page sections never ask for 700.
 
@@ -655,7 +655,7 @@ Decisions resolved during implementation:
 | Image contract | Discriminated union in `src/types/image.ts`: `{ src: ImageMetadata; alt }` or `{ src: string; alt; width; height }` — string sources require explicit dimensions |
 | Action contract | Discriminated union in `src/types/action.ts`: `LinkAction` or `WhatsAppAction`; WhatsApp number is sourced from `site.business.whatsapp` via `getWhatsAppUrl` |
 | Icon module | `src/icons/index.ts` exports `icons` (SVG raw map) and `IconName` type; Icon component and all section contracts with icon names use this type; clients register new SVGs in that module |
-| Motion library (Saint Aure only) | Exception to "Client-side libraries: None": `gsap` (ScrollTrigger, SplitText), bundled into one module `src/scripts/motion/` loaded only on the home (`BaseLayout` prop `motion`). Everything runs inside `gsap.matchMedia()` with `prefers-reduced-motion: no-preference`; `has-motion` on `<html>` is set by a hashed inline script with a 3 s failsafe. Not part of the template; see the "Saint Aure: movimiento" section of `README.md` |
+| Motion library (Saint Aure only) | Exception to "Client-side libraries: None": `gsap` (ScrollTrigger, SplitText), bundled into one module `src/scripts/motion/` loaded only on the home (`BaseLayout` prop `motion`). Everything runs inside `gsap.matchMedia()` with `prefers-reduced-motion: no-preference`; `has-motion` on `<html>` is set by a hashed inline script with a 3 s failsafe. Not part of the template; see the "Saint Aure: movimiento" section of `README.md`. GSAP is loaded after first render: `src/scripts/motion/load.ts` runs `import("./index")` in `requestIdleCallback` (1200 ms cap) only if `html` still has `has-motion`; if the 3 s failsafe already fired (`data-motion-late`), motion does not start, so slow networks get the complete page without motion |
 
 Still open:
 
