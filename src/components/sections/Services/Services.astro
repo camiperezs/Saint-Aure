@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
+import { imageSlots } from "@/utils/image-sizes";
 import "./Services.css";
 
 type Props = Services & {
@@ -63,7 +64,7 @@ const titleId = `${id}-title`;
                 image={service.image}
                 class="services__image"
                 placeholder={false}
-                sizes="(min-width: 70rem) 40vw, 90vw"
+                fit={imageSlots.services}
               />
               <span class="services__label">{service.title}</span>
             </button>

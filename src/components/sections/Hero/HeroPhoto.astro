@@ -1,34 +1,28 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import { imageQuality, slotWidths, type ImageSlot } from "@/utils/image-sizes";
 import "./hero-tokens.css";
 import "./HeroPhoto.css";
 
 interface Props {
   src: ImageMetadata;
   alt: string;
-  widths: number[];
-  sizes: string;
+  fit: ImageSlot;
   priority?: boolean;
   class?: string;
 }
 
-const {
-  src,
-  alt,
-  widths,
-  sizes,
-  priority = false,
-  class: className,
-} = Astro.props;
+const { src, alt, fit, priority = false, class: className } = Astro.props;
 ---
 
 <Image
   class={["hero-photo", className].filter(Boolean).join(" ")}
   src={src}
   alt={alt}
-  widths={widths}
-  sizes={sizes}
+  widths={slotWidths(fit, src.width)}
+  sizes={fit.sizes}
+  quality={imageQuality}
   loading={priority ? "eager" : "lazy"}
   fetchpriority={priority ? "high" : undefined}
 />

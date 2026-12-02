@@ -3,7 +3,7 @@ import type { IconName } from "@/icons";
 import type { Image } from "@/types/image";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import { imageSlots } from "@/utils/image-sizes";
 import "./Embed.css";
 
 interface Props {
@@ -39,7 +39,7 @@ const {
   data-embed-allow={allow}
 >
   {preview ? (
-    <Media image={preview} class="embed__preview" sizes={imageSizes.half} />
+    <Media image={preview} class="embed__preview" fit={imageSlots.half} />
   ) : (
     <div class="embed__placeholder" aria-hidden="true">
       <Icon name={icon} />

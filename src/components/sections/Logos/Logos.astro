@@ -1,6 +1,7 @@
 ---
 import type { Logos } from "@/types/logos";
 import Media from "@/components/ui/Media/Media.astro";
+import { imageSlots } from "@/utils/image-sizes";
 import SectionShell from "../SectionShell.astro";
 import "./Logos.css";
 
@@ -31,7 +32,7 @@ const {
             <Media
               image={{ ...item.image, alt: "" }}
               placeholder={false}
-              sizes="10rem"
+              fit={imageSlots.logo}
               class="logos__image"
             />
           </a>
@@ -39,7 +40,7 @@ const {
           <Media
             image={{ ...item.image, alt: item.image.alt || item.name }}
             placeholder={false}
-            sizes="10rem"
+            fit={imageSlots.logo}
             class="logos__image"
           />
         )}

@@ -3,7 +3,7 @@ import type { Benefit } from "@/types/benefits";
 import Card from "@/components/ui/Card/Card.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import { imageSlots } from "@/utils/image-sizes";
 
 interface Props {
   benefit: Benefit;
@@ -17,7 +17,7 @@ const { title, description, visual } = Astro.props.benefit;
     <Media
       image={visual.image}
       class="benefit-card__image"
-      sizes={imageSizes.column}
+      fit={imageSlots.column}
     />
   )}
   {visual?.type === "icon" && <Icon name={visual.name} class="feature-icon" />}

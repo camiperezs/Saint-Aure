@@ -1,7 +1,7 @@
 ---
 import type { FocalPoint, Image, OverlayLevel } from "@/types/image";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import { imageSlots } from "@/utils/image-sizes";
 import "./BackgroundMedia.css";
 
 interface Props {
@@ -26,7 +26,7 @@ const {
   <Media
     image={image}
     priority={priority}
-    sizes={imageSizes.full}
+    fit={imageSlots.full}
     class="background-media__image"
   />
 </div>

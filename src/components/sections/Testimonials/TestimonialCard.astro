@@ -1,7 +1,7 @@
 ---
 import type { Testimonial, TestimonialLabels } from "@/types/testimonials";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import { imageSlots } from "@/utils/image-sizes";
 
 interface Props {
   testimonial: Testimonial;
@@ -57,7 +57,7 @@ const stars =
       <Media
         image={identity.image}
         class="testimonial-card__avatar"
-        sizes={imageSizes.avatar}
+        fit={imageSlots.avatar}
       />
     )}
     {identity?.type === "initials" && (

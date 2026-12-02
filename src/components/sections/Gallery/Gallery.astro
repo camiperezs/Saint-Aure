@@ -1,10 +1,15 @@
 ---
+import { getImage } from "astro:assets";
 import type { Gallery, GalleryLabels } from "@/types/gallery";
 import Actions from "@/components/ui/Actions/Actions.astro";
 import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import {
+  fullImageQuality,
+  fullImageWidth,
+  imageSlots,
+} from "@/utils/image-sizes";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import "./Gallery.css";
 
@@ -36,8 +41,21 @@ const imageClass = (ratio?: string) =>
     ? `gallery__image gallery__image--ratio-${ratio.replace("/", "-")}`
     : "gallery__image";
 
-const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
-  typeof src === "string" ? src : src.src;
+const fit = mosaic ? imageSlots.mosaic : imageSlots.column;
+
+const fullSource = async (src: Gallery["images"][number]["image"]["src"]) => {
+  if (typeof src === "string") return src;
+  const full = await getImage({
+    src,
+    width: Math.min(fullImageWidth, src.width),
+    quality: fullImageQuality,
+  });
+  return full.src;
+};
+
+const fullSources = await Promise.all(
+  images.map((item) => fullSource(item.image.src)),
+);
 ---
 
 <section
@@ -66,7 +84,7 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
                   {lightbox ? (
                     <a
                       class="gallery__trigger"
-                      href={fullSource(item.image.src)}
+                      href={fullSources[index]}
                       data-lightbox-index={index}
                       data-category={item.category}
                       data-title={item.title}
@@ -75,14 +93,14 @@ const fullSource = (src: Gallery["images"][number]["image"]["src"]) =>
                       <Media
                         image={item.image}
                         class={imageClass(item.aspectRatio)}
-                        sizes={imageSizes.column}
+                        fit={fit}
                       />
                     </a>
                   ) : (
                     <Media
                       image={item.image}
                       class={imageClass(item.aspectRatio)}
-                      sizes={imageSizes.column}
+                      fit={fit}
                     />
                   )}
                   {(item.category || item.title || item.description) && (

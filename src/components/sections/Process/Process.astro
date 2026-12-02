@@ -2,7 +2,7 @@
 import type { Process } from "@/types/process";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
-import { imageSizes } from "@/utils/image-sizes";
+import { imageSlots } from "@/utils/image-sizes";
 import SectionShell from "../SectionShell.astro";
 import "./Process.css";
 
@@ -41,7 +41,7 @@ const {
             <Media
               image={step.visual.image}
               class="process__image"
-              sizes={imageSizes.column}
+              fit={imageSlots.column}
             />
           )}
           {step.visual?.type === "icon" && (

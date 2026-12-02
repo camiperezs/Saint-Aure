@@ -22,11 +22,11 @@ Conclusión: en lugar de skeletons, conviene reducir bytes y diferir lo no crít
 
 Medida el 2026-12-01 con Lighthouse CLI 13 (móvil, throttling por defecto, Chrome headless incógnito, solo Performance) sobre `saint-aure.netlify.app`, tres corridas. Los números son más duros que el 100 de escritorio de la investigación, y sirven para comparar solo si se repite el mismo método (`npx lighthouse https://saint-aure.netlify.app --only-categories=performance --chrome-flags="--headless=new --incognito"`).
 
-| Corrida | Perf | FCP | LCP | TBT | CLS | Speed Index |
-| ------- | ---- | --- | --- | --- | --- | ----------- |
-| 1 | 61 | 1,7 s | 2,8 s | 4430 ms | 0,005 | 5,0 s |
-| 2 | 66 | 1,4 s | 2,5 s | 3290 ms | 0,005 | 3,8 s |
-| 3 | 67 | 1,3 s | 2,5 s | 2810 ms | 0,005 | 3,6 s |
+| Corrida | Perf | FCP   | LCP   | TBT     | CLS   | Speed Index |
+| ------- | ---- | ----- | ----- | ------- | ----- | ----------- |
+| 1       | 61   | 1,7 s | 2,8 s | 4430 ms | 0,005 | 5,0 s       |
+| 2       | 66   | 1,4 s | 2,5 s | 3290 ms | 0,005 | 3,8 s       |
+| 3       | 67   | 1,3 s | 2,5 s | 2810 ms | 0,005 | 3,6 s       |
 
 Peso total 839 KiB y 21 requests en las tres. TBT varía mucho entre corridas (la máquina local influye): comparar contra el rango 2800 a 4400 ms, no contra un valor.
 
@@ -60,7 +60,14 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/rendimient
 - **Archivos**: `Media.astro` (no agregar siempre el ancho original; tope por `sizes`), `image-sizes.ts`, los `widths` del hero en `page.ts` y `quality` en las llamadas a `Image`. Opcional: convertir los originales de `src/assets/images/gallery/` a un máximo de 1600 px.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build`, comparar el peso de `dist/_astro/` con la línea base. Mirar la landing a 375 y 1280 px en ambos temas para confirmar que no se ve pixelada. `npm run test:e2e` del spec del lightbox.
 - **Modelo sugerido**: Opus (toca un componente compartido y decide calidad visual).
-- **Estado**: Pendiente.
+- **Estado**: Implementada.
+- **Cómo quedó**:
+  - `image-sizes.ts` reemplaza `imageSizes` por `imageSlots`: cada slot junta `sizes` y `maxWidth` (`ImageSlot`). `slotWidths(slot, original)` arma los anchos de `imageWidths` (320 a 2000) hasta `min(maxWidth, original)`. Calidad por defecto `imageQuality = 72` (ahorra un 20 % sin diferencia visible en estas fotos).
+  - `Media` y `HeroPhoto` reciben el slot en el prop `fit` (no `slot`, que choca con el atributo HTML global). Los `widths` del hero estaban en `Hero.astro`, no en `page.ts`; ahora usa `imageSlots.hero`.
+  - Slots nuevos medidos en el navegador (incluido el recorte de `object-fit: cover`): `hero`, `about`, `services`, `mosaic` (galería mosaico, tope 640 px) y `logo`. Los `sizes` anteriores declaraban 80vw en el hero móvil (ocupa 62vw), 34rem en About escritorio (ocupa 22vw) y 100vw en la galería móvil.
+  - El lightbox ya no usa el original sin procesar: `fullSource` genera con `getImage` una versión de hasta `fullImageWidth` (1600) a `fullImageQuality` (80). Los originales dejaron de emitirse en `dist/` (el de 544 KB ya no está), así que no hizo falta convertirlos.
+  - Límite de D2: en teléfonos con DPR 3 el navegador puede pedir hasta unas 3,5 veces el ancho CSS (el hero pide 800 px para 225 px); sin `<picture>` no se puede evitar y se acepta. En tablet (800 px, DPR 2) las celdas altas del mosaico quedan a ~1x por el tope de 640 px. Las fotos de la galería pesan 12 a 67 KB en móvil (`balayage-beige` es la de 67 KB).
+- **Resultado** (bytes de imagen pedidos por la home con todas las lazy cargadas, build local): 412 px @1,75 (perfil de Lighthouse) 1008 → 557 KB, hero 106 → 39 KB; 375 px @3 1359 → 748 KB; 1280 px @1 809 → 413 KB; 1280 px @2 1359 → 804 KB. `dist/_astro` 4,86 → 3,77 MB.
 
 ### Etapa 3: Fuentes y CSS
 

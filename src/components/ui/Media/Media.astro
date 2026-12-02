@@ -1,13 +1,18 @@
 ---
 import { Image as AstroImage } from "astro:assets";
 import type { Image } from "@/types/image";
-import { imageSizes, imageWidths } from "@/utils/image-sizes";
+import {
+  imageQuality,
+  imageSlots,
+  slotWidths,
+  type ImageSlot,
+} from "@/utils/image-sizes";
 import "./Media.css";
 
 interface Props {
   image: Image;
   priority?: boolean;
-  sizes?: string;
+  fit?: ImageSlot;
   placeholder?: boolean;
   class?: string;
 }
@@ -15,7 +20,7 @@ interface Props {
 const {
   image,
   priority = false,
-  sizes = imageSizes.full,
+  fit = imageSlots.full,
   placeholder = true,
   class: className,
 } = Astro.props;
@@ -45,11 +50,9 @@ const local = "width" in image ? undefined : image.src;
       class={classes}
       src={local}
       alt={image.alt}
-      widths={[
-        ...imageWidths.filter((width) => width < local.width),
-        local.width,
-      ]}
-      sizes={sizes}
+      widths={slotWidths(fit, local.width)}
+      sizes={fit.sizes}
+      quality={imageQuality}
       loading={loading}
       fetchpriority={fetchpriority}
     />

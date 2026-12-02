@@ -7,6 +7,7 @@ import HeroOrbit from "./HeroOrbit.astro";
 import HeroPause from "./HeroPause.astro";
 import HeroPhoto from "./HeroPhoto.astro";
 import HeroTitle from "./HeroTitle.astro";
+import { imageSlots } from "@/utils/image-sizes";
 import "./hero-tokens.css";
 import "./Hero.css";
 
@@ -32,8 +33,7 @@ const titleId = "hero-title";
         class="hero__photo"
         src={content.image.src}
         alt={content.image.alt}
-        widths={[480, 800, 1132]}
-        sizes="(min-width: 64rem) 45vw, 80vw"
+        fit={imageSlots.hero}
         priority
       />
     </div>

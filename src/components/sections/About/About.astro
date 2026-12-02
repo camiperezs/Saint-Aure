@@ -4,6 +4,7 @@ import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
 import Media from "@/components/ui/Media/Media.astro";
 import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
+import { imageSlots } from "@/utils/image-sizes";
 import "./About.css";
 
 type Props = About & { id?: string; alt?: boolean };
@@ -78,11 +79,7 @@ const quoteAfter =
 
       <div class="about__photo">
         <div class="about__frame" data-reveal="image" data-parallax>
-          <Media
-            image={image}
-            class="about__image"
-            sizes="(min-width: 64rem) 34rem, (min-width: 48rem) 50vw, 100vw"
-          />
+          <Media image={image} class="about__image" fit={imageSlots.about} />
         </div>
       </div>
 
