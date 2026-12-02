@@ -38,6 +38,9 @@ const devCatalog = {
 export default defineConfig({
   site: site.url,
   output: "static",
+  build: {
+    inlineStylesheets: "always",
+  },
   integrations: [
     devCatalog,
     sitemap({

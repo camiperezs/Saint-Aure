@@ -140,6 +140,18 @@ export function getFontFaceStyles(fonts: FontFace[]): string {
     .join("\n");
 }
 
+export function getFontPreloads(fonts: FontFace[]): string[] {
+  const families = new Map<string, string>();
+
+  for (const font of fonts) {
+    if ((font.style ?? "normal") === "normal" && !families.has(font.family)) {
+      families.set(font.family, font.src);
+    }
+  }
+
+  return [...new Set(families.values())];
+}
+
 export function getHeadStyles(appearance: SiteAppearance): string {
   const variables = `:root { ${getAppearanceStyles(appearance)} }`;
   const fontFaces = getFontFaceStyles(appearance.typography.fonts);

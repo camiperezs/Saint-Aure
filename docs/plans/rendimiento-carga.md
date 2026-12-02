@@ -38,7 +38,7 @@ Forced reflow (corrida 2): casi todo es un solo script, el inline de `src/compon
 - **D2**: la meta de las imágenes es que ninguna variante pedida por un slot supere en más del doble su ancho en CSS, y que las de la galería en móvil queden por debajo de unos 60 KB.
 - **D3**: se mantiene GSAP (la skill `landing-motion` ya lo contempla como decisión de arquitectura), pero se carga después del primer render con un `import()` dinámico en idle. El contenido nunca depende de que cargue: `motion-init.js` ya deja todo visible sin JS.
 - **D4**: las fuentes se precargan solo en los pesos de la página inicial (un `preload` por familia, `crossorigin`). Las rutas salen de `site.appearance.typography.fonts` para que sirva a cualquier cliente.
-- **D5**: `inlineStylesheets: "always"` de Astro queda como prueba opcional. Hay que comprobar que no rompa los hashes de la CSP (`styleDirective`). Si los rompe, se descarta.
+- **D5**: `inlineStylesheets: "always"` de Astro queda como prueba opcional. Hay que comprobar que no rompa los hashes de la CSP (`styleDirective`). Si los rompe, se descarta. Probado en la etapa 3: no los rompe y se adoptó.
 
 ## Plan por etapas
 
@@ -76,7 +76,12 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/rendimient
 - **Archivos**: `BaseLayout.astro` (o un helper en `appearance.ts` que devuelva las rutas a precargar), y `astro.config.mjs` si se prueba D5.
 - **Verificación**: `npm run build`, `npm run test:e2e` completo (la CSP no debe romper), Lighthouse con la comparación contra la línea base y la consola sin errores de CSP.
 - **Modelo sugerido**: Opus (CSP y presets de tipografía).
-- **Estado**: Pendiente.
+- **Estado**: Implementada.
+- **Cómo quedó**:
+  - `getFontPreloads(fonts)` en `appearance.ts` devuelve, por familia, el `src` de la primera fuente de estilo normal (sin repetir archivos). `BaseLayout` emite un `<link rel="preload" as="font" type="font/woff2" crossorigin>` por cada uno, justo después del viewport. Con las fuentes variables de Saint Aure son dos archivos.
+  - D5 se adoptó: `build.inlineStylesheets: "always"` no rompe la CSP, porque Astro suma solo los hashes de cada `<style>` que incrusta a `style-src`. Ya no hay ningún `<link rel="stylesheet">`. Costo: el CSS (unos 63 KB sin comprimir) va dentro de cada HTML y no se cachea entre páginas; se acepta porque la landing es una sola página.
+  - `npm run test:e2e` usa el puerto 4399 con `reuseExistingServer`: si otro proyecto tiene un `astro dev` ahí, los tests corren contra ese sitio y fallan en masa ("My Website"). Liberar el puerto o correr con otra config.
+- **Resultado** (Lighthouse móvil sobre `astro preview` local, tres corridas, no comparable 1:1 con la línea base de Netlify): Perf 69 a 70, Best Practices 100, FCP 0,9 s, LCP 2,7 s, TBT 1570 a 1720 ms, CLS 0, Speed Index 2,9 s, 546 KiB y 18 requests. Render-blocking aprobado sin elementos, consola sin errores, y el árbol de dependencias ya no tiene CSS ni fuentes: solo quedan los módulos JS (etapa 4).
 
 ### Etapa 4: JS de movimiento y reflows
 

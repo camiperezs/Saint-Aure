@@ -11,7 +11,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle/ThemeToggle.astro";
 import { validateAnalytics } from "@/integrations/analytics";
 import WhatsAppButton from "@/components/ui/WhatsAppButton/WhatsAppButton.astro";
 import { THEME_STORAGE_KEY } from "@/scripts/theme";
-import { getHeadStyles } from "@/utils/appearance";
+import { getFontPreloads, getHeadStyles } from "@/utils/appearance";
 import themeColorScript from "@/scripts/inline/theme-color.js?raw";
 import themeInitScript from "@/scripts/inline/theme-init.js?raw";
 import motionInitScript from "@/scripts/inline/motion-init.js?raw";
@@ -36,6 +36,7 @@ const {
 
 const { appearance, labels } = site;
 const headStyles = getHeadStyles(appearance);
+const fontPreloads = getFontPreloads(appearance.typography.fonts);
 
 if (site.analytics) {
   validateAnalytics(site.analytics);
@@ -52,6 +53,9 @@ if (site.analytics) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fontPreloads.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <Seo
       title={title}
       description={description}
