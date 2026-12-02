@@ -7,10 +7,11 @@ interface Props {
   testimonial: Testimonial;
   labels: TestimonialLabels;
   locale: string;
+  emphasis?: "lead" | "wide";
 }
 
-const { testimonial, labels, locale } = Astro.props;
-const { name, quote, role, identity, rating, service, date, source } =
+const { testimonial, labels, locale, emphasis } = Astro.props;
+const { name, quote, role, identity, rating, service, date, tags, source } =
   testimonial;
 
 const details = [role, service].filter(Boolean).join(" · ");
@@ -35,7 +36,12 @@ const stars =
     : Math.round(Math.min(5, Math.max(0, rating)));
 ---
 
-<li class="panel panel--ruled testimonial-card">
+<li
+  class:list={[
+    "panel panel--ruled testimonial-card",
+    emphasis && `testimonial-card--${emphasis}`,
+  ]}
+>
   {stars !== undefined && (
     <p class="testimonial-card__rating">
       <span aria-hidden="true">
@@ -51,6 +57,14 @@ const stars =
   <blockquote class="testimonial-card__quote">
     <p>{quote}</p>
   </blockquote>
+
+  {tags && tags.length > 0 && (
+    <ul class="testimonial-card__tags" role="list">
+      {tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  )}
 
   <div class="testimonial-card__author">
     {identity?.type === "photo" && (

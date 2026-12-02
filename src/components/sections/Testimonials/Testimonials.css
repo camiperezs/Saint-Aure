@@ -52,6 +52,92 @@
     color: var(--color-text-secondary);
   }
 
+  .testimonial-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .testimonial-card__tags > li {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-caption);
+    color: var(--color-text-secondary);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-pill);
+  }
+
+  .testimonials__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-fluid-md);
+  }
+
+  .testimonials__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .testimonials-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .testimonials-summary__score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text-secondary);
+  }
+
+  .testimonials-summary__value {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    color: var(--color-text-primary);
+  }
+
+  .testimonials-summary__stars {
+    color: var(--color-accent-text);
+    letter-spacing: 0.1em;
+  }
+
+  .testimonials__bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--preset-grid-gap);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .testimonials__bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials__bento > .testimonial-card--lead,
+    .testimonials__bento > .testimonial-card--wide {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .testimonials__bento {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+
+    .testimonials__bento > .testimonial-card--lead {
+      grid-column: auto;
+      grid-row: span 2;
+    }
+  }
+
   .carousel {
     display: flex;
     flex-direction: column;

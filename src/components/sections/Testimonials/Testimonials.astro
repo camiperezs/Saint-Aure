@@ -1,54 +1,105 @@
 ---
-import type { TestimonialLabels, Testimonials } from "@/types/testimonials";
+import type {
+  Testimonial,
+  TestimonialLabels,
+  Testimonials,
+} from "@/types/testimonials";
+import Container from "@/components/ui/Container/Container.astro";
 import Icon from "@/components/ui/Icon/Icon.astro";
+import SectionTitle from "@/components/ui/SectionTitle/SectionTitle.astro";
 import SectionShell from "../SectionShell.astro";
 import TestimonialCard from "./TestimonialCard.astro";
+import TestimonialSummary from "./TestimonialSummary.astro";
 import "./Testimonials.css";
 
 type Props = Testimonials & {
   id?: string;
+  alt?: boolean;
   labels: TestimonialLabels;
   locale: string;
 };
 
 const {
   id = "testimonials",
+  alt,
   variant,
   eyebrow,
   title,
+  titleAccent,
   description,
+  summary,
   items,
   labels,
   locale,
 } = Astro.props;
+
+const titleId = `${id}-title`;
+
+const bentoMin = 3;
+const bentoMax = 5;
+
+const arrangeBento = (testimonials: Testimonial[]) => {
+  if (testimonials.length < bentoMin || testimonials.length > bentoMax) {
+    throw new Error(
+      `Testimonials "bento" needs ${bentoMin} to ${bentoMax} items, received ${testimonials.length}.`,
+    );
+  }
+
+  const lead = testimonials.find((item) => item.featured) ?? testimonials[0];
+  const rest = testimonials.filter((item) => item !== lead);
+
+  return [
+    { testimonial: lead as Testimonial, emphasis: "lead" as const },
+    ...rest.map((testimonial, index) => ({
+      testimonial,
+      emphasis: index === 0 ? ("wide" as const) : undefined,
+    })),
+  ];
+};
+
+const bentoItems = variant === "bento" ? arrangeBento(items) : [];
 ---
 
-<SectionShell
-  id={id}
-  class="testimonials"
-  eyebrow={eyebrow}
-  title={title}
-  description={description}
->
-  {variant === "cards" ? (
-    <ul class="grid grid--3" role="list">
-      {items.map((testimonial) => (
-        <TestimonialCard
-          testimonial={testimonial}
-          labels={labels}
-          locale={locale}
+{variant === "bento" ? (
+  <section
+    id={id}
+    aria-labelledby={titleId}
+    class="section testimonials testimonials--bento"
+    data-alt={alt === undefined ? undefined : String(alt)}
+  >
+    <Container size="wide" class="testimonials__inner">
+      <div class="testimonials__head">
+        <SectionTitle
+          id={titleId}
+          eyebrow={eyebrow}
+          title={title}
+          titleAccent={titleAccent}
+          description={description}
         />
-      ))}
-    </ul>
-  ) : (
-    <div class="carousel" data-carousel>
-      <ul
-        class="carousel__track"
-        role="list"
-        tabindex="0"
-        aria-label={title}
-        data-carousel-track
-      >
+        {summary && <TestimonialSummary summary={summary} labels={labels} />}
+      </div>
+      <ul class="testimonials__bento" role="list">
+        {bentoItems.map(({ testimonial, emphasis }) => (
+          <TestimonialCard
+            testimonial={testimonial}
+            labels={labels}
+            locale={locale}
+            emphasis={emphasis}
+          />
+        ))}
+      </ul>
+    </Container>
+  </section>
+) : (
+  <SectionShell
+    id={id}
+    class="testimonials"
+    eyebrow={eyebrow}
+    title={title}
+    description={description}
+  >
+    {variant === "cards" ? (
+      <ul class="grid grid--3" role="list">
         {items.map((testimonial) => (
           <TestimonialCard
             testimonial={testimonial}
@@ -57,27 +108,45 @@ const {
           />
         ))}
       </ul>
-      <div class="carousel__controls" data-carousel-controls hidden>
-        <button
-          class="carousel__button"
-          type="button"
-          aria-label={labels.previous}
-          data-carousel-prev
+    ) : (
+      <div class="carousel" data-carousel>
+        <ul
+          class="carousel__track"
+          role="list"
+          tabindex="0"
+          aria-label={title}
+          data-carousel-track
         >
-          <Icon name="arrow-left" />
-        </button>
-        <button
-          class="carousel__button"
-          type="button"
-          aria-label={labels.next}
-          data-carousel-next
-        >
-          <Icon name="arrow-right" />
-        </button>
+          {items.map((testimonial) => (
+            <TestimonialCard
+              testimonial={testimonial}
+              labels={labels}
+              locale={locale}
+            />
+          ))}
+        </ul>
+        <div class="carousel__controls" data-carousel-controls hidden>
+          <button
+            class="carousel__button"
+            type="button"
+            aria-label={labels.previous}
+            data-carousel-prev
+          >
+            <Icon name="arrow-left" />
+          </button>
+          <button
+            class="carousel__button"
+            type="button"
+            aria-label={labels.next}
+            data-carousel-next
+          >
+            <Icon name="arrow-right" />
+          </button>
+        </div>
       </div>
-    </div>
-  )}
-</SectionShell>
+    )}
+  </SectionShell>
+)}
 
 <script>
   import { initCarousel } from "@/scripts/carousel";
