@@ -23,7 +23,7 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/seo-local.
 - **Archivos**: `src/types/business.ts`, `src/utils/structured-data.ts`, y un test unitario o e2e de SEO si ya existe uno para el JSON-LD.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run format:check`, `npm run build` y revisar el `<script type="application/ld+json">` en `dist/index.html`. Después `npm run test:e2e` solo del spec de SEO si existe.
 - **Modelo sugerido**: Sonnet (cambio chico de contrato siguiendo el patrón existente).
-- **Estado**: Pendiente.
+- **Estado**: Implementada. `areaServed?: string[]` en `BusinessBase`; el JSON-LD lo emite como lista de `City` y lo omite si falta o está vacío. El spec `seo.spec.ts` valida la forma cuando existe.
 
 ### Etapa 2: Datos del negocio y imagen para compartir
 
@@ -46,3 +46,5 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/seo-local.
 ## Retoques
 
 Ajustes chicos que aparecen durante las etapas y se aplican juntos al final.
+
+- `playwright.config.ts` tiene el puerto 4399 fijo y `reuseExistingServer`: si otro proyecto usa ese puerto, el spec corre contra el sitio equivocado. Evaluar un puerto propio o `reuseExistingServer: false`.

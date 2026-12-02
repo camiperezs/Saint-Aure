@@ -25,6 +25,14 @@ test("home page exposes SEO metadata and structured data", async ({ page }) => {
 
   expect(data["@context"]).toBe("https://schema.org");
   expect(data.name).toBeTruthy();
+
+  if (data.areaServed !== undefined) {
+    expect(Array.isArray(data.areaServed)).toBe(true);
+    for (const area of data.areaServed as Record<string, unknown>[]) {
+      expect(area["@type"]).toBe("City");
+      expect(area.name).toBeTruthy();
+    }
+  }
 });
 
 test("robots.txt and sitemap are consistent", async ({ request }) => {

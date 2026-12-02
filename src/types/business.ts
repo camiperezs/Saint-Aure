@@ -17,6 +17,7 @@ interface BusinessBase {
   whatsapp?: string;
   priceRange?: string;
   openingHours?: string[];
+  areaServed?: string[];
 }
 
 export interface LocalBusinessInfo extends BusinessBase {

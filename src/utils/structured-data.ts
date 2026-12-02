@@ -20,6 +20,9 @@ export function getBusinessStructuredData(site: SiteConfig): string {
     email: business.email,
     priceRange: business.priceRange,
     openingHours: business.openingHours,
+    areaServed: business.areaServed?.length
+      ? business.areaServed.map((name) => ({ "@type": "City", name }))
+      : undefined,
     address: business.address && {
       "@type": "PostalAddress",
       streetAddress: business.address.street,
