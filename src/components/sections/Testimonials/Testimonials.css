@@ -68,10 +68,29 @@
     border-radius: var(--radius-pill);
   }
 
+  .testimonial-card__top {
+    display: flex;
+    line-height: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .testimonial-card__source {
+    font-size: var(--text-caption);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .testimonials {
+    padding-block: var(--section-padding);
+  }
+
   .testimonials__inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-fluid-md);
+    gap: clamp(0.75rem, 2svh, 2rem);
   }
 
   .testimonials__head {
@@ -79,14 +98,26 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-6);
+    gap: var(--space-5) var(--space-8);
+  }
+
+  .testimonials--bento .section-title__eyebrow {
+    color: var(--color-accent-text);
+  }
+
+  .testimonials--bento .section-title__heading {
+    max-inline-size: 24ch;
   }
 
   .testimonials-summary {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+    background-color: var(--color-surface);
+    border: var(--border-width-default) solid var(--color-accent-border);
+    border-radius: var(--radius-pill);
   }
 
   .testimonials-summary__score {
@@ -95,25 +126,100 @@
     align-items: center;
     gap: var(--space-3);
     color: var(--color-text-secondary);
+    white-space: nowrap;
   }
 
   .testimonials-summary__value {
     font-family: var(--font-heading);
     font-size: var(--text-title);
+    line-height: 1;
     color: var(--color-text-primary);
   }
 
   .testimonials-summary__stars {
     color: var(--color-accent-text);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
 
   .testimonials__bento {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--preset-grid-gap);
+    gap: var(--space-3);
     padding: 0;
     list-style: none;
+  }
+
+  .testimonials--bento .testimonial-card {
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+  }
+
+  .testimonials--bento .testimonial-card::before {
+    content: none;
+  }
+
+  .testimonials--bento .testimonial-card__rating {
+    color: var(--color-accent-text);
+  }
+
+  .testimonials--bento .testimonial-card__quote {
+    flex: 1;
+    font-size: var(--text-ui);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .testimonials--bento .testimonial-card__author {
+    padding-block-start: var(--space-2);
+    border-block-start: var(--border-width-default) solid
+      var(--color-border-default);
+  }
+
+  .testimonials--bento .testimonial-card__avatar {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-ui);
+    color: var(--color-accent-text);
+    background-color: var(--color-background);
+    border: var(--border-width-default) solid var(--color-accent-text);
+  }
+
+  .testimonials--bento .testimonial-card__meta {
+    font-size: var(--text-caption);
+  }
+
+  .testimonials--bento .testimonial-card--lead {
+    gap: var(--space-3);
+    padding: clamp(1rem, 2.2vw, 1.75rem);
+    background-color: var(--color-surface-raised);
+    background-image: radial-gradient(
+      120% 70% at 0% 0%,
+      color-mix(in srgb, var(--color-accent-border) 55%, transparent),
+      transparent 65%
+    );
+    border-color: var(--color-accent-border);
+  }
+
+  .testimonials--bento .testimonial-card--lead .testimonial-card__quote {
+    font-family: var(--font-heading);
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+
+  .testimonials--bento
+    .testimonial-card--lead
+    .testimonial-card__quote::before {
+    content: "“";
+    display: block;
+    block-size: 1.7rem;
+    font-size: 4.5rem;
+    line-height: 0.5;
+    color: var(--color-accent-text);
   }
 
   @media (min-width: 40rem) {
@@ -129,12 +235,18 @@
 
   @media (min-width: 62rem) {
     .testimonials__bento {
-      grid-template-columns: 1.3fr 1fr 1fr;
+      grid-template-columns: 1.1fr 1fr 1fr;
     }
 
     .testimonials__bento > .testimonial-card--lead {
       grid-column: auto;
       grid-row: span 2;
+    }
+  }
+
+  @media (max-width: 39.99rem) {
+    .testimonials-summary {
+      border-radius: var(--preset-card-radius);
     }
   }
 

@@ -8,9 +8,10 @@ interface Props {
   labels: TestimonialLabels;
   locale: string;
   emphasis?: "lead" | "wide";
+  bento?: boolean;
 }
 
-const { testimonial, labels, locale, emphasis } = Astro.props;
+const { testimonial, labels, locale, emphasis, bento = false } = Astro.props;
 const { name, quote, role, identity, rating, service, date, tags, source } =
   testimonial;
 
@@ -42,17 +43,24 @@ const stars =
     emphasis && `testimonial-card--${emphasis}`,
   ]}
 >
-  {stars !== undefined && (
-    <p class="testimonial-card__rating">
-      <span aria-hidden="true">
-        {"★".repeat(stars)}
-        {"☆".repeat(5 - stars)}
-      </span>
-      <span class="visually-hidden">
-        {labels.rating.replace("{rating}", String(stars))}
-      </span>
-    </p>
-  )}
+  <div class="testimonial-card__top">
+    {stars !== undefined && (
+      <p class="testimonial-card__rating">
+        <span aria-hidden="true">
+          {"★".repeat(stars)}
+          {"☆".repeat(5 - stars)}
+        </span>
+        <span class="visually-hidden">
+          {labels.rating.replace("{rating}", String(stars))}
+        </span>
+      </p>
+    )}
+    {bento && source && (
+      <p class="testimonial-card__source">
+        {source.href ? <a href={source.href}>{source.label}</a> : source.label}
+      </p>
+    )}
+  </div>
 
   <blockquote class="testimonial-card__quote">
     <p>{quote}</p>
@@ -82,11 +90,12 @@ const stars =
     <div>
       <p class="testimonial-card__name">{name}</p>
       {details && <p class="testimonial-card__role">{details}</p>}
-      {(formattedDate || source) && (
+      {(formattedDate || (source && !bento)) && (
         <p class="testimonial-card__meta">
           {formattedDate && <time datetime={date}>{formattedDate}</time>}
-          {formattedDate && source && " · "}
+          {formattedDate && source && !bento && " · "}
           {source &&
+            !bento &&
             (source.href ? (
               <a href={source.href}>{source.label}</a>
             ) : (
