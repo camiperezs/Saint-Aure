@@ -90,7 +90,12 @@ Cada etapa se implementa en una sesión nueva con `/etapas docs/plans/rendimient
 - **Archivos**: los scripts nombrados, y el hash de la CSP en `astro.config.mjs` si cambia algún script inline.
 - **Verificación**: `npm run check`, `npm run lint`, `npm run build`, `npm run test:e2e` completo, y a mano en el navegador: con la red lenta (Slow 4G) la home se ve completa antes de que corra el movimiento y sin saltos. Comparar TBT y los forced reflow con la línea base. Revisar con `prefers-reduced-motion`.
 - **Modelo sugerido**: Opus.
-- **Estado**: Pendiente.
+- **Estado**: Implementada.
+- **Cómo quedó**:
+  - `BaseLayout` ya no importa `@/scripts/motion` sino `@/scripts/motion/load.ts` (1,9 KB), que en `requestIdleCallback` (tope 1200 ms) hace `import("./index")` solo si `html` sigue con `has-motion`. GSAP quedó en su propio chunk (`motion.*.js`, 123 KB) y no se precarga. Con movimiento reducido no se descarga.
+  - `motion-init.js` marca `data-motion-late` cuando vence su respaldo de 3 s. Si GSAP llega después, `motion/index.ts` no arranca: así no vuelve a ocultar títulos y cifras que ya se veían (antes pasaba y era un salto). Consecuencia aceptada: en redes lentas (Slow 4G, GSAP llega a los 3,7 a 4,3 s) la home queda sin movimiento y completa.
+  - `hero-dust.ts` ya no mide al ejecutarse: el primer `readColor` y las medidas salen del callback del `ResizeObserver`, con el layout ya calculado. `carousel.ts` y `lightbox.ts` no se tocaron (la línea base mostró que no pesan).
+- **Resultado** (Lighthouse móvil sobre `astro preview` local, misma sesión): el commit anterior dio TBT 5160 y 5500 ms; con la etapa 4, 3940 a 4390 ms (unos 1100 ms menos), LCP 2,1 a 2,8 s, CLS 0, 547 KiB y 19 requests. La tarea larga del HTML inline (la de `hero-dust`) bajó de unos 580 ms a 54 ms, y los forced reflow quedan en `scroll-progress` con 2 a 3 ms. Los números absolutos son peores que en la etapa 3 porque la máquina estaba más cargada: en ambas mediciones aparece una tarea larga "Unattributable" de 4 a 4,5 s que no es de ningún script. Para la etapa 5: medir sobre Netlify y, si esa tarea sigue, mirar la traza (pintado o decodificación).
 
 ### Etapa 5: Medición final y cierre
 

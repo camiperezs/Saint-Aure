@@ -135,12 +135,19 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
     }
   };
 
+  let started = false;
+
   const resize = () => {
+    if (!started) {
+      started = true;
+      readColor();
+    }
+
     dpr = Math.min(devicePixelRatio || 1, 2);
     width = canvas.width = Math.round(area.clientWidth * dpr);
     height = canvas.height = Math.round(area.clientHeight * dpr);
     fitCount();
-    drawStill();
+    update();
   };
 
   new ResizeObserver(resize).observe(area);
@@ -165,10 +172,6 @@ function initHeroDust(canvas: HTMLCanvasElement): void {
 
   document.addEventListener("visibilitychange", update);
   reduced.addEventListener("change", update);
-
-  readColor();
-  resize();
-  update();
 }
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>(

@@ -12,35 +12,37 @@ import {
   whenFontsReady,
 } from "./helpers";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
 const root = document.documentElement;
 
-root.dataset.motionReady = "";
+function startMotion(): void {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  root.dataset.motionReady = "";
 
-const mm = gsap.matchMedia();
+  gsap.matchMedia().add(MOTION_OK, () => {
+    root.classList.add("has-motion");
+    let cancelled = false;
 
-mm.add(MOTION_OK, () => {
-  root.classList.add("has-motion");
-  let cancelled = false;
-  const fontsReady = whenFontsReady();
+    void whenFontsReady().then(() => {
+      if (cancelled) {
+        return;
+      }
 
-  void fontsReady.then(() => {
-    if (cancelled) {
-      return;
-    }
+      revealLines();
+      drawRules();
+      revealImages();
+      countNumbers();
+      initAbout();
+      initStats();
+      ScrollTrigger.refresh();
+    });
 
-    revealLines();
-    drawRules();
-    revealImages();
-    countNumbers();
-    initAbout();
-    initStats();
-    ScrollTrigger.refresh();
+    return () => {
+      cancelled = true;
+      root.classList.remove("has-motion");
+    };
   });
+}
 
-  return () => {
-    cancelled = true;
-    root.classList.remove("has-motion");
-  };
-});
+if (!("motionLate" in root.dataset)) {
+  startMotion();
+}

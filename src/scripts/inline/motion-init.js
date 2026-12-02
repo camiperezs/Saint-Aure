@@ -9,6 +9,7 @@
 
   setTimeout(() => {
     if (!("motionReady" in root.dataset)) {
+      root.dataset.motionLate = "";
       root.classList.remove("has-motion");
     }
   }, 3000);
